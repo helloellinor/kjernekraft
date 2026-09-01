@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"os"
 	"strings"
+	"time"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
@@ -308,9 +309,35 @@ func main() {
 	// rather than concatenation, so "::1" becomes "[::1]" and not "too many
 	// colons".
 	addr := net.JoinHostPort(bind, port)
+
+	// Tidsavbrot. `http.ListenAndServe` gjev deg ein `http.Server` med
+	// standardverdiar, og dei er null — det vil segja *ingi* grensa. Ei
+	// tilkopling som opnar seg og so aldri skriv hovudet ferdig, ligg der
+	// til nokon stengjer ho utanfrå. Nokre titals slike, og dei åtte
+	// databasetilkoplingane står alle og ventar på folk som aldri kjem.
+	//
+	// Berre dei tvo som ikkje kann stengja nokon ute:
+	//
+	//   ReadHeaderTimeout  hovudet skal vera framme på ti sekund. Ein
+	//                      lesar som ikkje greider det, greider ikkje
+	//                      sida heller.
+	//   IdleTimeout        ei kvilande keep-alive-tilkopling vert rydda
+	//                      etter tvo minutt. Nettlesaren opnar ei ny når
+	//                      han treng ho, og brukaren merkar ingen ting.
+	//
+	// ReadTimeout og WriteTimeout stend med vilje opne. Dei ville sett ei
+	// klokka på heile soknaden, og då er det ho på dårleg mobilnett i
+	// garderoben som fell av fyrst — ikkje den som held tilkoplingar med
+	// vilje.
+	tenar := &http.Server{
+		Addr:              addr,
+		Handler:           r,
+		ReadHeaderTimeout: 10 * time.Second,
+		IdleTimeout:       120 * time.Second,
+	}
+
 	log.Printf("Lyder paa http://%s", addr)
-	err = http.ListenAndServe(addr, r)
-	if err != nil {
+	if err := tenar.ListenAndServe(); err != nil {
 		log.Fatal(err)
 	}
 }
