@@ -29,7 +29,7 @@ func (a *App) ElevDashboard(w http.ResponseWriter, r *http.Request) {
 
 	ledige, err := a.AvailableSessions(int64(user.ID), lang, now)
 	if err != nil {
-		http.Error(w, "Could not fetch today's events", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not fetch today's events")
 		return
 	}
 

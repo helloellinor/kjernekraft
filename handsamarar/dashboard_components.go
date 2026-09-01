@@ -36,7 +36,7 @@ func (a *App) UserKlippekort(w http.ResponseWriter, r *http.Request) {
 	userID := int64(user.ID)
 	klippekort, err := a.DB.GetUserKlippekort(userID)
 	if err != nil {
-		http.Error(w, "Could not fetch user klippekort", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not fetch user klippekort")
 		log.Printf("Error fetching klippekort for user %d: %v", userID, err)
 		return
 	}
@@ -53,14 +53,14 @@ func (a *App) UserKlippekort(w http.ResponseWriter, r *http.Request) {
 	tm := GetTemplateManager()
 	tmpl, exists := tm.GetTemplate("modules/membership/klippekort")
 	if !exists {
-		http.Error(w, "Template not found", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Template not found")
 		return
 	}
 
 	w.Header().Set("Content-Type", "text/html")
 	if err := tmpl.ExecuteTemplate(w, "klippekort_module", moduleData); err != nil {
 		log.Printf("Error executing klippekort template: %v", err)
-		http.Error(w, "Template execution error", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Template execution error")
 	}
 }
 
@@ -74,7 +74,7 @@ func (a *App) UserSignups(w http.ResponseWriter, r *http.Request) {
 	paamelde, err := a.EnrolledSessions(int64(user.ID), lang, nå)
 	if err != nil {
 		log.Printf("paameldingar for %d: %v", user.ID, err)
-		http.Error(w, "Could not fetch user signups", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not fetch user signups")
 		return
 	}
 
@@ -99,7 +99,7 @@ func (a *App) LedigPlass(w http.ResponseWriter, r *http.Request) {
 	ledige, err := a.AvailableSessions(int64(user.ID), lang, nå)
 	if err != nil {
 		log.Printf("ledig plass for %d: %v", user.ID, err)
-		http.Error(w, "Could not fetch open classes", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not fetch open classes")
 		return
 	}
 

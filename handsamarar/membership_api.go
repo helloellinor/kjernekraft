@@ -1,7 +1,6 @@
 package handsamarar
 
 import (
-	"encoding/json"
 	"net/http"
 )
 
@@ -12,7 +11,7 @@ func (a *App) FreezeMembership(w http.ResponseWriter, r *http.Request) {
 	userID := int64(user.ID)
 	err := a.DB.UpdateMembershipStatus(userID, "freeze_requested")
 	if err != nil {
-		http.Error(w, "Could not freeze membership", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not freeze membership")
 		return
 	}
 
@@ -21,8 +20,7 @@ func (a *App) FreezeMembership(w http.ResponseWriter, r *http.Request) {
 		"message": "Forespørsel om frysing er sendt!",
 	}
 
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(response)
+	SvarJSON(w, response)
 }
 
 // CancelFreezeRequest handles cancellation of freeze requests
@@ -32,7 +30,7 @@ func (a *App) CancelFreezeRequest(w http.ResponseWriter, r *http.Request) {
 	userID := int64(user.ID)
 	err := a.DB.UpdateMembershipStatus(userID, "active")
 	if err != nil {
-		http.Error(w, "Could not cancel freeze request", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not cancel freeze request")
 		return
 	}
 
@@ -41,8 +39,7 @@ func (a *App) CancelFreezeRequest(w http.ResponseWriter, r *http.Request) {
 		"message": "Forespørsel om frysing er trukket tilbake!",
 	}
 
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(response)
+	SvarJSON(w, response)
 }
 
 // UnfreezeMembership handles membership unfreeze requests
@@ -55,7 +52,7 @@ func (a *App) UnfreezeMembership(w http.ResponseWriter, r *http.Request) {
 	userID := int64(user.ID)
 	err := a.DB.UnfreezeMembership(userID)
 	if err != nil {
-		http.Error(w, "Could not unfreeze membership", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not unfreeze membership")
 		return
 	}
 
@@ -64,6 +61,5 @@ func (a *App) UnfreezeMembership(w http.ResponseWriter, r *http.Request) {
 		"message": "Medlemskapet er reaktivert!",
 	}
 
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(response)
+	SvarJSON(w, response)
 }

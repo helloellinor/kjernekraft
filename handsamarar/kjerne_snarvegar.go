@@ -85,4 +85,8 @@ var (
 	SidaTimeplan           = kjerne.SidaTimeplan
 	SidaVilkaar            = kjerne.SidaVilkaar
 	NyMalstyrar            = kjerne.NyMalstyrar
+	SvarJSON               = kjerne.SvarJSON
+	SvarJSONStatus         = kjerne.SvarJSONStatus
+	SvarFeil               = kjerne.SvarFeil
+	SvarFeilMelding        = kjerne.SvarFeilMelding
 )

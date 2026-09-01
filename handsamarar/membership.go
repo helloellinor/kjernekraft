@@ -67,7 +67,7 @@ func (a *App) MinProfil(w http.ResponseWriter, r *http.Request) {
 	if r.Method == http.MethodPost {
 		err := r.ParseForm()
 		if err != nil {
-			http.Error(w, "Invalid form data", http.StatusBadRequest)
+			SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid form data")
 			return
 		}
 
@@ -84,7 +84,7 @@ func (a *App) MinProfil(w http.ResponseWriter, r *http.Request) {
 		// Update user in database
 		err = a.DB.UpdateUser(user)
 		if err != nil {
-			http.Error(w, "Could not update profile", http.StatusInternalServerError)
+			SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not update profile")
 			return
 		}
 
@@ -115,7 +115,7 @@ func (a *App) MinProfil(w http.ResponseWriter, r *http.Request) {
 		// Update session with new user data
 		err = SetUserInSession(w, r, user)
 		if err != nil {
-			http.Error(w, "Session error", http.StatusInternalServerError)
+			SvarFeilMelding(w, r, http.StatusInternalServerError, "Session error")
 			return
 		}
 

@@ -43,7 +43,7 @@ func (a *App) AdminKlippeprisar(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if err := r.ParseForm(); err != nil {
-		http.Error(w, "ugyldig skjema", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "ugyldig skjema")
 		return
 	}
 
@@ -51,7 +51,7 @@ func (a *App) AdminKlippeprisar(w http.ResponseWriter, r *http.Request) {
 
 	alle, err := a.DB.GetAllKlippekortPackages()
 	if err != nil {
-		http.Error(w, "kunne ikkje hente pakkane", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "kunne ikkje hente pakkane")
 		return
 	}
 
@@ -60,11 +60,11 @@ func (a *App) AdminKlippeprisar(w http.ResponseWriter, r *http.Request) {
 
 		if r.FormValue("slett-"+id) != "" {
 			if err := a.DB.SlettProduktnamn("klippekort", p.ID); err != nil {
-				http.Error(w, "kunne ikkje slette namnet", http.StatusInternalServerError)
+				SvarFeilMelding(w, r, http.StatusInternalServerError, "kunne ikkje slette namnet")
 				return
 			}
 			if err := a.DB.DeactivateKlippekortPackage(int64(p.ID)); err != nil {
-				http.Error(w, "kunne ikkje slette", http.StatusInternalServerError)
+				SvarFeilMelding(w, r, http.StatusInternalServerError, "kunne ikkje slette")
 				return
 			}
 			continue
@@ -75,7 +75,7 @@ func (a *App) AdminKlippeprisar(w http.ResponseWriter, r *http.Request) {
 			namn = ""
 		}
 		if err := a.DB.SetProduktnamn("klippekort", p.ID, lang, namn); err != nil {
-			http.Error(w, "kunne ikkje lagre namnet", http.StatusInternalServerError)
+			SvarFeilMelding(w, r, http.StatusInternalServerError, "kunne ikkje lagre namnet")
 			return
 		}
 		klipp := prisTal(r, "klipp-"+id, p.KlippCount)
@@ -88,7 +88,7 @@ func (a *App) AdminKlippeprisar(w http.ResponseWriter, r *http.Request) {
 
 		p.KlippCount, p.Price, p.ValidDays = klipp, pris, dagar
 		if err := a.DB.UpdateKlippekortPackage(p); err != nil {
-			http.Error(w, "kunne ikkje lagre", http.StatusInternalServerError)
+			SvarFeilMelding(w, r, http.StatusInternalServerError, "kunne ikkje lagre")
 			return
 		}
 	}
@@ -105,13 +105,13 @@ func (a *App) AdminKlippeprisar(w http.ResponseWriter, r *http.Request) {
 		}
 		nyID, err := a.DB.CreateKlippekortPackage(nyPakke)
 		if err != nil {
-			http.Error(w, "kunne ikkje opprette", http.StatusInternalServerError)
+			SvarFeilMelding(w, r, http.StatusInternalServerError, "kunne ikkje opprette")
 			return
 		}
 		nyPakke.ID = int(nyID)
 		if namn != KlippekortNamn(lang, nyPakke) {
 			if err := a.DB.SetProduktnamn("klippekort", int(nyID), lang, namn); err != nil {
-				http.Error(w, "kunne ikkje lagre namnet", http.StatusInternalServerError)
+				SvarFeilMelding(w, r, http.StatusInternalServerError, "kunne ikkje lagre namnet")
 				return
 			}
 		}

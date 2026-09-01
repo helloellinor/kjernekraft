@@ -14,7 +14,7 @@ func (a *App) AdminSettings(w http.ResponseWriter, r *http.Request) {
 	case "POST":
 		updateSettings(w, r)
 	default:
-		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		SvarFeilMelding(w, r, http.StatusMethodNotAllowed, "Method not allowed")
 	}
 }
 
@@ -26,8 +26,7 @@ func getSettings(w http.ResponseWriter, r *http.Request) {
 		"timezone": settings.GetTimezone(),
 	}
 
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(response)
+	SvarJSON(w, response)
 }
 
 // updateSettings updates application settings
@@ -37,7 +36,7 @@ func updateSettings(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if err := json.NewDecoder(r.Body).Decode(&request); err != nil {
-		http.Error(w, "Invalid JSON", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid JSON")
 		return
 	}
 
@@ -45,13 +44,12 @@ func updateSettings(w http.ResponseWriter, r *http.Request) {
 
 	if request.Timezone != "" {
 		if err := settings.SetTimezone(request.Timezone); err != nil {
-			http.Error(w, "Invalid timezone: "+err.Error(), http.StatusBadRequest)
+			SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid timezone: "+err.Error())
 			return
 		}
 	}
 
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]string{
+	SvarJSON(w, map[string]string{
 		"status":  "success",
 		"message": "Settings updated successfully",
 	})

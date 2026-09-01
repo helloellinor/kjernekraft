@@ -37,7 +37,7 @@ the button's radius.)
 A hex value in a component works in one theme and lies in the other.
 
 ```sh
-grep -rn 'style="[^"]*#' handlers/templates/    # must print nothing
+grep -rn 'style="[^"]*#' handsamarar/templates/    # must print nothing
 ```
 
 Three theme states, and every token must be written in all three:
@@ -445,8 +445,8 @@ Never choose the two separately.
 Need `h5`? The page carries too much and should be split.
 
 ```sh
-grep -rnE '<h[1-6]( [^>]*)?>' handlers/templates/ | grep -v 'class='   # nothing
-for f in handlers/templates/pages/*.html; do echo "$(grep -c '<h1' $f) $f"; done  # max 1
+grep -rnE '<h[1-6]( [^>]*)?>' handsamarar/templates/ | grep -v 'class='   # nothing
+for f in handsamarar/templates/pages/*.html; do echo "$(grep -c '<h1' $f) $f"; done  # max 1
 ```
 
 ---
@@ -735,7 +735,12 @@ one is noisy, the check is broken and gets fixed — a block where two of six ar
 always red is a block nobody reads.
 
 ```sh
-grep -rn 'style="[^"]*#' handlers/templates/         # no colour in attributes
+grep -rn 'style="[^"]*#' handsamarar/templates/         # no colour in attributes
+grep -rn 'http\.Error(' handsamarar/ --include='*.go' \
+  | grep -v '_test.go' | grep -v 'feilsvar.go\|fragment.go\|stilark.go\|skriptet.go'
+                                                     # errors go out one way
+grep -rn 'json\.NewEncoder(w)' handsamarar/ --include='*.go' | grep -v svarjson.go
+                                                     # and so does JSON
 grep -rn 'overflow-x' static/css/                    # no sideways scrolling
 grep -rn 'font-stretch:[^;]*%' static/css/ | grep -v 00-token.css   # the ladder, not a literal
 ./scripts/daude-klassar.sh                           # no class nobody writes
@@ -744,11 +749,27 @@ grep -rn 'font-stretch:[^;]*%' static/css/ | grep -v 00-token.css   # the ladder
 # a Norwegian comment that mentions <h1> is not a heading, and both of these
 # used to trip on the same one in min-profil.html.
 naken() { perl -0777 -pe 's/\{\{\/\*.*?\*\/\}\}//gs; s/<!--.*?-->//gs' "$1"; }
-for f in $(find handlers/templates -name '*.html'); do
+for f in $(find handsamarar/templates -name '*.html'); do
   naken $f | grep -nE '<h[1-6]( [^>]*)?>' | grep -v 'class=' | sed "s|^|$f:|"
 done
-for f in handlers/templates/pages/*.html; do echo "$(naken $f | grep -c '<h1') $f"; done
+for f in handsamarar/templates/pages/*.html; do echo "$(naken $f | grep -c '<h1') $f"; done
 ```
+
+The two Go checks were added on 2. September 2026, with the migration that
+made them pass. `SvarFeilMelding` had stood in the codebase for months saying
+"new handlers come here, not to `http.Error`" — and lost 153 to 7, because a
+doc comment is not a mechanism and `http.Error` needs no import. `SvarJSON`
+did not exist at all; the two lines it replaces were written out 26 times, and
+one of the 26 forgot the `Content-Type` header entirely.
+
+The exemptions are the honest ones: `feilsvar.go` *is* the fallback,
+`stilark.go` and `skriptet.go` answer for assets where an htmx fragment would
+be wrong, and `fragment.go` has no request to answer in the language of.
+
+Note also what was wrong with this block until that day: every path in it read
+`handlers/`, a directory renamed months earlier. All six checks errored on
+every run. A block that is always red is a block nobody reads — which is
+stated four lines above, and was true of the block stating it.
 
 The width check was `grep -c 'font-stretch' static/css/` — no `-r`, so it errored
 on a directory every time, and a count with no threshold was never a check

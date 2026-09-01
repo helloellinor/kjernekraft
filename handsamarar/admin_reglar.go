@@ -16,7 +16,7 @@ func (a *App) AdminReglar(w http.ResponseWriter, r *http.Request) {
 
 	if r.Method == http.MethodPost {
 		if err := r.ParseForm(); err != nil {
-			http.Error(w, "ugyldig skjema", http.StatusBadRequest)
+			SvarFeilMelding(w, r, http.StatusBadRequest, "ugyldig skjema")
 			return
 		}
 		reglar := models.MembershipRules{
@@ -31,7 +31,7 @@ func (a *App) AdminReglar(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 		if err := a.DB.SaveMembershipRules(&reglar); err != nil {
-			http.Error(w, "kunne ikkje lagre reglane", http.StatusInternalServerError)
+			SvarFeilMelding(w, r, http.StatusInternalServerError, "kunne ikkje lagre reglane")
 			return
 		}
 		http.Redirect(w, r, "/admin#prisar", http.StatusSeeOther)

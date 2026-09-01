@@ -1,7 +1,6 @@
 package handsamarar
 
 import (
-	"encoding/json"
 	"kjernekraft/handsamarar/config"
 	"kjernekraft/handsamarar/kjerne"
 	"kjernekraft/models"
@@ -16,7 +15,7 @@ func (a *App) ShuffleTestData(w http.ResponseWriter, r *http.Request) {
 	err := a.shuffleTestData()
 	if err != nil {
 		log.Printf("Error shuffling test data: %v", err)
-		http.Error(w, "Failed to shuffle test data", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Failed to shuffle test data")
 		return
 	}
 
@@ -25,8 +24,7 @@ func (a *App) ShuffleTestData(w http.ResponseWriter, r *http.Request) {
 		"message": "Test data successfully shuffled!",
 	}
 
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(response)
+	SvarJSON(w, response)
 }
 
 // shuffleTestData clears existing events and generates new randomized test data
@@ -218,7 +216,7 @@ func (a *App) ShuffleMemberships(w http.ResponseWriter, r *http.Request) {
 	err := a.shuffleMembershipData()
 	if err != nil {
 		log.Printf("Error shuffling membership data: %v", err)
-		http.Error(w, "Failed to shuffle membership data", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Failed to shuffle membership data")
 		return
 	}
 
@@ -227,8 +225,7 @@ func (a *App) ShuffleMemberships(w http.ResponseWriter, r *http.Request) {
 		"message": "Membership data successfully shuffled!",
 	}
 
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(response)
+	SvarJSON(w, response)
 }
 
 // ShuffleUserKlippekort provides an endpoint to shuffle user klippekort
@@ -236,7 +233,7 @@ func (a *App) ShuffleUserKlippekort(w http.ResponseWriter, r *http.Request) {
 	err := a.shuffleUserKlippekortData()
 	if err != nil {
 		log.Printf("Error shuffling user klippekort: %v", err)
-		http.Error(w, "Failed to shuffle user klippekort", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Failed to shuffle user klippekort")
 		return
 	}
 
@@ -245,8 +242,7 @@ func (a *App) ShuffleUserKlippekort(w http.ResponseWriter, r *http.Request) {
 		"message": "User klippekort successfully shuffled!",
 	}
 
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(response)
+	SvarJSON(w, response)
 }
 
 // ShuffleAllTestData provides an endpoint to shuffle all test data
@@ -255,7 +251,7 @@ func (a *App) ShuffleAllTestData(w http.ResponseWriter, r *http.Request) {
 	err := a.shuffleTestData()
 	if err != nil {
 		log.Printf("Error shuffling test data: %v", err)
-		http.Error(w, "Failed to shuffle test data", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Failed to shuffle test data")
 		return
 	}
 
@@ -285,8 +281,7 @@ func (a *App) ShuffleAllTestData(w http.ResponseWriter, r *http.Request) {
 		"message": "All test data successfully shuffled!",
 	}
 
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(response)
+	SvarJSON(w, response)
 }
 
 // shuffleMembershipData shuffles membership names and prices

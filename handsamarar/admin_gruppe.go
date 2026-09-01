@@ -19,11 +19,11 @@ func (a *App) LagGruppe(w http.ResponseWriter, r *http.Request) {
 
 	namn := strings.TrimSpace(r.URL.Query().Get("namn"))
 	if namn == "" {
-		http.Error(w, "namn is required", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "namn is required")
 		return
 	}
 	if _, err := a.DB.LagGruppe(namn); err != nil {
-		http.Error(w, "Could not create group", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not create group")
 		return
 	}
 	w.WriteHeader(http.StatusOK)
@@ -35,11 +35,11 @@ func (a *App) SlettGruppe(w http.ResponseWriter, r *http.Request) {
 
 	id, err := strconv.ParseInt(r.URL.Query().Get("gruppe"), 10, 64)
 	if err != nil || id == 0 {
-		http.Error(w, "Invalid gruppe", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid gruppe")
 		return
 	}
 	if err := a.DB.SlettGruppe(id); err != nil {
-		http.Error(w, "Could not delete group", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not delete group")
 		return
 	}
 	w.WriteHeader(http.StatusOK)
@@ -51,16 +51,16 @@ func (a *App) Gruppemedlem(w http.ResponseWriter, r *http.Request) {
 
 	gruppe, err := strconv.ParseInt(r.URL.Query().Get("gruppe"), 10, 64)
 	if err != nil || gruppe == 0 {
-		http.Error(w, "Invalid gruppe", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid gruppe")
 		return
 	}
 	brukar, err := strconv.ParseInt(r.URL.Query().Get("brukar"), 10, 64)
 	if err != nil || brukar == 0 {
-		http.Error(w, "Invalid brukar", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid brukar")
 		return
 	}
 	if err := a.DB.SettGruppemedlem(gruppe, brukar, r.URL.Query().Get("paa") == "1"); err != nil {
-		http.Error(w, "Could not change membership", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not change membership")
 		return
 	}
 	w.WriteHeader(http.StatusOK)

@@ -63,13 +63,13 @@ func (a *App) AdminPrisar(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if err := r.ParseForm(); err != nil {
-		http.Error(w, "ugyldig skjema", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "ugyldig skjema")
 		return
 	}
 
 	alle, err := a.DB.GetAllMemberships()
 	if err != nil {
-		http.Error(w, "kunne ikkje hente medlemskapa", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "kunne ikkje hente medlemskapa")
 		return
 	}
 
@@ -89,11 +89,11 @@ func (a *App) AdminPrisar(w http.ResponseWriter, r *http.Request) {
 			// Mjuk sletting: medlemskapet vert sett uverksamt. Nokon kan
 			// ha det, og då skal historikken deira ikkje forsvinne.
 			if err := a.DB.SlettProduktnamn("medlemskap", m.ID); err != nil {
-				http.Error(w, "kunne ikkje slette namnet", http.StatusInternalServerError)
+				SvarFeilMelding(w, r, http.StatusInternalServerError, "kunne ikkje slette namnet")
 				return
 			}
 			if err := a.DB.DeactivateMembership(int64(m.ID)); err != nil {
-				http.Error(w, "kunne ikkje slette", http.StatusInternalServerError)
+				SvarFeilMelding(w, r, http.StatusInternalServerError, "kunne ikkje slette")
 				return
 			}
 			continue
@@ -124,7 +124,7 @@ func (a *App) AdminPrisar(w http.ResponseWriter, r *http.Request) {
 		student := r.FormValue("gjeld-"+id) == "student"
 
 		if err := a.DB.SetProduktnamn("medlemskap", m.ID, lang, namn); err != nil {
-			http.Error(w, "kunne ikkje lagre namnet", http.StatusInternalServerError)
+			SvarFeilMelding(w, r, http.StatusInternalServerError, "kunne ikkje lagre namnet")
 			return
 		}
 
@@ -137,7 +137,7 @@ func (a *App) AdminPrisar(w http.ResponseWriter, r *http.Request) {
 		m.CommitmentMonths = binding
 		m.IsStudentSenior = student
 		if err := a.DB.UpdateMembershipDetails(m); err != nil {
-			http.Error(w, "kunne ikkje lagre", http.StatusInternalServerError)
+			SvarFeilMelding(w, r, http.StatusInternalServerError, "kunne ikkje lagre")
 			return
 		}
 	}
@@ -158,7 +158,7 @@ func (a *App) AdminPrisar(w http.ResponseWriter, r *http.Request) {
 		}
 		id, err := a.DB.CreateMembership(ny)
 		if err != nil {
-			http.Error(w, "kunne ikkje opprette", http.StatusInternalServerError)
+			SvarFeilMelding(w, r, http.StatusInternalServerError, "kunne ikkje opprette")
 			return
 		}
 		// Skreiv dei noko anna enn det systemet ville skrive, er det
@@ -166,7 +166,7 @@ func (a *App) AdminPrisar(w http.ResponseWriter, r *http.Request) {
 		ny.ID = int(id)
 		if namn != MedlemskapNamn(lang, ny) {
 			if err := a.DB.SetProduktnamn("medlemskap", int(id), lang, namn); err != nil {
-				http.Error(w, "kunne ikkje lagre namnet", http.StatusInternalServerError)
+				SvarFeilMelding(w, r, http.StatusInternalServerError, "kunne ikkje lagre namnet")
 				return
 			}
 		}

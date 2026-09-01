@@ -48,12 +48,12 @@ func (a *App) CreateClass(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if err := json.NewDecoder(r.Body).Decode(&classData); err != nil {
-		http.Error(w, "Invalid JSON", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid JSON")
 		return
 	}
 
 	if classData.Weekday < 0 || classData.Weekday > 6 {
-		http.Error(w, "Invalid weekday", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid weekday")
 		return
 	}
 
@@ -65,11 +65,11 @@ func (a *App) CreateClass(w http.ResponseWriter, r *http.Request) {
 			`SELECT id FROM users WHERE lower(email) = lower(?)`,
 			strings.TrimSpace(classData.PrivateEmail)).Scan(&id)
 		if err == sql.ErrNoRows {
-			http.Error(w, t(GetLanguageFromRequest(r), "admin.unknown_email"), http.StatusBadRequest)
+			SvarFeilMelding(w, r, http.StatusBadRequest, t(GetLanguageFromRequest(r), "admin.unknown_email"))
 			return
 		}
 		if err != nil {
-			http.Error(w, "Could not look up user", http.StatusInternalServerError)
+			SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not look up user")
 			return
 		}
 		classData.PrivateUserID = id
@@ -83,11 +83,11 @@ func (a *App) CreateClass(w http.ResponseWriter, r *http.Request) {
 		var finst int
 		if err := a.DB.Conn.QueryRow(
 			`SELECT COUNT(*) FROM users WHERE id = ?`, classData.PrivateUserID).Scan(&finst); err != nil {
-			http.Error(w, "Could not check user", http.StatusInternalServerError)
+			SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not check user")
 			return
 		}
 		if finst == 0 {
-			http.Error(w, "Ukjend brukar for privat time", http.StatusBadRequest)
+			SvarFeilMelding(w, r, http.StatusBadRequest, "Ukjend brukar for privat time")
 			return
 		}
 		// Personal training is one participant. Not "unless someone says
@@ -111,20 +111,20 @@ func (a *App) CreateClass(w http.ResponseWriter, r *http.Request) {
 	if classData.GruppeID > 0 {
 		finst, err := a.DB.GruppeFinst(classData.GruppeID)
 		if err != nil || !finst {
-			http.Error(w, "Ukjend gruppe", http.StatusBadRequest)
+			SvarFeilMelding(w, r, http.StatusBadRequest, "Ukjend gruppe")
 			return
 		}
 	}
 
 	startTime, err := time.Parse("15:04", classData.StartTime)
 	if err != nil {
-		http.Error(w, "Invalid start time format", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid start time format")
 		return
 	}
 
 	endTime, err := time.Parse("15:04", classData.EndTime)
 	if err != nil {
-		http.Error(w, "Invalid end time format", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid end time format")
 		return
 	}
 
@@ -148,7 +148,7 @@ func (a *App) CreateClass(w http.ResponseWriter, r *http.Request) {
 	// a number somebody sent us.
 	if classData.StartWeekOffset > 0 {
 		if classData.StartWeekOffset > 53 {
-			http.Error(w, "Invalid start week", http.StatusBadRequest)
+			SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid start week")
 			return
 		}
 		fyrste = fyrste.AddDate(0, 0, 7*classData.StartWeekOffset)
@@ -199,11 +199,11 @@ func (a *App) CreateClass(w http.ResponseWriter, r *http.Request) {
 		// something, and a check that only exists in the browser is not a check.
 		if classData.RoomID > 0 {
 			if kollisjon, err := a.DB.KrevLedigRom(classData.RoomID, weekStartTime, weekEndTime); err == nil && kollisjon != nil {
-				http.Error(w, fmt.Sprintf("%s %s–%s: %s",
+				SvarFeilMelding(w, r, http.StatusConflict, fmt.Sprintf("%s %s–%s: %s",
 					t(GetLanguageFromRequest(r), "admin.room_busy"),
 					veggklokka(kollisjon.Start).Format("2.1. 15:04"),
 					veggklokka(kollisjon.Slutt).Format("15:04"),
-					kollisjon.Tittel), http.StatusConflict)
+					kollisjon.Tittel))
 				return
 			}
 		}
@@ -213,7 +213,7 @@ func (a *App) CreateClass(w http.ResponseWriter, r *http.Request) {
 
 	_, createdEventIDs, err := a.DB.LagSerie(timar)
 	if err != nil {
-		http.Error(w, "Could not create event", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not create event")
 		return
 	}
 
@@ -235,7 +235,7 @@ func (a *App) CreateClass(w http.ResponseWriter, r *http.Request) {
 		for _, id := range createdEventIDs {
 			if err := a.DB.SettPrivatTime(id, classData.PrivateUserID); err != nil {
 				log.Printf("privat time %d: %v", id, err)
-				http.Error(w, "Could not mark class private", http.StatusInternalServerError)
+				SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not mark class private")
 				return
 			}
 			// The session is booked the moment it is set up, and a clip goes with it —
@@ -258,7 +258,7 @@ func (a *App) CreateClass(w http.ResponseWriter, r *http.Request) {
 		for _, id := range createdEventIDs {
 			if err := a.DB.SettGruppePåTime(id, classData.GruppeID); err != nil {
 				log.Printf("gruppetime %d: %v", id, err)
-				http.Error(w, "Could not set group", http.StatusInternalServerError)
+				SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not set group")
 				return
 			}
 		}
@@ -271,8 +271,7 @@ func (a *App) CreateClass(w http.ResponseWriter, r *http.Request) {
 		"events_created": len(createdEventIDs),
 	}
 
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(response)
+	SvarJSON(w, response)
 }
 
 // vekedagssteg gives the number of days forward to the target day.
@@ -297,12 +296,12 @@ func (a *App) DeleteClass(w http.ResponseWriter, r *http.Request) {
 
 	classID, err := strconv.ParseInt(classIDStr, 10, 64)
 	if err != nil {
-		http.Error(w, "Invalid class ID", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid class ID")
 		return
 	}
 
 	if err := a.DB.DeleteEvent(classID); err != nil {
-		http.Error(w, "Could not delete class", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not delete class")
 		return
 	}
 
@@ -311,8 +310,7 @@ func (a *App) DeleteClass(w http.ResponseWriter, r *http.Request) {
 		"message": "Class deleted successfully",
 	}
 
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(response)
+	SvarJSON(w, response)
 }
 
 // UpdateClass updates a class/event
@@ -325,7 +323,7 @@ func (a *App) UpdateClass(w http.ResponseWriter, r *http.Request) {
 
 	classID, err := strconv.ParseInt(classIDStr, 10, 64)
 	if err != nil {
-		http.Error(w, "Invalid class ID", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid class ID")
 		return
 	}
 
@@ -343,26 +341,26 @@ func (a *App) UpdateClass(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if err := json.NewDecoder(r.Body).Decode(&updateData); err != nil {
-		http.Error(w, "Invalid JSON", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid JSON")
 		return
 	}
 
 	// Parse date and times (similar to create)
 	classDate, err := time.Parse("2006-01-02", updateData.Date)
 	if err != nil {
-		http.Error(w, "Invalid date format", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid date format")
 		return
 	}
 
 	startTime, err := time.Parse("15:04", updateData.StartTime)
 	if err != nil {
-		http.Error(w, "Invalid start time format", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid start time format")
 		return
 	}
 
 	endTime, err := time.Parse("15:04", updateData.EndTime)
 	if err != nil {
-		http.Error(w, "Invalid end time format", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid end time format")
 		return
 	}
 
@@ -385,7 +383,7 @@ func (a *App) UpdateClass(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if err := a.DB.UpdateEvent(event); err != nil {
-		http.Error(w, "Could not update class", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not update class")
 		return
 	}
 
@@ -394,6 +392,5 @@ func (a *App) UpdateClass(w http.ResponseWriter, r *http.Request) {
 		"message": "Class updated successfully",
 	}
 
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(response)
+	SvarJSON(w, response)
 }

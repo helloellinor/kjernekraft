@@ -12,14 +12,14 @@ import (
 // SetupTestData creates test users and data for development
 func (a *App) SetupTestData(w http.ResponseWriter, r *http.Request) {
 	if r.Method != "POST" {
-		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		SvarFeilMelding(w, r, http.StatusMethodNotAllowed, "Method not allowed")
 		return
 	}
 
 	err := a.setupTestData()
 	if err != nil {
 		log.Printf("Error setting up test data: %v", err)
-		http.Error(w, "Failed to setup test data", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Failed to setup test data")
 		return
 	}
 

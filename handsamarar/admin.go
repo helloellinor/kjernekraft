@@ -1,7 +1,6 @@
 package handsamarar
 
 import (
-	"encoding/json"
 	"kjernekraft/handsamarar/config"
 	"kjernekraft/handsamarar/modules"
 	"log"
@@ -17,19 +16,19 @@ func (a *App) AdminPage(w http.ResponseWriter, r *http.Request) {
 	events, err := a.DB.GetAllEvents()
 	if err != nil {
 		log.Printf("admin: kunde ikkje henta timar: %v", err)
-		http.Error(w, "Kunne ikke hente events", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Kunne ikke hente events")
 		return
 	}
 
 	freezeRequests, err := a.DB.GetPendingFreezeRequests()
 	if err != nil {
-		http.Error(w, "Kunne ikke hente frysingsforespørsler", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Kunne ikke hente frysingsforespørsler")
 		return
 	}
 
 	memberships, err := a.DB.GetAllMemberships()
 	if err != nil {
-		http.Error(w, "Kunne ikke hente medlemskap", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Kunne ikke hente medlemskap")
 		return
 	}
 
@@ -42,7 +41,7 @@ func (a *App) AdminPage(w http.ResponseWriter, r *http.Request) {
 	folk, err := a.DB.FolkOversyn()
 	if err != nil {
 		log.Printf("folkeoversyn: %v", err)
-		http.Error(w, "Kunne ikke hente brukere", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Kunne ikke hente brukere")
 		return
 	}
 
@@ -170,14 +169,13 @@ func (a *App) RejectFreezeRequest(w http.ResponseWriter, r *http.Request) {
 func frysingssvar(w http.ResponseWriter, r *http.Request, gjer func(int64) error, kvittering string) {
 	userID, err := strconv.ParseInt(r.URL.Query().Get("user_id"), 10, 64)
 	if err != nil || userID <= 0 {
-		http.Error(w, "Ugyldig brukar", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Ugyldig brukar")
 		return
 	}
 	if err := gjer(userID); err != nil {
 		log.Printf("frysing for brukar %d: %v", userID, err)
-		http.Error(w, "Kunde ikkje endra frysingi", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Kunde ikkje endra frysingi")
 		return
 	}
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]any{"success": true, "message": kvittering})
+	SvarJSON(w, map[string]any{"success": true, "message": kvittering})
 }

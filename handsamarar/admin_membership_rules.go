@@ -9,12 +9,11 @@ import (
 func (a *App) GetMembershipRules(w http.ResponseWriter, r *http.Request) {
 	rules, err := a.DB.GetMembershipRules()
 	if err != nil {
-		http.Error(w, "Could not retrieve membership rules", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not retrieve membership rules")
 		return
 	}
 
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(rules)
+	SvarJSON(w, rules)
 }
 
 func (a *App) SaveMembershipRules(w http.ResponseWriter, r *http.Request) {
@@ -22,12 +21,12 @@ func (a *App) SaveMembershipRules(w http.ResponseWriter, r *http.Request) {
 
 	var rules models.MembershipRules
 	if err := json.NewDecoder(r.Body).Decode(&rules); err != nil {
-		http.Error(w, "Invalid JSON", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid JSON")
 		return
 	}
 
 	if err := a.DB.SaveMembershipRules(&rules); err != nil {
-		http.Error(w, "Could not save membership rules", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not save membership rules")
 		return
 	}
 
@@ -36,6 +35,5 @@ func (a *App) SaveMembershipRules(w http.ResponseWriter, r *http.Request) {
 		"message": "Membership rules saved successfully",
 	}
 
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(response)
+	SvarJSON(w, response)
 }

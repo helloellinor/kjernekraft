@@ -17,18 +17,18 @@ func (a *App) Rabattkrav(w http.ResponseWriter, r *http.Request) {
 
 	kravID, err := strconv.ParseInt(r.URL.Query().Get("krav_id"), 10, 64)
 	if err != nil || kravID == 0 {
-		http.Error(w, "Invalid krav_id", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid krav_id")
 		return
 	}
 	svar := r.URL.Query().Get("svar")
 	if svar != "ja" && svar != "nei" {
-		http.Error(w, "Invalid svar (expected ja or nei)", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid svar (expected ja or nei)")
 		return
 	}
 
 	if err := a.DB.AvgjerRabattkrav(kravID, svar == "ja",
 		config.GetInstance().GetCurrentTime()); err != nil {
-		http.Error(w, t(GetLanguageFromRequest(r), "admin.rabatt_borte"), http.StatusConflict)
+		SvarFeilMelding(w, r, http.StatusConflict, t(GetLanguageFromRequest(r), "admin.rabatt_borte"))
 		return
 	}
 	w.WriteHeader(http.StatusOK)

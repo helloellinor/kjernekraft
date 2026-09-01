@@ -10,19 +10,18 @@ import (
 func (a *App) CreateEvent(w http.ResponseWriter, r *http.Request) {
 	var event models.Event
 	if err := json.NewDecoder(r.Body).Decode(&event); err != nil {
-		http.Error(w, "Invalid event data", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid event data")
 		return
 	}
 
 	eventID, err := a.DB.CreateEvent(event)
 	if err != nil {
-		http.Error(w, "Could not create event", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not create event")
 		return
 	}
 
 	event.ID = int(eventID)
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(event)
+	SvarJSON(w, event)
 }
 
 // GetAllEvents returns all events as JSON
@@ -33,12 +32,11 @@ func (a *App) GetAllEvents(w http.ResponseWriter, r *http.Request) {
 	user := brukaren(r)
 	events, err := a.DB.EventsSynlegeFor(int64(user.ID))
 	if err != nil {
-		http.Error(w, "Could not fetch events", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not fetch events")
 		return
 	}
 
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(events)
+	SvarJSON(w, events)
 }
 
 // EventSignup handles user signup for events
@@ -53,7 +51,7 @@ func (a *App) EventSignup(w http.ResponseWriter, r *http.Request) {
 	// Get event details to check timing restrictions
 	event, err := a.DB.GetEventByID(eventID)
 	if err != nil {
-		http.Error(w, "Event not found", http.StatusNotFound)
+		SvarFeilMelding(w, r, http.StatusNotFound, "Event not found")
 		return
 	}
 
@@ -62,14 +60,14 @@ func (a *App) EventSignup(w http.ResponseWriter, r *http.Request) {
 	// movable here too, or the two disagree about what "two hours" means.
 	now := a.Nå()
 	if event.StartTime.Sub(now).Hours() < 2 {
-		http.Error(w, "Cannot sign up for classes within 2 hours of start time", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Cannot sign up for classes within 2 hours of start time")
 		return
 	}
 
 	// Sign up user for event
 	err = a.DB.SignupUserForEvent(int64(user.ID), eventID)
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, err.Error())
 		return
 	}
 
@@ -89,7 +87,7 @@ func (a *App) EventCancelSignup(w http.ResponseWriter, r *http.Request) {
 	// Get event details to check timing restrictions
 	event, err := a.DB.GetEventByID(eventID)
 	if err != nil {
-		http.Error(w, "Event not found", http.StatusNotFound)
+		SvarFeilMelding(w, r, http.StatusNotFound, "Event not found")
 		return
 	}
 
@@ -98,7 +96,7 @@ func (a *App) EventCancelSignup(w http.ResponseWriter, r *http.Request) {
 	// movable here too, or the two disagree about what "two hours" means.
 	now := a.Nå()
 	if event.StartTime.Sub(now).Hours() < 2 {
-		http.Error(w, "Cannot cancel signup for classes within 2 hours of start time", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Cannot cancel signup for classes within 2 hours of start time")
 		return
 	}
 
@@ -108,12 +106,12 @@ func (a *App) EventCancelSignup(w http.ResponseWriter, r *http.Request) {
 	// paamelding er berre ei paamelding: ho gjeng, og det er heile saki.
 	privat, err := a.DB.ErPrivatTime(eventID)
 	if err != nil {
-		http.Error(w, "Event not found", http.StatusNotFound)
+		SvarFeilMelding(w, r, http.StatusNotFound, "Event not found")
 		return
 	}
 	if privat {
 		if err := a.DB.AvlysPrivatTime(eventID, int64(user.ID), now); err != nil {
-			http.Error(w, err.Error(), http.StatusBadRequest)
+			SvarFeilMelding(w, r, http.StatusBadRequest, err.Error())
 			return
 		}
 		w.WriteHeader(http.StatusOK)
@@ -124,7 +122,7 @@ func (a *App) EventCancelSignup(w http.ResponseWriter, r *http.Request) {
 	// Cancel user signup for event
 	err = a.DB.CancelUserSignupForEvent(int64(user.ID), eventID)
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, err.Error())
 		return
 	}
 

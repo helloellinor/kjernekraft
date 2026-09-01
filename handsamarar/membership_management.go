@@ -1,7 +1,6 @@
 package handsamarar
 
 import (
-	"encoding/json"
 	"kjernekraft/handsamarar/config"
 	"net/http"
 	"strconv"
@@ -20,7 +19,7 @@ func (a *App) AddMembership(w http.ResponseWriter, r *http.Request) {
 	userID := int64(user.ID)
 	err := a.DB.AddUserMembership(userID, membershipID)
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusConflict)
+		SvarFeilMelding(w, r, http.StatusConflict, err.Error())
 		return
 	}
 
@@ -29,8 +28,7 @@ func (a *App) AddMembership(w http.ResponseWriter, r *http.Request) {
 		"message": "Medlemskap lagt til!",
 	}
 
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(response)
+	SvarJSON(w, response)
 }
 
 // ChangeMembership handles changing a user's membership
@@ -86,7 +84,7 @@ func (a *App) RemoveMembership(w http.ResponseWriter, r *http.Request) {
 	userID := int64(user.ID)
 	err := a.DB.RemoveUserMembership(userID)
 	if err != nil {
-		http.Error(w, "Could not remove membership", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not remove membership")
 		return
 	}
 
@@ -95,8 +93,7 @@ func (a *App) RemoveMembership(w http.ResponseWriter, r *http.Request) {
 		"message": "Medlemskap avsluttet!",
 	}
 
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(response)
+	SvarJSON(w, response)
 }
 
 // CanChangeMembership checks if a user can change to a specific membership
@@ -107,14 +104,14 @@ func (a *App) CanChangeMembership(w http.ResponseWriter, r *http.Request) {
 	membershipIDStr := r.URL.Query().Get("membership_id")
 	membershipID, err := strconv.ParseInt(membershipIDStr, 10, 64)
 	if err != nil {
-		http.Error(w, "Invalid membership ID", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid membership ID")
 		return
 	}
 
 	userID := int64(user.ID)
 	canChange, reason := a.DB.KannByteMedlemskap(userID, membershipID, config.GetInstance().GetCurrentTime())
 	if !canChange {
-		http.Error(w, reason, http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, reason)
 		return
 	}
 
@@ -130,14 +127,14 @@ func (a *App) PurchaseKlippekort(w http.ResponseWriter, r *http.Request) {
 	packageIDStr := r.FormValue("package_id")
 	packageID, err := strconv.ParseInt(packageIDStr, 10, 64)
 	if err != nil {
-		http.Error(w, "Invalid package ID", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid package ID")
 		return
 	}
 
 	userID := int64(user.ID)
 	err = a.DB.PurchaseKlippekort(userID, packageID)
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, err.Error())
 		return
 	}
 
@@ -146,6 +143,5 @@ func (a *App) PurchaseKlippekort(w http.ResponseWriter, r *http.Request) {
 		"message": "Klippekort kjøpt!",
 	}
 
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(response)
+	SvarJSON(w, response)
 }

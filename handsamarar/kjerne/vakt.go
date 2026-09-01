@@ -319,13 +319,13 @@ func TeiknSida(w http.ResponseWriter, r *http.Request, name string, data map[str
 	}
 	if !ok {
 		log.Printf("malen %q finst ikkje", name)
-		http.Error(w, "Malen finst ikkje", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Malen finst ikkje")
 		return
 	}
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	if err := tmpl.ExecuteTemplate(w, "base", data); err != nil {
 		log.Printf("teikning av %q: %v", name, err)
-		http.Error(w, "Feil ved teikning av sida", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Feil ved teikning av sida")
 	}
 }

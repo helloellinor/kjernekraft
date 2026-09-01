@@ -1,7 +1,6 @@
 package handsamarar
 
 import (
-	"encoding/json"
 	"kjernekraft/database"
 	"net/http"
 	"strconv"
@@ -17,13 +16,13 @@ import (
 func (a *App) SettLøyve(w http.ResponseWriter, r *http.Request) {
 	brukarID, err := strconv.ParseInt(r.URL.Query().Get("brukar"), 10, 64)
 	if err != nil {
-		http.Error(w, "Ugild brukar", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Ugild brukar")
 		return
 	}
 
 	løyve := r.URL.Query().Get("loyve")
 	if !database.LøyveFinst(løyve) {
-		http.Error(w, "Ukjend loyve", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Ukjend loyve")
 		return
 	}
 	på := r.URL.Query().Get("paa") == "1"
@@ -33,25 +32,24 @@ func (a *App) SettLøyve(w http.ResponseWriter, r *http.Request) {
 	// kann framleis takast av *ein annan* administrator.
 	if løyve == database.LøyveAdmin && !på {
 		if sjolv := GetUserFromSession(r); sjolv != nil && int64(sjolv.ID) == brukarID {
-			http.Error(w, "Du kann ikkje taka administratorrolla di eigi", http.StatusConflict)
+			SvarFeilMelding(w, r, http.StatusConflict, "Du kann ikkje taka administratorrolla di eigi")
 			return
 		}
 	}
 
 	if err := a.DB.SettLøyve(brukarID, løyve, på); err != nil {
-		http.Error(w, "Kunde ikkje setja loyve", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Kunde ikkje setja loyve")
 		return
 	}
 
 	laerarar, err := a.DB.LærarNamn()
 	if err != nil {
-		http.Error(w, "Kunde ikkje henta lærarane", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Kunde ikkje henta lærarane")
 		return
 	}
 	if laerarar == nil {
 		laerarar = []string{}
 	}
 
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]interface{}{"laerarar": laerarar})
+	SvarJSON(w, map[string]interface{}{"laerarar": laerarar})
 }

@@ -16,12 +16,12 @@ import (
 func (a *App) HandsamaMelding(w http.ResponseWriter, r *http.Request) {
 	id, err := strconv.ParseInt(r.URL.Query().Get("melding_id"), 10, 64)
 	if err != nil || id == 0 {
-		http.Error(w, "Invalid melding_id", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid melding_id")
 		return
 	}
 
 	if err := a.DB.HandsamaMelding(id, config.GetInstance().GetCurrentTime()); err != nil {
-		http.Error(w, "Could not update melding", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not update melding")
 		return
 	}
 	w.WriteHeader(http.StatusOK)

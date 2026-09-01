@@ -1,7 +1,6 @@
 package handsamarar
 
 import (
-	"encoding/json"
 	"errors"
 	"kjernekraft/database"
 	"kjernekraft/models"
@@ -68,7 +67,7 @@ func (a *App) Innlogging(w http.ResponseWriter, r *http.Request) {
 		// Set user in session
 		err = SetUserInSession(w, r, user)
 		if err != nil {
-			http.Error(w, "Session error", http.StatusInternalServerError)
+			SvarFeilMelding(w, r, http.StatusInternalServerError, "Session error")
 			return
 		}
 
@@ -89,7 +88,7 @@ func (a *App) Innlogging(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+	SvarFeilMelding(w, r, http.StatusMethodNotAllowed, "Method not allowed")
 }
 
 // loginError turns the query parameter into a translation key. It returns
@@ -115,7 +114,7 @@ func loginError(code string) string {
 func (a *App) Logout(w http.ResponseWriter, r *http.Request) {
 	err := ClearUserSession(w, r)
 	if err != nil {
-		http.Error(w, "Logout error", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Logout error")
 		return
 	}
 
@@ -132,10 +131,10 @@ func (a *App) GetUserPaymentMethods(w http.ResponseWriter, r *http.Request) {
 	user := brukaren(r)
 	methods, err := a.DB.GetUserPaymentMethods(int64(user.ID))
 	if err != nil {
-		http.Error(w, "Could not fetch payment methods", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not fetch payment methods")
 		return
 	}
-	json.NewEncoder(w).Encode(methods)
+	SvarJSON(w, methods)
 }
 
 // AddUserHandler is gone. It accepted arbitrary JSON, set whatever

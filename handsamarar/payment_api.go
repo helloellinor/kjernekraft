@@ -171,14 +171,14 @@ func (a *App) Charges(w http.ResponseWriter, r *http.Request) {
 	// kvar htmx-forespurnad utan å gjera malendringar trege å sjå.
 	t, ok := GetTemplateManager().GetTemplate("modules/membership/charges")
 	if !ok {
-		http.Error(w, "Template error", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Template error")
 		log.Printf("Charges template not found")
 		return
 	}
 
 	w.Header().Set("Content-Type", "text/html")
 	if err := t.ExecuteTemplate(w, "charges_module", data); err != nil {
-		http.Error(w, "Template execution error", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Template execution error")
 		log.Printf("Error executing charges template: %v", err)
 	}
 }
@@ -188,7 +188,7 @@ func (a *App) SetDefaultPaymentMethod(w http.ResponseWriter, r *http.Request) {
 	paymentMethodIDStr := r.FormValue("payment_method_id")
 	_, err := strconv.Atoi(paymentMethodIDStr)
 	if err != nil {
-		http.Error(w, "Invalid payment method ID", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid payment method ID")
 		return
 	}
 
@@ -203,7 +203,7 @@ func (a *App) RemovePaymentMethod(w http.ResponseWriter, r *http.Request) {
 	paymentMethodIDStr := r.FormValue("payment_method_id")
 	_, err := strconv.Atoi(paymentMethodIDStr)
 	if err != nil {
-		http.Error(w, "Invalid payment method ID", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid payment method ID")
 		return
 	}
 

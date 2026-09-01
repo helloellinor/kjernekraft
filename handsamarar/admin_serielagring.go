@@ -158,20 +158,20 @@ func (a *App) LagraSerie(w http.ResponseWriter, r *http.Request) {
 	lang := GetLanguageFromRequest(r)
 	s, err := lesSerieskjema(r)
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, err.Error())
 		return
 	}
 
 	no := config.GetInstance().GetCurrentTime()
 	timar, err := a.DB.GetFutureEventsBySerie(s.SerieID, no)
 	if err != nil {
-		http.Error(w, "Could not fetch classes", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not fetch classes")
 		return
 	}
 
 	romnamn, err := a.romNamn(s.RomID)
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, err.Error())
 		return
 	}
 
@@ -201,16 +201,16 @@ func (a *App) LagraSerie(w http.ResponseWriter, r *http.Request) {
 
 	// ---- prøva ----
 	if melding, ok := a.serieKrasjarIRom(r, s.SerieID, s.RomID, flyttingar); !ok {
-		http.Error(w, melding, http.StatusConflict)
+		SvarFeilMelding(w, r, http.StatusConflict, melding)
 		return
 	}
 	if s.Plassar > 0 {
 		full, err := a.DB.KrevLedigPlass(s.SerieID, s.Plassar, no)
 		if err == nil && full != nil {
-			http.Error(w, fmt.Sprintf("%s %s: %d %s",
+			SvarFeilMelding(w, r, http.StatusConflict, fmt.Sprintf("%s %s: %d %s",
 				t(lang, "admin.seats_taken"),
 				veggklokka(full.Start).Format("2.1."),
-				full.Paamelde, t(lang, "admin.enrolled")), http.StatusConflict)
+				full.Paamelde, t(lang, "admin.enrolled")))
 			return
 		}
 	}
@@ -223,13 +223,13 @@ func (a *App) LagraSerie(w http.ResponseWriter, r *http.Request) {
 		}
 		sort.Slice(ider, func(i, j int) bool { return ider[i] < ider[j] })
 		if err := a.DB.AvlysFleire(ider); err != nil {
-			http.Error(w, "Could not cancel classes", http.StatusInternalServerError)
+			SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not cancel classes")
 			return
 		}
 	}
 
 	if err := a.DB.UpdateSerieTitle(s.SerieID, s.Tittel, no); err != nil {
-		http.Error(w, "Could not save title", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not save title")
 		return
 	}
 	// The teacher is written only when someone has touched the field.
@@ -245,22 +245,22 @@ func (a *App) LagraSerie(w http.ResponseWriter, r *http.Request) {
 	// two are equal, nobody asked for anything here.
 	if s.Lærar != s.LærarFyrr {
 		if err := a.DB.UpdateSerieTeacher(s.SerieID, s.Lærar, no); err != nil {
-			http.Error(w, "Could not save teacher", http.StatusInternalServerError)
+			SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not save teacher")
 			return
 		}
 	}
 	if err := a.DB.UpdateSerieClassType(s.SerieID, s.Slag, no); err != nil {
-		http.Error(w, "Could not save class type", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not save class type")
 		return
 	}
 	if s.RomID > 0 {
 		if err := a.DB.UpdateSerieRoom(s.SerieID, s.RomID, romnamn, no); err != nil {
-			http.Error(w, "Could not save room", http.StatusInternalServerError)
+			SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not save room")
 			return
 		}
 	}
 	if err := a.DB.UpdateSerieCapacity(s.SerieID, s.Plassar, no); err != nil {
-		http.Error(w, "Could not save capacity", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not save capacity")
 		return
 	}
 	// Gruppa gjeld heile serien: er reformer-timen open for dei
@@ -268,20 +268,20 @@ func (a *App) LagraSerie(w http.ResponseWriter, r *http.Request) {
 	if s.GruppeID > 0 {
 		finst, err := a.DB.GruppeFinst(s.GruppeID)
 		if err != nil || !finst {
-			http.Error(w, "Ukjend gruppe", http.StatusBadRequest)
+			SvarFeilMelding(w, r, http.StatusBadRequest, "Ukjend gruppe")
 			return
 		}
 	}
 	if err := a.DB.SetSerieGruppe(s.SerieID, s.GruppeID, no); err != nil {
-		http.Error(w, "Could not save group", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not save group")
 		return
 	}
 	if err := a.DB.UpdateSerieDescription(s.SerieID, s.Skildring, no); err != nil {
-		http.Error(w, "Could not save description", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not save description")
 		return
 	}
 	if err := a.DB.FlyttFleire(flyttingar); err != nil {
-		http.Error(w, "Could not save times", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not save times")
 		return
 	}
 
@@ -292,14 +292,14 @@ func (a *App) LagraSerie(w http.ResponseWriter, r *http.Request) {
 			continue
 		}
 		if err := a.DB.UpdateEventTeacher(id, namn); err != nil {
-			http.Error(w, "Could not save substitute", http.StatusInternalServerError)
+			SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not save substitute")
 			return
 		}
 	}
 
 	if s.Veker > 0 {
 		if melding, ok := a.forlengSerie(r, s.SerieID, s.Veker, no); !ok {
-			http.Error(w, melding, http.StatusConflict)
+			SvarFeilMelding(w, r, http.StatusConflict, melding)
 			return
 		}
 	}

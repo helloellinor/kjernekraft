@@ -2,7 +2,6 @@ package handsamarar
 
 import (
 	"crypto/sha256"
-	"encoding/json"
 	"fmt"
 	"log"
 	"net/http"
@@ -116,7 +115,7 @@ func (a *App) Innsjekk(w http.ResponseWriter, r *http.Request) {
 	timar, err := a.DB.TimarIVindauget(nå, innsjekkFyre, innsjekkEtter)
 	if err != nil {
 		log.Printf("innsjekk: %v", err)
-		http.Error(w, "Kunne ikkje henta timane", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Kunne ikkje henta timane")
 		return
 	}
 
@@ -127,7 +126,7 @@ func (a *App) Innsjekk(w http.ResponseWriter, r *http.Request) {
 	paamelde, err := a.DB.PaameldeTilTimar(eventIDs)
 	if err != nil {
 		log.Printf("innsjekk, paamelde: %v", err)
-		http.Error(w, "Kunne ikkje henta dei påmelde", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Kunne ikkje henta dei påmelde")
 		return
 	}
 
@@ -163,7 +162,7 @@ func (a *App) Innsjekk(w http.ResponseWriter, r *http.Request) {
 // fourth; now a handler missing it shows.
 func innsjekkKrav(w http.ResponseWriter, r *http.Request) (int64, int64, bool) {
 	if !innsjekkLaastOpp(r) {
-		http.Error(w, "Skjermen er laast", http.StatusForbidden)
+		SvarFeilMelding(w, r, http.StatusForbidden, "Skjermen er laast")
 		return 0, 0, false
 	}
 	eventID, ok := skjemaTal(w, r, "event")
@@ -189,18 +188,17 @@ func (a *App) InnsjekkKryss(w http.ResponseWriter, r *http.Request) {
 	// The window applies here too, not only on the page. Without this check
 	// anyone could POST themselves into any class at any time — the page is
 	// open, so the route is too.
-	if !a.krevInnsjekkVindauge(w, nå, eventID) {
+	if !a.krevInnsjekkVindauge(w, r, nå, eventID) {
 		return
 	}
 
 	if err := a.DB.MerkFrammote(eventID, userID, nå); err != nil {
 		log.Printf("merk frammøte: %v", err)
-		http.Error(w, "Feil", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Feil")
 		return
 	}
 
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]any{
+	SvarJSON(w, map[string]any{
 		"ok":     true,
 		"klokke": nå.Format("15:04"),
 	})
@@ -215,26 +213,25 @@ func (a *App) InnsjekkAngre(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	nå := config.GetInstance().GetCurrentTime()
-	if !a.krevInnsjekkVindauge(w, nå, eventID) {
+	if !a.krevInnsjekkVindauge(w, r, nå, eventID) {
 		return
 	}
 
 	if err := a.DB.FjernFrammote(eventID, userID); err != nil {
 		log.Printf("innsjekk, angra kryss: %v", err)
-		http.Error(w, "Feil", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Feil")
 		return
 	}
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]any{"ok": true})
+	SvarJSON(w, map[string]any{"ok": true})
 }
 
 // krevInnsjekkVindauge says whether the class is in the window now, and writes the
 // answer itself when it is not. Every kiosk route has to ask first — the
 // page is open, so the window is the whole guard.
-func (a *App) krevInnsjekkVindauge(w http.ResponseWriter, nå time.Time, eventID int64) bool {
+func (a *App) krevInnsjekkVindauge(w http.ResponseWriter, r *http.Request, nå time.Time, eventID int64) bool {
 	timar, err := a.DB.TimarIVindauget(nå, innsjekkFyre, innsjekkEtter)
 	if err != nil {
-		http.Error(w, "Feil", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Feil")
 		return false
 	}
 	for _, e := range timar {
@@ -242,7 +239,7 @@ func (a *App) krevInnsjekkVindauge(w http.ResponseWriter, nå time.Time, eventID
 			return true
 		}
 	}
-	http.Error(w, "Timen er ikkje open for innsjekk", http.StatusForbidden)
+	SvarFeilMelding(w, r, http.StatusForbidden, "Timen er ikkje open for innsjekk")
 	return false
 }
 
@@ -256,29 +253,29 @@ func (a *App) krevInnsjekkVindauge(w http.ResponseWriter, nå time.Time, eventID
 // namn og ingenting anna enn namn.
 func (a *App) InnsjekkSok(w http.ResponseWriter, r *http.Request) {
 	if !innsjekkLaastOpp(r) {
-		http.Error(w, "Skjermen er laast", http.StatusForbidden)
+		SvarFeilMelding(w, r, http.StatusForbidden, "Skjermen er laast")
 		return
 	}
 	eventID, err := strconv.ParseInt(r.FormValue("event"), 10, 64)
 	if err != nil {
-		http.Error(w, "Ugyldig", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Ugyldig")
 		return
 	}
 	nå := config.GetInstance().GetCurrentTime()
-	if !a.krevInnsjekkVindauge(w, nå, eventID) {
+	if !a.krevInnsjekkVindauge(w, r, nå, eventID) {
 		return
 	}
 
 	q := strings.TrimSpace(r.FormValue("q"))
 	if utf8.RuneCountInString(q) < innsjekkSokMinst {
-		http.Error(w, "For stutt", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "For stutt")
 		return
 	}
 
 	folk, err := a.DB.SokTilInnsjekk(q, eventID, innsjekkSokGrense)
 	if err != nil {
 		log.Printf("innsjekk, søk: %v", err)
-		http.Error(w, "Feil", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Feil")
 		return
 	}
 
@@ -290,8 +287,7 @@ func (a *App) InnsjekkSok(w http.ResponseWriter, r *http.Request) {
 	for _, p := range folk {
 		ut = append(ut, treff{ID: p.UserID, Namn: p.Namn})
 	}
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]any{"folk": ut})
+	SvarJSON(w, map[string]any{"folk": ut})
 }
 
 // InnsjekkDropin melder ein på og kryssar av, i eitt: personen
@@ -303,7 +299,7 @@ func (a *App) InnsjekkDropin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	nå := config.GetInstance().GetCurrentTime()
-	if !a.krevInnsjekkVindauge(w, nå, eventID) {
+	if !a.krevInnsjekkVindauge(w, r, nå, eventID) {
 		return
 	}
 
@@ -312,7 +308,7 @@ func (a *App) InnsjekkDropin(w http.ResponseWriter, r *http.Request) {
 		// kapasitet — er «det vart ikkje plass» sedd frå skjermen.
 		// Skiljet ligg i loggen, ikkje i vestibylen.
 		log.Printf("innsjekk, drop-in paa %d: %v", eventID, err)
-		http.Error(w, "Vart ikkje plass", http.StatusConflict)
+		SvarFeilMelding(w, r, http.StatusConflict, "Vart ikkje plass")
 		return
 	}
 	if err := a.DB.MerkFrammote(eventID, userID, nå); err != nil {
@@ -321,8 +317,7 @@ func (a *App) InnsjekkDropin(w http.ResponseWriter, r *http.Request) {
 		log.Printf("innsjekk, kryss etter drop-in: %v", err)
 	}
 
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]any{
+	SvarJSON(w, map[string]any{
 		"ok":     true,
 		"klokke": nå.Format("15:04"),
 	})

@@ -1,7 +1,6 @@
 package handsamarar
 
 import (
-	"encoding/json"
 	"fmt"
 	"kjernekraft/handsamarar/kjerne"
 	"net/http"
@@ -19,18 +18,18 @@ func (a *App) RoomConflict(w http.ResponseWriter, r *http.Request) {
 
 	romID, err := strconv.ParseInt(q.Get("room_id"), 10, 64)
 	if err != nil {
-		http.Error(w, "ugyldig room_id", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "ugyldig room_id")
 		return
 	}
 
 	start, err := time.ParseInLocation("2006-01-02 15:04", q.Get("date")+" "+q.Get("start"), kjerne.OsloLoc)
 	if err != nil {
-		http.Error(w, "ugyldig starttid", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "ugyldig starttid")
 		return
 	}
 	slutt, err := time.ParseInLocation("2006-01-02 15:04", q.Get("date")+" "+q.Get("end"), kjerne.OsloLoc)
 	if err != nil {
-		http.Error(w, "ugyldig slutttid", http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "ugyldig slutttid")
 		return
 	}
 	// Ein time som kryssar midnatt endar dagen etter.
@@ -40,7 +39,7 @@ func (a *App) RoomConflict(w http.ResponseWriter, r *http.Request) {
 
 	kollisjon, err := a.DB.KrevLedigRom(romID, start, slutt)
 	if err != nil {
-		http.Error(w, "kunde ikkje sjaa etter konflikt", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "kunde ikkje sjaa etter konflikt")
 		return
 	}
 
@@ -54,6 +53,5 @@ func (a *App) RoomConflict(w http.ResponseWriter, r *http.Request) {
 			kollisjon.Tittel, kollisjon.Lærar)
 	}
 
-	w.Header().Set("Content-Type", "application/json")
-	_ = json.NewEncoder(w).Encode(svar)
+	SvarJSON(w, svar)
 }

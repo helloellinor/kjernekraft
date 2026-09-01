@@ -43,7 +43,7 @@ func (a *App) ElevTimeplan(w http.ResponseWriter, r *http.Request) {
 		// Feilen vart slukt her. Ein 500 utan grunn i loggen er ein
 		// feil ein lyt finna att med gissing.
 		log.Printf("vika %s: %v", targetMonday.Format("2006-01-02"), err)
-		http.Error(w, "Could not fetch week's events", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not fetch week's events")
 		return
 	}
 

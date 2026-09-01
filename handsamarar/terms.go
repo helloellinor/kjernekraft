@@ -50,7 +50,7 @@ func (a *App) Terms(w http.ResponseWriter, r *http.Request) {
 	body, err := vilkaarsinnhald()
 	if err != nil {
 		log.Printf("vilkaar: %v", err)
-		http.Error(w, "Kunde ikkje lasta vilkaari", http.StatusInternalServerError)
+		SvarFeilMelding(w, r, http.StatusInternalServerError, "Kunde ikkje lasta vilkaari")
 		return
 	}
 

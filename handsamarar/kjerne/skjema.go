@@ -18,7 +18,7 @@ import (
 func SkjemaTal(w http.ResponseWriter, r *http.Request, nykel string) (int64, bool) {
 	n, err := strconv.ParseInt(r.FormValue(nykel), 10, 64)
 	if err != nil {
-		http.Error(w, "Ugyldig "+nykel, http.StatusBadRequest)
+		SvarFeilMelding(w, r, http.StatusBadRequest, "Ugyldig "+nykel)
 		return 0, false
 	}
 	return n, true
