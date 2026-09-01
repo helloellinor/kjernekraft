@@ -198,7 +198,7 @@ func (a *App) CreateClass(w http.ResponseWriter, r *http.Request) {
 		// here too: the page may have stood open while somebody else added
 		// something, and a check that only exists in the browser is not a check.
 		if classData.RoomID > 0 {
-			if kollisjon, err := a.DB.RoomConflict(classData.RoomID, weekStartTime, weekEndTime); err == nil && kollisjon != nil {
+			if kollisjon, err := a.DB.KrevLedigRom(classData.RoomID, weekStartTime, weekEndTime); err == nil && kollisjon != nil {
 				http.Error(w, fmt.Sprintf("%s %s–%s: %s",
 					t(GetLanguageFromRequest(r), "admin.room_busy"),
 					veggklokka(kollisjon.Start).Format("2.1. 15:04"),

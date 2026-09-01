@@ -205,7 +205,7 @@ func (a *App) LagraSerie(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if s.Plassar > 0 {
-		full, err := a.DB.PaameldeYver(s.SerieID, s.Plassar, no)
+		full, err := a.DB.KrevLedigPlass(s.SerieID, s.Plassar, no)
 		if err == nil && full != nil {
 			http.Error(w, fmt.Sprintf("%s %s: %d %s",
 				t(lang, "admin.seats_taken"),
@@ -339,7 +339,7 @@ func (a *App) serieKrasjarIRom(r *http.Request, serieID, romID int64, flyttingar
 		return "", true
 	}
 	for _, f := range flyttingar {
-		kollisjon, err := a.DB.RoomConflictUtanSerie(romID, serieID, f.Start, f.Slutt)
+		kollisjon, err := a.DB.KrevLedigRomUtanSerie(romID, serieID, f.Start, f.Slutt)
 		if err != nil || kollisjon == nil {
 			continue
 		}
@@ -364,7 +364,7 @@ func (a *App) forlengSerie(r *http.Request, serieID int64, veker int, no time.Ti
 		start := siste.StartTime.AddDate(0, 0, 7*i)
 		slutt := siste.EndTime.AddDate(0, 0, 7*i)
 		if siste.RoomID > 0 {
-			kollisjon, err := a.DB.RoomConflictUtanSerie(int64(siste.RoomID), serieID, start, slutt)
+			kollisjon, err := a.DB.KrevLedigRomUtanSerie(int64(siste.RoomID), serieID, start, slutt)
 			if err == nil && kollisjon != nil {
 				return fmt.Sprintf("%s %s–%s: %s",
 					t(GetLanguageFromRequest(r), "admin.room_busy"),

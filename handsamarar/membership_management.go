@@ -46,7 +46,7 @@ func (a *App) ChangeMembership(w http.ResponseWriter, r *http.Request) {
 	userID := int64(user.ID)
 
 	// Check if membership change is allowed
-	canChange, reason := a.DB.CanChangeMembership(userID, membershipID, config.GetInstance().GetCurrentTime())
+	canChange, reason := a.DB.KannByteMedlemskap(userID, membershipID, config.GetInstance().GetCurrentTime())
 	if !canChange {
 		svarFeilMelding(w, r, http.StatusBadRequest, reason)
 		return
@@ -112,7 +112,7 @@ func (a *App) CanChangeMembership(w http.ResponseWriter, r *http.Request) {
 	}
 
 	userID := int64(user.ID)
-	canChange, reason := a.DB.CanChangeMembership(userID, membershipID, config.GetInstance().GetCurrentTime())
+	canChange, reason := a.DB.KannByteMedlemskap(userID, membershipID, config.GetInstance().GetCurrentTime())
 	if !canChange {
 		http.Error(w, reason, http.StatusBadRequest)
 		return

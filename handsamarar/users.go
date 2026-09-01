@@ -40,7 +40,7 @@ func (a *App) Innlogging(w http.ResponseWriter, r *http.Request) {
 		// mange adressor mot den same kontoen vert stogga av den hine.
 		ipKey := "ip:" + clientKey(r)
 		userKey := "e-post:" + email
-		if bremsaPå() && (loginAttempts.Blocked(ipKey) || loginAttempts.Blocked(userKey)) {
+		if bremsaPå() && (loginAttempts.ErStengd(ipKey) || loginAttempts.ErStengd(userKey)) {
 			http.Redirect(w, r, "/innlogging?error=blocked", http.StatusSeeOther)
 			return
 		}

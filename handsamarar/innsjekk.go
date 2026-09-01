@@ -189,7 +189,7 @@ func (a *App) InnsjekkKryss(w http.ResponseWriter, r *http.Request) {
 	// The window applies here too, not only on the page. Without this check
 	// anyone could POST themselves into any class at any time — the page is
 	// open, so the route is too.
-	if !a.innsjekkOpen(w, nå, eventID) {
+	if !a.krevInnsjekkVindauge(w, nå, eventID) {
 		return
 	}
 
@@ -215,7 +215,7 @@ func (a *App) InnsjekkAngre(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	nå := config.GetInstance().GetCurrentTime()
-	if !a.innsjekkOpen(w, nå, eventID) {
+	if !a.krevInnsjekkVindauge(w, nå, eventID) {
 		return
 	}
 
@@ -228,10 +228,10 @@ func (a *App) InnsjekkAngre(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(map[string]any{"ok": true})
 }
 
-// innsjekkOpen says whether the class is in the window now, and writes the
+// krevInnsjekkVindauge says whether the class is in the window now, and writes the
 // answer itself when it is not. Every kiosk route has to ask first — the
 // page is open, so the window is the whole guard.
-func (a *App) innsjekkOpen(w http.ResponseWriter, nå time.Time, eventID int64) bool {
+func (a *App) krevInnsjekkVindauge(w http.ResponseWriter, nå time.Time, eventID int64) bool {
 	timar, err := a.DB.TimarIVindauget(nå, innsjekkFyre, innsjekkEtter)
 	if err != nil {
 		http.Error(w, "Feil", http.StatusInternalServerError)
@@ -265,7 +265,7 @@ func (a *App) InnsjekkSok(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	nå := config.GetInstance().GetCurrentTime()
-	if !a.innsjekkOpen(w, nå, eventID) {
+	if !a.krevInnsjekkVindauge(w, nå, eventID) {
 		return
 	}
 
@@ -303,7 +303,7 @@ func (a *App) InnsjekkDropin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	nå := config.GetInstance().GetCurrentTime()
-	if !a.innsjekkOpen(w, nå, eventID) {
+	if !a.krevInnsjekkVindauge(w, nå, eventID) {
 		return
 	}
 

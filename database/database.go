@@ -571,7 +571,7 @@ func kopleTimarTilSeriar(tx *sql.Tx) error {
 	return nil
 }
 
-// RoomConflict gives the first class already in the room that overlaps
+// KrevLedigRom gives the first class already in the room that overlaps
 // the interval, or nil.
 //
 // Two intervals overlap when one starts before the other ends and ends
@@ -589,7 +589,7 @@ func kopleTimarTilSeriar(tx *sql.Tx) error {
 // have landed on the wrong day.
 func veggtekst(t time.Time) string { return t.Format("2006-01-02 15:04:05") }
 
-func (db *Database) RoomConflict(romID int64, start, slutt time.Time) (*Romkollisjon, error) {
+func (db *Database) KrevLedigRom(romID int64, start, slutt time.Time) (*Romkollisjon, error) {
 	var k Romkollisjon
 	err := db.Conn.QueryRow(`
 		SELECT title, COALESCE(teacher_name, ''), start_time, end_time
@@ -607,13 +607,13 @@ func (db *Database) RoomConflict(romID int64, start, slutt time.Time) (*Romkolli
 	return &k, nil
 }
 
-// RoomConflictUtanSerie er den same prøva, men blind for serien sine
+// KrevLedigRomUtanSerie er den same prøva, men blind for serien sine
 // eigne timar.
 //
 // Flytter ein heile serien til eit nytt klokkeslett, står dei gamle
 // radene framleis i det gamle sporet medan prøva gjeng. Utan unntaket
 // hadde serien kollidert med seg sjølv og ingen ting late seg flytta.
-func (db *Database) RoomConflictUtanSerie(romID, serieID int64, start, slutt time.Time) (*Romkollisjon, error) {
+func (db *Database) KrevLedigRomUtanSerie(romID, serieID int64, start, slutt time.Time) (*Romkollisjon, error) {
 	var k Romkollisjon
 	err := db.Conn.QueryRow(`
 		SELECT title, COALESCE(teacher_name, ''), start_time, end_time
@@ -1096,13 +1096,13 @@ func (db *Database) UpdateSerieCapacity(serieID int64, plassar int, frå time.Ti
 	return err
 }
 
-// PaameldeYver gives the first future class in the series with more
+// KrevLedigPlass gives the first future class in the series with more
 // signups than `plassar`, if any.
 //
 // Setting places below what is already sold is not a question of what the
 // database tolerates — it is a question of who loses their place. So it
 // is asked first, and the answer carries the date and the number.
-func (db *Database) PaameldeYver(serieID int64, plassar int, frå time.Time) (*Overfylt, error) {
+func (db *Database) KrevLedigPlass(serieID int64, plassar int, frå time.Time) (*Overfylt, error) {
 	var o Overfylt
 	err := db.Conn.QueryRow(`
 		SELECT start_time, current_enrolment
@@ -1742,8 +1742,8 @@ func (db *Database) GetMembershipByID(membershipID int64) (*models.Membership, e
 	return &membership, nil
 }
 
-// CanChangeMembership checks if a user can change to a specific membership
-func (db *Database) CanChangeMembership(userID int64, newMembershipID int64, nå time.Time) (bool, string) {
+// KannByteMedlemskap checks if a user can change to a specific membership
+func (db *Database) KannByteMedlemskap(userID int64, newMembershipID int64, nå time.Time) (bool, string) {
 	// Get membership rules
 	rules, err := db.GetMembershipRules()
 	if err != nil {

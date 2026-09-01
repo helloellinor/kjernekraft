@@ -37,7 +37,7 @@ func (a *App) RoomConflict(w http.ResponseWriter, r *http.Request) {
 		slutt = slutt.AddDate(0, 0, 1)
 	}
 
-	kollisjon, err := a.DB.RoomConflict(romID, start, slutt)
+	kollisjon, err := a.DB.KrevLedigRom(romID, start, slutt)
 	if err != nil {
 		http.Error(w, "kunde ikkje sjaa etter konflikt", http.StatusInternalServerError)
 		return

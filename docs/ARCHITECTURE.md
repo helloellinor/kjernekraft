@@ -1051,6 +1051,24 @@ this document exists.
 
 ---
 
+### 9.9 A requirement and a question have the same shape
+
+The Nynorsk side has grown a vocabulary nobody wrote down: `ErPrivatTime` and
+`ErUtviklarID` take `Er-`; `HarFriMedlemskap` and `HarLøyve` take `Har-`;
+`KannSjåTimen` takes `Kann-`; `GruppeFinst` takes `-Finst`. The English side
+has the same kind of function under no rule at all — `CanChangeMembership`,
+`Blocked`, `innsjekkOpen`. Same job, three shapes, and the vocabulary stops at
+the language boundary.
+
+Under the prefix sit two different kinds, which is the part that matters.
+`HarLøyve` answers a question about the world and leaves the caller to decide.
+`PaameldeYver` enforces a policy: a caller that proceeds anyway has produced a
+bug. Both were `bool`, and `bool` throws away the one thing an enforcement has
+to carry — the reason it said no, which is also the sentence the user reads.
+§11.5 already fixed this for three probes by giving them result types
+(`*Overfylt`, `*Romkollisjon`). The rule behind that fix is not written down,
+so the next one will come back as a `bool`.
+
 ## 10. Proposed rules
 
 Proposals, not decisions. Stated as rules so they can be argued with concretely.
@@ -1119,6 +1137,39 @@ Replace `/api/admin/class/*` with `/api/admin/class/{id}` and
 code hand-parses a path because the router's own facility was never reached for
 (§2.13.1).
 
+### R9 — A question keeps its modal; a requirement is `Krev` and says why
+
+Predicates keep the modal or copula they already have — `Er-`, `Har-`, `Kann-`,
+`-Finst` — and return `(bool, error)`. The modal is not decoration. Being an
+auxiliary it *requires a main verb*, so the action stays in the name:
+`KannSjåTimen` keeps **sjå**. That is what stops the name collapsing into an
+invented abstraction.
+
+Requirements take `Krev` and return `error`; `nil` means allowed, and the error
+carries the reason shown to the user. `Krev` is lexical, so it takes an object
+— and that object must be a noun already in §8.1. `KrevLedigPlass` and
+`KrevLedigRom` pass. `KrevSynsrett` does not: "synsrett" is a word invented to
+satisfy the grammar, and the inability to name the object is the signal that
+the requirement is not yet sharp. When that happens it is a question, not a
+requirement, and it keeps its modal.
+
+    PaameldeYver          → KrevLedigPlass
+    DB.RoomConflict       → KrevLedigRom          (also ends the collision
+                                                   with the handler of the
+                                                   same name)
+    innsjekkOpen          → krevInnsjekkVindauge  (unexported stays
+                                                   unexported)
+    CanChangeMembership   → KannByteMedlemskap    (a question, not a rule)
+    attemptCounter.Blocked → ErStengd
+    KannSjåTimen, HarLøyve, ErPrivatTime          unchanged — already right
+
+Complements §9.7: that rule governs the readers (`Get` and its absence), this
+one the predicates and the guards. Resolves §9.9.
+
+Independent of §11.1: none of these names contain `Event`, so this rule can be
+applied before the `Event`/`Time` decision lands.
+
+
 ---
 
 ## 11. What is decided, and what is open
@@ -1149,7 +1200,7 @@ code hand-parses a path because the router's own facility was never reached for
    §9.1 impossible.
 5. ~~**Should the narrow database probes return `models.Event` at all?**~~
    **Resolved.** `RoomConflict` and `RoomConflictUtanSerie` now return
-   `*Romkollisjon`, `PaameldeYver` returns `*Overfylt`, `GetFutureEventsBySerie`
+   `*Romkollisjon`, `KrevLedigPlass` returns `*Overfylt`, `GetFutureEventsBySerie`
    returns `[]SerieTime`, and `NettFrammott` returns a plain `bool` — every
    caller only ever asked *whether*, never *which*. The types are declared in
    `database/timekolonnar.go` beside `eventKolonnar`, with a comment explaining

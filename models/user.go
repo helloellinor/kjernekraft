@@ -30,7 +30,7 @@ type User struct {
 //
 // The rule lives here and not in the handler, because two places ask for
 // it: the surface, which decides which prices you see, and
-// CanChangeMembership, which decides whether you may switch to them. In two
+// KannByteMedlemskap, which decides whether you may switch to them. In two
 // places, the list could show you a price you were not allowed to buy.
 //
 // Two ways in, different in nature. Senior follows from the birth date — a

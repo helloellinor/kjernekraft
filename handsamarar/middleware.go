@@ -233,9 +233,9 @@ type attemptRecord struct {
 
 var loginAttempts = &attemptCounter{attempts: make(map[string]*attemptRecord)}
 
-// Blocked says whether the key is locked out, clearing expired entries
+// ErStengd says whether the key is locked out, clearing expired entries
 // as it goes.
-func (c *attemptCounter) Blocked(key string) bool {
+func (c *attemptCounter) ErStengd(key string) bool {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	c.sweep()

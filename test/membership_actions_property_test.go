@@ -32,7 +32,7 @@ type ChangeMembershipAction struct {
 
 func (a *ChangeMembershipAction) Apply(state *MembershipState, db *database.Database) error {
 	// Simulate checking if membership change is allowed
-	canChange, _ := db.CanChangeMembership(state.UserID, a.NewMembershipID, time.Now())
+	canChange, _ := db.KannByteMedlemskap(state.UserID, a.NewMembershipID, time.Now())
 	if !canChange {
 		return nil // Not allowed, but not an error for testing
 	}
