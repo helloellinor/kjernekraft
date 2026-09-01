@@ -1,4 +1,4 @@
-package handsamarar
+package vising
 
 import (
 	"math"
@@ -27,9 +27,9 @@ func TestAltITimemerketLiggInnanforKassen(t *testing.T) {
 				namn, x, y, b, h, MarkWidth, MarkHeight)
 		}
 	}
-	kasse("kroppen", kroppX, kroppY, kroppB, kroppH)
+	kasse("kroppen", KroppX, KroppY, KroppB, KroppH)
 	kasse("fana", faneX, faneY, faneB, faneH)
-	kasse("vindauga", ruteX, ruteY, ruteB, ruteH)
+	kasse("vindauga", RuteX, RuteY, RuteB, ruteH)
 	kasse("skiva", skiveX-sporB, skiveY-sporOpp, 2*sporB, sporOpp+sporNed)
 }
 
@@ -39,15 +39,15 @@ func TestAltITimemerketLiggInnanforKassen(t *testing.T) {
 // longer drawn in the SVG — it is an HTML element on top of the figure — so
 // what can be tested here is the point it is centred on.
 func TestBotnstripaStendInneIKroppenOgKolliderarIkkje(t *testing.T) {
-	if !innanfor(ruteX, ruteY, ruteB, ruteH, kroppX, kroppY, kroppB, kroppH) {
+	if !innanfor(RuteX, RuteY, RuteB, ruteH, KroppX, KroppY, KroppB, KroppH) {
 		t.Error("vindauga stikk utanfor kroppen")
 	}
 	// Hyrna merket vert sentrert på *er* hyrna nede til høgre på
 	// kroppen. Gjeng dei frå kvarandre, flyt bobla ut i lufta.
-	if vil := (kroppX + kroppB) / MarkWidth * 100; hyrneX != vil {
+	if vil := (KroppX + KroppB) / MarkWidth * 100; hyrneX != vil {
 		t.Errorf("hyrneX er %.3f%%, kroppen sluttar paa %.3f%%", hyrneX, vil)
 	}
-	if vil := (kroppY + kroppH) / MarkHeight * 100; hyrneY != vil {
+	if vil := (KroppY + KroppH) / MarkHeight * 100; hyrneY != vil {
 		t.Errorf("hyrneY er %.3f%%, kroppen sluttar paa %.3f%%", hyrneY, vil)
 	}
 }
@@ -60,11 +60,11 @@ func TestBotnstripaStendInneIKroppenOgKolliderarIkkje(t *testing.T) {
 // covers what it covers. The indices can therefore reach the lower corners,
 // as on a square clock.
 func TestSkivaHeldSegInneIKroppen(t *testing.T) {
-	if skiveY+sporNed > kroppY+kroppH {
-		t.Errorf("skiva naar til %.1f, kroppen sluttar paa %.1f", skiveY+sporNed, kroppY+kroppH)
+	if skiveY+sporNed > KroppY+KroppH {
+		t.Errorf("skiva naar til %.1f, kroppen sluttar paa %.1f", skiveY+sporNed, KroppY+KroppH)
 	}
-	if skiveY-sporOpp < kroppY {
-		t.Errorf("skiva byrjar paa %.1f, kroppen paa %.1f", skiveY-sporOpp, kroppY)
+	if skiveY-sporOpp < KroppY {
+		t.Errorf("skiva byrjar paa %.1f, kroppen paa %.1f", skiveY-sporOpp, KroppY)
 	}
 }
 
@@ -101,7 +101,7 @@ func TestSporetErEinFirkantOgIkkjeEinSirkel(t *testing.T) {
 	// Ingen ting av skiva gjeng ut or kroppen eller ned i vindauga.
 	for g := 0.0; g < 360; g += 3 {
 		x, y := onDialTrack(g, 0)
-		if x < kroppX || x > kroppX+kroppB || y < kroppY || y > kroppY+kroppH {
+		if x < KroppX || x > KroppX+KroppB || y < KroppY || y > KroppY+KroppH {
 			t.Errorf("%.0f grader gjeng ut or kroppen: %.1f,%.1f", g, x, y)
 		}
 	}
@@ -146,7 +146,7 @@ func TestTimevisarenErKortareEnnMinuttvisaren(t *testing.T) {
 func TestVisaraneStikkIkkjeUtOrKroppen(t *testing.T) {
 	// Halve stroken tel med: linjeenden er runda.
 	const halvStrok = 1.15
-	rom := skiveY - kroppY - halvStrok
+	rom := skiveY - KroppY - halvStrok
 	for _, v := range []struct {
 		namn  string
 		lengd float64

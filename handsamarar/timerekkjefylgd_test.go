@@ -4,6 +4,7 @@ import (
 	"testing"
 	"time"
 
+	"kjernekraft/handsamarar/vising"
 	"kjernekraft/models"
 )
 
@@ -42,7 +43,7 @@ func TestRadeneStendILikRekkjefylgdKvarGong(t *testing.T) {
 	nå := måndag.Add(6 * time.Hour)
 
 	timar := timarPaaSameKlokke(måndag)
-	fasit := BuildWeekRows("nn", timar, nå, måndag)
+	fasit := vising.BuildWeekRows("nn", timar, nå, måndag)
 	if len(fasit) != 3 {
 		t.Fatalf("venta tri rader, fekk %d", len(fasit))
 	}
@@ -50,7 +51,7 @@ func TestRadeneStendILikRekkjefylgdKvarGong(t *testing.T) {
 	// Same timane, i kvar einaste rekkjefylgd dei kann koma i.
 	for _, bytt := range [][]int{{0, 2, 1}, {1, 0, 2}, {1, 2, 0}, {2, 0, 1}, {2, 1, 0}} {
 		stokka := []models.Event{timar[bytt[0]], timar[bytt[1]], timar[bytt[2]]}
-		fekk := BuildWeekRows("nn", stokka, nå, måndag)
+		fekk := vising.BuildWeekRows("nn", stokka, nå, måndag)
 		if len(fekk) != len(fasit) {
 			t.Fatalf("%v: venta %d rader, fekk %d", bytt, len(fasit), len(fekk))
 		}
@@ -68,7 +69,7 @@ func TestRadeneErOrdaEtterKlokkeTittelLaerar(t *testing.T) {
 	måndag := time.Date(2026, 8, 31, 0, 0, 0, 0, time.UTC)
 	nå := måndag.Add(6 * time.Hour)
 
-	rader := BuildWeekRows("nn", timarPaaSameKlokke(måndag), nå, måndag)
+	rader := vising.BuildWeekRows("nn", timarPaaSameKlokke(måndag), nå, måndag)
 	vil := []string{"Anja", "Kristina", "Leon"}
 	for i, v := range vil {
 		if i >= len(rader) {

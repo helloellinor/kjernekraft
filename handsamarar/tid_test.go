@@ -4,6 +4,7 @@ import (
 	"testing"
 	"time"
 
+	"kjernekraft/handsamarar/vising"
 	"kjernekraft/models"
 )
 
@@ -55,7 +56,7 @@ func TestErUmmeFylgjerVeggklokka(t *testing.T) {
 		EndTime:   time.Date(2026, 8, 27, 18, 0, 0, 0, time.UTC),
 		Capacity:  10,
 	}
-	f := NewSession("nn", e, no.Format("2006-01-02"), no)
+	f := vising.NewSession("nn", e, no.Format("2006-01-02"), no)
 	if !f.IsPast {
 		t.Errorf("ErUmme er falsk for ein time som slutta halvannan time sidan")
 	}

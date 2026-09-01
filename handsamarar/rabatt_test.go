@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"kjernekraft/handsamarar/config"
+	"kjernekraft/handsamarar/vising"
 	"kjernekraft/models"
 )
 
@@ -35,7 +36,7 @@ func TestRabattenGjengUt(t *testing.T) {
 			Birthdate: nå.AddDate(-30, 0, 0).Format("2006-01-02")}, false},
 	} {
 		t.Run(p.namn, func(t *testing.T) {
-			if fekk := Kvalifisert(&p.u); fekk != p.vil {
+			if fekk := vising.Kvalifisert(&p.u); fekk != p.vil {
 				t.Errorf("Kvalifisert = %v, venta %v", fekk, p.vil)
 			}
 		})
@@ -44,7 +45,7 @@ func TestRabattenGjengUt(t *testing.T) {
 
 // Ingen brukar er ingen rabatt.
 func TestUtanBrukarIngenRabatt(t *testing.T) {
-	if Kvalifisert(nil) {
+	if vising.Kvalifisert(nil) {
 		t.Error("ein som ikkje er logga paa fekk studentrabatt")
 	}
 }
@@ -55,10 +56,10 @@ func TestGrensaGjengVedDatoen(t *testing.T) {
 	knapt := models.User{StudentSenior: true, StudentSeniorGjengUt: nå.Add(time.Hour)}
 	nettupp := models.User{StudentSenior: true, StudentSeniorGjengUt: nå.Add(-time.Hour)}
 
-	if !Kvalifisert(&knapt) {
+	if !vising.Kvalifisert(&knapt) {
 		t.Error("ein time att, og rabatten gjeld ikkje")
 	}
-	if Kvalifisert(&nettupp) {
+	if vising.Kvalifisert(&nettupp) {
 		t.Error("ein time yver, og rabatten gjeld framleis")
 	}
 }

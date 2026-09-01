@@ -1,4 +1,4 @@
-package handsamarar
+package vising
 
 import (
 	"kjernekraft/handsamarar/kjerne"
@@ -34,7 +34,7 @@ func sikraUmsetjingar(t_ *testing.T) {
 	// under prøvor er pakkekatalogen og ikkje rota. loadTranslations tegjer
 	// når ei fil ikkje let seg lesa — so t() gjev att nykelen, og ei prøva
 	// som samanliknar tvo nyklar stend grøn av di båe er like gale.
-	kjerne.LesUmsetjingarFrå("../mål")
+	kjerne.LesUmsetjingarFrå("../../mål")
 	if t("nn", "timeplan.saturday") == "timeplan.saturday" {
 		t_.Fatal("umsetjingarne let seg ikkje lesa fraa ../locales")
 	}

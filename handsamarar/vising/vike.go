@@ -1,4 +1,4 @@
-package handsamarar
+package vising
 
 import (
 	"time"
@@ -41,9 +41,9 @@ func VikorIAaret(t time.Time) int {
 	return siste
 }
 
-// veketalNo gjev ISO-vikenummeret for i dag, etter klokka huset held
+// VeketalNo gjev ISO-vikenummeret for i dag, etter klokka huset held
 // seg til. Vekefelti i administrasjonen tel frå det.
-func veketalNo() int {
+func VeketalNo() int {
 	_, v := config.GetInstance().GetCurrentTime().ISOWeek()
 	return v
 }

@@ -3,6 +3,7 @@ package handsamarar
 import (
 	"kjernekraft/handsamarar/config"
 	"kjernekraft/handsamarar/modules"
+	"kjernekraft/handsamarar/vising"
 	"kjernekraft/models"
 	"log"
 	"net/http"
@@ -27,13 +28,13 @@ func (a *App) ElevDashboard(w http.ResponseWriter, r *http.Request) {
 	// sida og ei henting midt i økta aldri kan seie kvar sitt.
 	lang := GetLanguageFromRequest(r)
 
-	ledige, err := a.AvailableSessions(int64(user.ID), lang, now)
+	ledige, err := vising.AvailableSessions(a.DB, int64(user.ID), lang, now)
 	if err != nil {
 		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not fetch today's events")
 		return
 	}
 
-	paamelde, err := a.EnrolledSessions(int64(user.ID), lang, now)
+	paamelde, err := vising.EnrolledSessions(a.DB, int64(user.ID), lang, now)
 	if err != nil {
 		log.Printf("paameldingar for %d: %v", user.ID, err)
 	}
@@ -61,7 +62,7 @@ func (a *App) ElevDashboard(w http.ResponseWriter, r *http.Request) {
 	// Aktiviteten: eit halvt år attende, dag for dag. Grensa kjem frå
 	// AktivitetFrå, so båe bileti fær tal for heile tidsrommet sitt.
 	const aktivitetVekor = 52 // eit heilt år, ei vika per prikk
-	frå := ActivityStart(now, aktivitetVekor)
+	frå := vising.ActivityStart(now, aktivitetVekor)
 	perType, err := a.DB.AktivitetPerDagType(int64(user.ID), frå, now)
 	if err != nil {
 		log.Printf("aktivitet per type for %d: %v", user.ID, err)
@@ -106,14 +107,14 @@ func (a *App) ElevDashboard(w http.ResponseWriter, r *http.Request) {
 			log.Printf("produktnamn: %v", feil)
 			overstyrte = nil
 		}
-		medlemsnamn = Namn(overstyrte[medlemskap.ID], lang,
-			MedlemskapNamn(lang, medlemskap.Membership))
+		medlemsnamn = vising.Namn(overstyrte[medlemskap.ID], lang,
+			vising.MedlemskapNamn(lang, medlemskap.Membership))
 	}
 
-	helsingTittel, briefing := Heimehovudet(lang, user.Name, paamelde, klippAtt, ferdig, now)
+	helsingTittel, briefing := vising.Heimehovudet(lang, user.Name, paamelde, klippAtt, ferdig, now)
 
 	data := sidedata(r, SidaHeim, "Elev Dashboard", map[string]any{
-		"Activity":          NewActivity(lang, perDag, perType, now, aktivitetVekor),
+		"Activity":          vising.NewActivity(lang, perDag, perType, now, aktivitetVekor),
 		"Medlemskap":        medlemskap,
 		"MedlemSidan":       medlemSidan,
 		"MedlemskapNamn":    medlemsnamn,

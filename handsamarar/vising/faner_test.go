@@ -1,4 +1,4 @@
-package handsamarar
+package vising
 
 import (
 	"net/http"
@@ -9,7 +9,7 @@ import (
 // proveFanerekkje byggjer ei rekkje for ei prøva. `vald` er fana ho skal
 // standa paa, og `nyklar` er alle fanone i rekkja.
 //
-// Ho gjeng gjenom fanerekkje() og ikkje utanum: ei prøva som byggjer
+// Ho gjeng gjenom LagFanerekkje() og ikkje utanum: ei prøva som byggjer
 // structen for hand prøver ikkje det sida gjer.
 func proveFanerekkje(id, vald string, nyklar ...string) Fanerekkje {
 	faner := make([]Tab, len(nyklar))
@@ -17,7 +17,7 @@ func proveFanerekkje(id, vald string, nyklar ...string) Fanerekkje {
 		faner[i] = Tab{Key: k, Name: k}
 	}
 	r := httptest.NewRequest(http.MethodGet, "/?fane="+vald, nil)
-	return fanerekkje(r, id, "fane", id, faner)
+	return LagFanerekkje(r, id, "fane", id, faner)
 }
 
 // Ein nykel som ikkje finst er ikkje ein feil. Det er ei gamal lenkja,
@@ -33,13 +33,13 @@ func TestUkjendFaneFellAttendePaaFyrste(t *testing.T) {
 		"/elev/klippekort?fane=finst-ikkje",
 	} {
 		r := httptest.NewRequest(http.MethodGet, adresse, nil)
-		if got := fanerekkje(r, "a", "fane", "l", faner).Vald; got != "korta" {
+		if got := LagFanerekkje(r, "a", "fane", "l", faner).Vald; got != "korta" {
 			t.Errorf("%s: vald = %q, venta «korta»", adresse, got)
 		}
 	}
 
 	r := httptest.NewRequest(http.MethodGet, "/elev/klippekort?fane=kjop-klipp", nil)
-	if got := fanerekkje(r, "a", "fane", "l", faner).Vald; got != "kjop-klipp" {
+	if got := LagFanerekkje(r, "a", "fane", "l", faner).Vald; got != "kjop-klipp" {
 		t.Errorf("vald = %q, venta «kjop-klipp»", got)
 	}
 }
@@ -53,13 +53,13 @@ func TestUkjendFaneFellAttendePaaFyrste(t *testing.T) {
 // paa i ei fana ein hev gjenge ut or.
 func TestLenkjaTekVarePaaResten(t *testing.T) {
 	r := httptest.NewRequest(http.MethodGet, "/elev/klippekort?fane=kjop-klipp&fill=Reformer", nil)
-	rekkja := fanerekkje(r, "a", "fane", "l", []Tab{{Key: "korta"}, {Key: "kjop-klipp"}})
+	rekkja := LagFanerekkje(r, "a", "fane", "l", []Tab{{Key: "korta"}, {Key: "kjop-klipp"}})
 	if h := rekkja.Tabs[0].Href; h != "/elev/klippekort?fane=korta&fill=Reformer" {
 		t.Errorf("lenkja miste noko: %q", h)
 	}
 
 	r = httptest.NewRequest(http.MethodGet, "/admin?fane=prisar&prisfane=reglar", nil)
-	ytre := fanerekkje(r, "a", "fane", "l", []Tab{{Key: "prisar"}, {Key: "folk"}}, "prisfane")
+	ytre := LagFanerekkje(r, "a", "fane", "l", []Tab{{Key: "prisar"}, {Key: "folk"}}, "prisfane")
 	if h := ytre.Tabs[1].Href; h != "/admin?fane=folk" {
 		t.Errorf("den ytre rekkja slæpte den indre med seg: %q", h)
 	}

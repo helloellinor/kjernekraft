@@ -3,6 +3,7 @@ package handsamarar
 import (
 	"kjernekraft/handsamarar/config"
 	"kjernekraft/handsamarar/kjerne"
+	"kjernekraft/handsamarar/vising"
 	"kjernekraft/models"
 	"log"
 	"math/rand"
@@ -400,7 +401,7 @@ func (a *App) seedFortid() error {
 		1, 3, 2, 0, 3, 1, 0, 2, 3, 1, 2, 3}
 
 	nå := config.GetInstance().GetCurrentTime()
-	måndag := VikeMåndag(nå, 0)
+	måndag := vising.VikeMåndag(nå, 0)
 
 	tx, err := a.DB.Conn.Begin()
 	if err != nil {

@@ -1,8 +1,9 @@
-package handsamarar
+package vising
 
 import (
 	"fmt"
 	"html/template"
+	"kjernekraft/handsamarar/kjerne"
 )
 
 // Det visingslaget lèt malane kalla.
@@ -13,7 +14,7 @@ import (
 //
 // Ny visingskode som malar skal nå, kjem her — ikkje i template_manager.go.
 func init() {
-	RegistrerMalfunksjonar(template.FuncMap{
+	kjerne.RegistrerMalfunksjonar(template.FuncMap{
 		// Klassetypen som ein CSS-krok. Lista bur i slag.go.
 		"slagklasse": SlagKlasse,
 

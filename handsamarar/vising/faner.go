@@ -1,4 +1,4 @@
-package handsamarar
+package vising
 
 import "net/http"
 
@@ -18,7 +18,7 @@ import "net/http"
 // sida kjem heil.
 
 // Tab er ei fana: nykelen som stend i adressa, og namnet som stend paa
-// henne. `Href` og `Vald` vert fyllte av fanerekkje() — ein kallar skriv
+// henne. `Href` og `Vald` vert fyllte av LagFanerekkje() — ein kallar skriv
 // dei tvo fyrste og ikkje meir.
 type Tab struct {
 	Key  string
@@ -39,7 +39,7 @@ type Fanerekkje struct {
 	Vald  string
 }
 
-// fanerekkje les valet or adressa, fell attende paa fyrste fana, og
+// LagFanerekkje les valet or adressa, fell attende paa fyrste fana, og
 // skriv lenkja til kvar av deim.
 //
 // `param` er namnet i spurnadsstrengen. Ei rekkje inni ei onnor lyt ha
@@ -51,7 +51,7 @@ type Fanerekkje struct {
 // lenkjone sine. Ei ytre rekkje nullstiller dei indre: `?fane=folk` skal
 // ikkje slæpa med seg `&prisfane=reglar` fraa ei fana ein hev gjenge ut
 // or.
-func fanerekkje(r *http.Request, id, param, label string, faner []Tab, nullstill ...string) Fanerekkje {
+func LagFanerekkje(r *http.Request, id, param, label string, faner []Tab, nullstill ...string) Fanerekkje {
 	vald := ""
 	bede := r.URL.Query().Get(param)
 	for _, f := range faner {
@@ -69,7 +69,7 @@ func fanerekkje(r *http.Request, id, param, label string, faner []Tab, nullstill
 
 	ut := make([]Tab, len(faner))
 	for i, f := range faner {
-		f.Href = adresseMed(r, param, f.Key, nullstill...)
+		f.Href = AdresseMed(r, param, f.Key, nullstill...)
 		f.Vald = f.Key == vald
 		ut[i] = f
 	}
@@ -77,7 +77,7 @@ func fanerekkje(r *http.Request, id, param, label string, faner []Tab, nullstill
 	return Fanerekkje{ID: id, Label: label, Tabs: ut, Vald: vald}
 }
 
-// adresseMed er den same adressa med eitt spurnadsledd endra.
+// AdresseMed er den same adressa med eitt spurnadsledd endra.
 //
 // Ei fana og ei vikepil gjer det same: dei peikar paa sida du stend paa,
 // med éin ting annleis, og alt anna urørt. Sikti yver vika skal fylgja
@@ -85,8 +85,8 @@ func fanerekkje(r *http.Request, id, param, label string, faner []Tab, nullstill
 // ikkje resten av strengen, misser ein det andre kvar gong.
 //
 // `nullstill` er dei ledi som ikkje hev meining lenger naar dette eine
-// skifter. Sjaa fanerekkje().
-func adresseMed(r *http.Request, param, verd string, nullstill ...string) string {
+// skifter. Sjaa LagFanerekkje().
+func AdresseMed(r *http.Request, param, verd string, nullstill ...string) string {
 	q := r.URL.Query()
 	for _, namn := range nullstill {
 		q.Del(namn)

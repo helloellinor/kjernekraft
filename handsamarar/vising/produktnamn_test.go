@@ -1,4 +1,4 @@
-package handsamarar
+package vising
 
 import (
 	"kjernekraft/models"

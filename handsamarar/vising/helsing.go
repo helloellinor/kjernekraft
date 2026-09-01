@@ -1,4 +1,4 @@
-package handsamarar
+package vising
 
 import (
 	"fmt"
@@ -99,7 +99,7 @@ func HelsingNår(lang string, neste *models.Event, nå time.Time) string {
 		}
 		return t(lang, "greeting.tomorrow") + " " + tidbolk(lang, start)
 	case start.Sub(nå) < 7*24*time.Hour:
-		return vekedag(lang, start) + " " + tidbolk(lang, start)
+		return Vekedag(lang, start) + " " + tidbolk(lang, start)
 	default:
 		// Further out than a week: the date matters more than the hour.
 		return fmt.Sprintf(t(lang, "greeting.date_fmt"), start.Day(), maanad(lang, start))
@@ -128,7 +128,7 @@ func NestePresis(lang string, neste *models.Event, nå time.Time) string {
 	case dagen == iMorgon:
 		dag = t(lang, "greeting.tomorrow")
 	case start.Sub(nå) < 7*24*time.Hour:
-		dag = vekedag(lang, start)
+		dag = Vekedag(lang, start)
 	default:
 		dag = fmt.Sprintf(t(lang, "greeting.date_fmt"), start.Day(), maanad(lang, start))
 	}
@@ -227,13 +227,13 @@ func NyBriefing(lang string, neste *models.Event, nå time.Time, iVeka, klipp in
 	return b
 }
 
-// vekedag and maanad give the name in the language the user chose.
+// Vekedag and maanad give the name in the language the user chose.
 // They were two fixed Norwegian tables once, so the English page said
 // "tysdag".
 //
 // Case is data, not code: English capitalises weekdays mid-sentence,
 // Norwegian does not.
-func vekedag(lang string, t0 time.Time) string {
+func Vekedag(lang string, t0 time.Time) string {
 	nykel := [...]string{
 		"timeplan.sunday", "timeplan.monday", "timeplan.tuesday",
 		"timeplan.wednesday", "timeplan.thursday", "timeplan.friday",

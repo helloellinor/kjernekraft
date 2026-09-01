@@ -1,4 +1,4 @@
-package handsamarar
+package vising
 
 import (
 	"fmt"
@@ -22,14 +22,14 @@ const (
 	// the time at the left and the seat mark at the right.
 	//
 	// The aspect is not a choice — it is one step on the e-ladder: the
-	// case height is the width times e^(1/4). So kroppH is computed, not
+	// case height is the width times e^(1/4). So KroppH is computed, not
 	// picked. To resize the mark you change the width; the height follows
 	// the step, and the strip, the seat mark and the dial move with it.
 	stegFjerdedel = 1.2840254 // e^(1/4)
 
-	kroppB = 56.0
-	kroppH = MarkWidth*stegFjerdedel - kroppY - merkeKant
-	kroppR = 4.0 // rektangel med so vidt broti hyrna
+	KroppB = 56.0
+	KroppH = MarkWidth*stegFjerdedel - KroppY - merkeKant
+	KroppR = 4.0 // rektangel med so vidt broti hyrna
 	// The tab spans the top so the day name stands whole. At 44 of 56 it
 	// had to be cut to two letters, and "TY" is not a word, it is a code
 	// you have to learn. At 52 of 56 "TYSDAG" fits, and two units of
@@ -39,9 +39,9 @@ const (
 	faneLoft     = 11.0
 	merkeKant    = 1.0
 
-	kroppX = merkeKant
-	kroppY = faneLoft + merkeKant
-	faneX  = kroppX + (kroppB-faneB)/2
+	KroppX = merkeKant
+	KroppY = faneLoft + merkeKant
+	faneX  = KroppX + (KroppB-faneB)/2
 	faneY  = merkeKant
 
 	// The bottom strip. Everything in it sits inside the case; nothing
@@ -53,10 +53,10 @@ const (
 	// The window is centred in the strip. The seat mark now sits on the
 	// corner, on top of the edge, so the strip belongs to the window
 	// alone.
-	ruteB, ruteH = 32.0, 14.5
-	ruteX        = kroppX + (kroppB-ruteB)/2
-	ruteY        = kroppY + kroppH - ruteH - botnRom
-	ruteR        = 1.8
+	RuteB, ruteH = 32.0, 14.5
+	RuteX        = KroppX + (KroppB-RuteB)/2
+	RuteY        = KroppY + KroppH - ruteH - botnRom
+	RuteR        = 1.8
 
 	// The seat mark is no longer drawn in the SVG. It was a shape that
 	// *resembled* a button and never quite matched, because the button
@@ -66,19 +66,19 @@ const (
 	//
 	// What stays here is the position: the bottom-right corner, in
 	// percent of the box, so the mark can be centred on it.
-	hyrneX = (kroppX + kroppB) / MarkWidth * 100
-	hyrneY = (kroppY + kroppH) / MarkHeight * 100
+	hyrneX = (KroppX + KroppB) / MarkWidth * 100
+	hyrneY = (KroppY + KroppH) / MarkHeight * 100
 
 	MarkLeft   = 0.0
-	MarkWidth  = kroppB + 2*merkeKant
-	MarkHeight = kroppY + kroppH + merkeKant
+	MarkWidth  = KroppB + 2*merkeKant
+	MarkHeight = KroppY + KroppH + merkeKant
 
 	// The margin from the case edge in to the dial face — the rebate left
 	// around the sunken plate. The index track starts 4 in from the case,
 	// so the plate's lip does not meet the indices.
-	skiveMarg = 3.0
+	SkiveMarg = 3.0
 
-	skiveX = kroppX + kroppB/2
+	skiveX = KroppX + KroppB/2
 	// The dial sits at the centre of the case, in width and in height.
 	// Angles distributed around a point that is not the centre cannot come
 	// out even: twelve crowded the top while three and nine stood above
@@ -86,13 +86,13 @@ const (
 	//
 	// The window covers the lowest part of the dial. It is an opaque
 	// layer on top, so what falls under it stays under it.
-	skiveY = kroppY + kroppH/2
+	skiveY = KroppY + KroppH/2
 
 	// Skiva set høgdi på heile merket.
 	//
 	// Ho er ikkje kakestykket — ho er *sporet* indeksane ligg på, og
 	// det er breidare. Kassen lyt vera høg nok til å halda henne heil
-	// med botnstripa under, so kroppH kan ikkje kortast utan at skiva
+	// med botnstripa under, so KroppH kan ikkje kortast utan at skiva
 	// follows. merkeform_test holds this together: a dial that does not
 	// fit is a dial drawn down into the clock text.
 	//
@@ -174,7 +174,7 @@ func Dagfane() template.HTMLAttr  { return template.HTMLAttr(dayTabPath()) }
 // Glaset sitt lys ligg på same staden i kvart merke — tali under er
 // konstantar. Difor kann gradienten teiknast ein gong.
 func GlasMidt() (float64, float64, float64) {
-	return kroppX + 0.34*kroppB, kroppY + 0.22*kroppH, 0.62 * kroppB
+	return KroppX + 0.34*KroppB, KroppY + 0.22*KroppH, 0.62 * KroppB
 }
 
 // SkiveIndeks og SkiveTal gjev indeksane til malen, som teiknar dei ein
@@ -258,8 +258,8 @@ func circlePath(cx, cy, r float64) string {
 // larger: expand each shape separately and the concave corners travel
 // inward instead of outward, so the line breaks open at the joins.
 func silhouette() string {
-	return boxPath(kroppX+merkeKant, kroppY+merkeKant, kroppB-2*merkeKant,
-		kroppH-2*merkeKant, kroppR-merkeKant)
+	return boxPath(KroppX+merkeKant, KroppY+merkeKant, KroppB-2*merkeKant,
+		KroppH-2*merkeKant, KroppR-merkeKant)
 }
 
 // dayTabPath is the day tab. It used to be drawn together with the body as
@@ -308,7 +308,7 @@ func onDialTrack(grader, inn float64) (float64, float64) {
 	if dy > 0 {
 		hogd = sporNed
 	}
-	r := math.Min(sporB, hogd) * (kroppR / (kroppB / 2))
+	r := math.Min(sporB, hogd) * (KroppR / (KroppB / 2))
 	naerB, naerH := sporB-r, hogd-r
 	if math.Abs(dx*lengd) > naerB && math.Abs(dy*lengd) > naerH {
 		sx := math.Copysign(naerB, dx)
@@ -389,9 +389,9 @@ func NewMark(ident string, start, slutt time.Time, teke, plassar int) Mark {
 		Width:   MarkWidth, Height: MarkHeight,
 		Silhouette:  template.HTMLAttr(silhouette()),
 		DayTab:      template.HTMLAttr(dayTabPath()),
-		GlasX:       kroppX + 0.34*kroppB,
-		GlasY:       kroppY + 0.22*kroppH,
-		GlasR:       0.62 * kroppB,
+		GlasX:       KroppX + 0.34*KroppB,
+		GlasY:       KroppY + 0.22*KroppH,
+		GlasR:       0.62 * KroppB,
 		DayX:        faneX + faneB/2,
 		DayY:        faneY + 9.4,
 		DialX:       skiveX,
@@ -412,10 +412,10 @@ func NewMark(ident string, start, slutt time.Time, teke, plassar int) Mark {
 		// class begins, the end hand where it is over, and the slice between them
 		// *is* the class.
 		EndAngle: hourAngle(start) + durationFraction(start, slutt),
-		Skive:    template.HTMLAttr(boxPath(kroppX+skiveMarg, kroppY+skiveMarg, kroppB-2*skiveMarg, kroppH-2*skiveMarg, kroppR-1)),
-		Box:      template.HTMLAttr(boxPath(ruteX, ruteY, ruteB, ruteH, ruteR)),
-		BoxTextX: ruteX + ruteB/2,
-		BoxTextY: ruteY + ruteH/2,
+		Skive:    template.HTMLAttr(boxPath(KroppX+SkiveMarg, KroppY+SkiveMarg, KroppB-2*SkiveMarg, KroppH-2*SkiveMarg, KroppR-1)),
+		Box:      template.HTMLAttr(boxPath(RuteX, RuteY, RuteB, ruteH, RuteR)),
+		BoxTextX: RuteX + RuteB/2,
+		BoxTextY: RuteY + ruteH/2,
 		Full:     full,
 		HyrneX:   hyrneX,
 		HyrneY:   hyrneY,
@@ -446,5 +446,5 @@ func NewMark(ident string, start, slutt time.Time, teke, plassar int) Mark {
 // DeadSilhouette er ruta utan time: same mål som ei levande, so rada
 // stend på lina, men berre eit hint av ei lina.
 func DeadSilhouette() template.HTMLAttr {
-	return template.HTMLAttr(boxPath(kroppX, kroppY, kroppB, kroppH, kroppR))
+	return template.HTMLAttr(boxPath(KroppX, KroppY, KroppB, KroppH, KroppR))
 }

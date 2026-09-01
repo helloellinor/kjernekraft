@@ -1,4 +1,4 @@
-package handsamarar
+package vising
 
 import (
 	"bytes"
@@ -86,21 +86,22 @@ func TestSeinTimeIDagVertIkkjeIMorgon(t *testing.T) {
 // som endar utan punktum. Prøva teiknar den verkelege malen for kvar
 // kombinasjon på alle tri maali og les etter nettupp det.
 func TestBriefingenSegjerAldriNokoRart(t *testing.T) {
-	// Umsetjingane fyrst: `lastMaali` leitar etter «../mål» og lyt
+	// Umsetjingane fyrst: `lastMaali` leitar etter «../../mål» og lyt
 	// difor lesa medan me endå stend i pakkekatalogen. Etterpå gjeng
-	// me eit hakk upp, av di malane vert leita etter frå rota.
+	// me tvo hakk upp, av di malane vert leita etter frå rota — og
+	// vising/ ligg eit steg djupare enn handsamarar/ gjorde.
 	lastMaali(t)
 
 	gamal, err := os.Getwd()
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := os.Chdir(".."); err != nil {
+	if err := os.Chdir("../.."); err != nil {
 		t.Fatal(err)
 	}
 	defer os.Chdir(gamal)
 
-	tm := GetTemplateManager()
+	tm := NyMalstyrar("handsamarar/templates")
 	tm.ReloadTemplates()
 	mal, ok := tm.GetTemplate("pages/dashboard")
 	if !ok {

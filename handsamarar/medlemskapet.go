@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"time"
 
+	"kjernekraft/handsamarar/vising"
 	"kjernekraft/models"
 )
 
@@ -51,7 +52,7 @@ func (a *App) MembershipPage(w http.ResponseWriter, r *http.Request) {
 		noverande = nil
 	}
 
-	kvalifisert := Kvalifisert(user)
+	kvalifisert := vising.Kvalifisert(user)
 	alle, err := a.DB.GetAllMemberships()
 	if err != nil {
 		alle = nil
@@ -95,8 +96,8 @@ func (a *App) MembershipPage(w http.ResponseWriter, r *http.Request) {
 	// Namnet på det du har, kjem same vegen som namna i lista.
 	noverandeNamn := ""
 	if noverande != nil {
-		noverandeNamn = Namn(overstyrte[noverande.ID], lang,
-			MedlemskapNamn(lang, noverande.Membership))
+		noverandeNamn = vising.Namn(overstyrte[noverande.ID], lang,
+			vising.MedlemskapNamn(lang, noverande.Membership))
 	}
 
 	// An assigned membership is not something you switch away from.
@@ -117,13 +118,13 @@ func (a *App) MembershipPage(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	faner := []Tab{
+	faner := []vising.Tab{
 		{Key: "medlemskapet", Name: t(lang, "medlemskapet.tab_medlemskapet")},
 	}
 	if !tildelt {
-		faner = append(faner, Tab{Key: "byt", Name: t(lang, "medlemskapet.tab_byt")})
+		faner = append(faner, vising.Tab{Key: "byt", Name: t(lang, "medlemskapet.tab_byt")})
 	}
-	rekkja := fanerekkje(r, "faneark-medlemskapet", "fane",
+	rekkja := vising.LagFanerekkje(r, "faneark-medlemskapet", "fane",
 		t(lang, "medlemskapet.title"), faner)
 
 	renderPage(w, r, "pages/medlemskapet", sidedata(r, SidaMedlemskap, t(lang, "medlemskapet.title"), map[string]any{
@@ -164,7 +165,7 @@ func switchOptions(lang string, alle []models.Membership, noverande *models.Memb
 
 		v := SwitchOption{
 			ID:    m.ID,
-			Name:  Namn(overstyrte[m.ID], lang, MedlemskapNamn(lang, m)),
+			Name:  vising.Namn(overstyrte[m.ID], lang, vising.MedlemskapNamn(lang, m)),
 			Price: fmt.Sprintf(t(lang, "medlemskapet.per_month"), kronerFromOre(m.Price)),
 		}
 

@@ -1,4 +1,4 @@
-package handsamarar
+package vising
 
 import (
 	"bytes"
@@ -17,7 +17,7 @@ import (
 // teiknar malen og ser på klassane, av di det er klassane vengen heng
 // på — ikkje på noko Go-felt.
 func TestTimekortetBerSlaget(t *testing.T) {
-	tm := NyMalstyrar("templates")
+	tm := NyMalstyrar("../templates")
 	mal, ok := tm.GetTemplate("modules/dashboard/timeliste")
 	if !ok {
 		t.Fatal("malen modules/dashboard/timeliste vart ikkje lasta")

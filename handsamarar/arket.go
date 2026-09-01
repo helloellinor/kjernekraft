@@ -2,6 +2,7 @@ package handsamarar
 
 import (
 	"kjernekraft/handsamarar/kjerne"
+	"kjernekraft/handsamarar/vising"
 	"net/http"
 	"time"
 
@@ -152,7 +153,7 @@ func (a *App) Arket(w http.ResponseWriter, r *http.Request) {
 	lang := GetLanguageFromRequest(r)
 
 	måndag, nå, hendingar := merkeVika()
-	merkeprovor := BuildSessions(lang, hendingar, nå)
+	merkeprovor := vising.BuildSessions(lang, hendingar, nå)
 	vikedagar := make([]time.Time, 7)
 	for i := range vikedagar {
 		vikedagar[i] = måndag.AddDate(0, 0, i)
@@ -165,7 +166,7 @@ func (a *App) Arket(w http.ResponseWriter, r *http.Request) {
 		"Medlemskortprovor": medlemskortProvor(lang),
 		// Vika gjeng gjenom KlemVika som i timeplanen, so verkstaden
 		// syner rutenetet med den same koden — ikkje ei etterlikning.
-		"ClassRows": BuildWeekRows(lang, hendingar, nå, måndag),
+		"ClassRows": vising.BuildWeekRows(lang, hendingar, nå, måndag),
 		"WeekDays": []string{
 			t(lang, "timeplan.monday"), t(lang, "timeplan.tuesday"),
 			t(lang, "timeplan.wednesday"), t(lang, "timeplan.thursday"),

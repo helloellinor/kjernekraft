@@ -7,6 +7,7 @@ import (
 	"testing"
 	"time"
 
+	"kjernekraft/handsamarar/vising"
 	"kjernekraft/models"
 )
 
@@ -171,9 +172,9 @@ func TestBetalingsmaataneTeiknarSeg(t *testing.T) {
 // proveRader byggjer éi verkeleg rad i rutenetet: ein time som gjeng
 // tysdag, med lærar, rom og plassar, kjørt gjenom `BuildWeekRows` so
 // merket og dei sju dagrutone vert til slik sida lagar deim.
-func proveRader() []ClassRow {
+func proveRader() []vising.ClassRow {
 	nå := time.Date(2026, 8, 26, 9, 0, 0, 0, time.UTC) // ein onsdag
-	måndag := VikeMåndag(nå, 0)
+	måndag := vising.VikeMåndag(nå, 0)
 	// Torsdag, altso *framfyre* «no». Timen laag på tysdag fyrr, og då
 	// var han gjengen — og ein gjengen time vert ikkje teikna lenger, so
 	// rada fanst ikkje og prøva fann korkje namn eller merke.
@@ -184,5 +185,5 @@ func proveRader() []ClassRow {
 		ClassType: "yoga", RoomName: "Salen",
 		Capacity: 12, CurrentEnrolment: 5,
 	}
-	return BuildWeekRows("nn", []models.Event{e}, nå, måndag)
+	return vising.BuildWeekRows("nn", []models.Event{e}, nå, måndag)
 }

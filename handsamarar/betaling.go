@@ -1,6 +1,7 @@
 package handsamarar
 
 import (
+	"kjernekraft/handsamarar/vising"
 	"net/http"
 )
 
@@ -17,13 +18,13 @@ func (a *App) Betaling(w http.ResponseWriter, r *http.Request) {
 	// segja kvar sitt.
 	kort := betalingskorta(user)
 
-	faner := []Tab{
+	faner := []vising.Tab{
 		{Key: "korta", Name: t(lang, "payments.payment_methods")},
 		{Key: "nytt-kort", Name: t(lang, "payments.add_payment_method")},
 	}
 
 	data := sidedata(r, SidaBetaling, "Betaling", map[string]any{
-		"Faner": fanerekkje(r, "faneark-betaling", "fane",
+		"Faner": vising.LagFanerekkje(r, "faneark-betaling", "fane",
 			t(lang, "payments.title"), faner),
 		"KortTal": len(kort),
 		"User":    user,

@@ -2,6 +2,7 @@ package handsamarar
 
 import (
 	"kjernekraft/handsamarar/config"
+	"kjernekraft/handsamarar/vising"
 	"kjernekraft/models"
 	"log"
 	"net/http"
@@ -35,7 +36,7 @@ func (a *App) ElevTimeplan(w http.ResponseWriter, r *http.Request) {
 	classFilter := r.URL.Query().Get("class")
 
 	// Calculate the target week's Monday
-	targetMonday := VikeMåndag(now, weekOffset)
+	targetMonday := vising.VikeMåndag(now, weekOffset)
 
 	// Get events for the target week
 	weekEvents, err := a.DB.GetEventsForWeek(targetMonday, int64(user.ID))
@@ -156,12 +157,12 @@ func (a *App) ElevTimeplan(w http.ResponseWriter, r *http.Request) {
 		"WeekTitle":       weekTitle,
 		"WeekNumber":      targetWeek,
 		"WeekOffset":      weekOffset,
-		"VikorIAaret":     VikorIAaret(targetMonday),
+		"VikorIAaret":     vising.VikorIAaret(targetMonday),
 		"WeekDays":        weekdays,
 		"WeekDates":       weekDates,
 		"EventsByDay":     eventsByDay,
-		"ClassRows":       BuildWeekRows(lang, weekEvents, now, targetMonday),
-		"Vekeval":         weekOptions(lang, targetWeek, weekOffset),
+		"ClassRows":       vising.BuildWeekRows(lang, weekEvents, now, targetMonday),
+		"Vekeval":         vising.WeekOptions(lang, targetWeek, weekOffset),
 		"Today":           now.Format("2006-01-02"),
 		"Teachers":        teachers,
 		"ClassTypes":      classTypes,
@@ -172,8 +173,8 @@ func (a *App) ElevTimeplan(w http.ResponseWriter, r *http.Request) {
 		// alt dei treng, og ho ber sikti med seg: bladar du ei vike fram
 		// medan du ser paa Kristina sine timar, skal du sjaa Kristina
 		// sine timar i den vika og.
-		"ForrigeVeke": adresseMed(r, "week", strconv.Itoa(weekOffset-1)),
-		"NesteVeke":   adresseMed(r, "week", strconv.Itoa(weekOffset+1)),
+		"ForrigeVeke": vising.AdresseMed(r, "week", strconv.Itoa(weekOffset-1)),
+		"NesteVeke":   vising.AdresseMed(r, "week", strconv.Itoa(weekOffset+1)),
 		"User":        user,
 	})
 

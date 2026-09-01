@@ -1,7 +1,8 @@
-package handsamarar
+package vising
 
 import (
 	"fmt"
+	"kjernekraft/database"
 	"log"
 	"sort"
 	"strconv"
@@ -341,12 +342,12 @@ type Week struct {
 	IsCurrent bool
 }
 
-// weekOptions gives the weeks around the one being viewed.
+// WeekOptions gives the weeks around the one being viewed.
 //
 // A picker with seven weeks rather than a number field: you know what week
 // it is today and what week you want, but you do not compute week numbers
 // in your head. "This" and "next" are the two you actually ask for.
-func weekOptions(lang string, nåVeke, nåOffset int) []Week {
+func WeekOptions(lang string, nåVeke, nåOffset int) []Week {
 	var ut []Week
 	for d := -1; d <= 5; d++ {
 		off := nåOffset + d
@@ -378,8 +379,8 @@ func weekOptions(lang string, nåVeke, nåOffset int) []Week {
 // EnrolledSessions are the classes you have signed up for that have not
 // been. They are signed-up by definition, so the mark knows it and the
 // dock can offer cancellation right away.
-func (a *App) EnrolledSessions(userID int64, lang string, nå time.Time) ([]Session, error) {
-	komande, err := a.DB.GetUserUpcomingSignups(userID)
+func EnrolledSessions(db *database.Database, userID int64, lang string, nå time.Time) ([]Session, error) {
+	komande, err := db.GetUserUpcomingSignups(userID)
 	if err != nil {
 		return nil, err
 	}
@@ -394,8 +395,8 @@ func (a *App) EnrolledSessions(userID int64, lang string, nå time.Time) ([]Sess
 // They carry whether you are already signed up. Without that the mark said
 // "sign up" for a class you were already on, and the dock offered it to
 // you a second time.
-func (a *App) AvailableSessions(userID int64, lang string, nå time.Time) ([]Session, error) {
-	ledige, err := a.DB.LedigeTimar(userID, nå)
+func AvailableSessions(db *database.Database, userID int64, lang string, nå time.Time) ([]Session, error) {
+	ledige, err := db.LedigeTimar(userID, nå)
 	if err != nil {
 		return nil, err
 	}
@@ -418,7 +419,7 @@ func (a *App) AvailableSessions(userID int64, lang string, nå time.Time) ([]Ses
 	// up" just above, and a list that is an *offer* should not offer you what
 	// you have taken. It also makes the signup visible: the class flows from
 	// one list to the other.
-	if paamelde, err := a.DB.GetUserSignupsForEvents(userID, ider); err != nil {
+	if paamelde, err := db.GetUserSignupsForEvents(userID, ider); err != nil {
 		log.Printf("paameldingar for %d: %v", userID, err)
 	} else {
 		att := komande[:0]

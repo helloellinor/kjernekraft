@@ -6,6 +6,7 @@ import (
 	"testing"
 	"time"
 
+	"kjernekraft/handsamarar/vising"
 	"kjernekraft/models"
 )
 
@@ -31,11 +32,11 @@ func teiknTimestyringa(t *testing.T, timar []models.Event) string {
 		t.Fatal("malsettet for administrasjonssida lét seg ikkje lasta")
 	}
 
-	seriar := GrupperTimar(timar, time.Date(2026, 9, 1, 12, 0, 0, 0, time.UTC))
+	seriar := vising.GrupperTimar(timar, time.Date(2026, 9, 1, 12, 0, 0, 0, time.UTC))
 
 	var ut strings.Builder
 	if err := mal.ExecuteTemplate(&ut, "admin_class_management", map[string]interface{}{
-		"Lang": "nn", "Timereglar": seriar, "Siktval": SiktvalFor(seriar),
+		"Lang": "nn", "Timereglar": seriar, "Siktval": vising.SiktvalFor(seriar),
 		"Teachers":  []string{"Leon", "Kristina"},
 		"Rooms":     []models.Room{{ID: 1, Name: "Salen", Capacity: 12}, {ID: 2, Name: "Studio", Capacity: 8}},
 		"CSRFToken": "x", "IsAdmin": true, "UserName": "prøve",

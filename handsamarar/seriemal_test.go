@@ -6,6 +6,7 @@ import (
 	"testing"
 	"time"
 
+	"kjernekraft/handsamarar/vising"
 	"kjernekraft/models"
 )
 
@@ -51,7 +52,7 @@ func TestRegelUtanNamnStengjerFelti(t *testing.T) {
 		{"med serie", 42, false},
 	} {
 		t.Run(p.namn, func(t *testing.T) {
-			serie := GrupperTimar(timar, time.Date(2026, 9, 1, 12, 0, 0, 0, time.UTC))
+			serie := vising.GrupperTimar(timar, time.Date(2026, 9, 1, 12, 0, 0, 0, time.UTC))
 			if len(serie) != 1 {
 				t.Fatalf("fekk %d seriar, venta 1", len(serie))
 			}

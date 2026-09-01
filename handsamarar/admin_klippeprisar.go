@@ -1,6 +1,7 @@
 package handsamarar
 
 import (
+	"kjernekraft/handsamarar/vising"
 	"net/http"
 	"strconv"
 
@@ -30,8 +31,8 @@ func (a *App) AdminKlippeprisar(w http.ResponseWriter, r *http.Request) {
 		}
 		rader := make([]rad, 0, len(pakkar))
 		for _, p := range pakkar {
-			generert := KlippekortNamn(lang, p)
-			namn := Namn(overstyrte[p.ID], lang, generert)
+			generert := vising.KlippekortNamn(lang, p)
+			namn := vising.Namn(overstyrte[p.ID], lang, generert)
 			rader = append(rader, rad{p, namn, namn == generert})
 		}
 		teiknFragment(w, "admin_klippekort_prisar", map[string]interface{}{
@@ -70,17 +71,17 @@ func (a *App) AdminKlippeprisar(w http.ResponseWriter, r *http.Request) {
 			continue
 		}
 
-		namn := reintNamn(r.FormValue("namn-" + id))
-		if namn == KlippekortNamn(lang, p) {
+		namn := vising.ReintNamn(r.FormValue("namn-" + id))
+		if namn == vising.KlippekortNamn(lang, p) {
 			namn = ""
 		}
 		if err := a.DB.SetProduktnamn("klippekort", p.ID, lang, namn); err != nil {
 			SvarFeilMelding(w, r, http.StatusInternalServerError, "kunne ikkje lagre namnet")
 			return
 		}
-		klipp := prisTal(r, "klipp-"+id, p.KlippCount)
-		pris := prisTal(r, "pris-"+id, p.Price/100) * 100
-		dagar := prisTal(r, "dagar-"+id, p.ValidDays)
+		klipp := vising.PrisTal(r, "klipp-"+id, p.KlippCount)
+		pris := vising.PrisTal(r, "pris-"+id, p.Price/100) * 100
+		dagar := vising.PrisTal(r, "dagar-"+id, p.ValidDays)
 
 		if klipp == p.KlippCount && pris == p.Price && dagar == p.ValidDays {
 			continue
@@ -94,13 +95,13 @@ func (a *App) AdminKlippeprisar(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Nye rader.
-	for suffiks, namn := range nyeRadene(r) {
+	for suffiks, namn := range vising.NyeRadene(r) {
 		nyPakke := models.KlippekortPackage{
 			Name:       namn,
 			Category:   r.FormValue("kategori-" + suffiks),
-			KlippCount: prisTal(r, "klipp-"+suffiks, 10),
-			Price:      prisTal(r, "pris-"+suffiks, 0) * 100,
-			ValidDays:  prisTal(r, "dagar-"+suffiks, 120),
+			KlippCount: vising.PrisTal(r, "klipp-"+suffiks, 10),
+			Price:      vising.PrisTal(r, "pris-"+suffiks, 0) * 100,
+			ValidDays:  vising.PrisTal(r, "dagar-"+suffiks, 120),
 			Active:     true,
 		}
 		nyID, err := a.DB.CreateKlippekortPackage(nyPakke)
@@ -109,7 +110,7 @@ func (a *App) AdminKlippeprisar(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		nyPakke.ID = int(nyID)
-		if namn != KlippekortNamn(lang, nyPakke) {
+		if namn != vising.KlippekortNamn(lang, nyPakke) {
 			if err := a.DB.SetProduktnamn("klippekort", int(nyID), lang, namn); err != nil {
 				SvarFeilMelding(w, r, http.StatusInternalServerError, "kunne ikkje lagre namnet")
 				return

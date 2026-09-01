@@ -3,6 +3,7 @@ package handsamarar
 import (
 	"kjernekraft/handsamarar/config"
 	"kjernekraft/handsamarar/modules"
+	"kjernekraft/handsamarar/vising"
 	"kjernekraft/models"
 	"log"
 	"net/http"
@@ -71,7 +72,7 @@ func (a *App) UserSignups(w http.ResponseWriter, r *http.Request) {
 	lang := GetLanguageFromRequest(r)
 	nå := config.GetInstance().GetCurrentTime()
 
-	paamelde, err := a.EnrolledSessions(int64(user.ID), lang, nå)
+	paamelde, err := vising.EnrolledSessions(a.DB, int64(user.ID), lang, nå)
 	if err != nil {
 		log.Printf("paameldingar for %d: %v", user.ID, err)
 		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not fetch user signups")
@@ -96,7 +97,7 @@ func (a *App) LedigPlass(w http.ResponseWriter, r *http.Request) {
 	lang := GetLanguageFromRequest(r)
 	nå := config.GetInstance().GetCurrentTime()
 
-	ledige, err := a.AvailableSessions(int64(user.ID), lang, nå)
+	ledige, err := vising.AvailableSessions(a.DB, int64(user.ID), lang, nå)
 	if err != nil {
 		log.Printf("ledig plass for %d: %v", user.ID, err)
 		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not fetch open classes")
@@ -128,7 +129,7 @@ func (a *App) Heimehovud(w http.ResponseWriter, r *http.Request) {
 	lang := GetLanguageFromRequest(r)
 	nå := config.GetInstance().GetCurrentTime()
 
-	paamelde, err := a.EnrolledSessions(int64(user.ID), lang, nå)
+	paamelde, err := vising.EnrolledSessions(a.DB, int64(user.ID), lang, nå)
 	if err != nil {
 		log.Printf("paameldingar for %d: %v", user.ID, err)
 	}
@@ -145,7 +146,7 @@ func (a *App) Heimehovud(w http.ResponseWriter, r *http.Request) {
 		log.Printf("nett frammøtt for %d: %v", user.ID, feil)
 	}
 
-	helsingTittel, briefing := Heimehovudet(lang, user.Name, paamelde, klippAtt, ferdig, nå)
+	helsingTittel, briefing := vising.Heimehovudet(lang, user.Name, paamelde, klippAtt, ferdig, nå)
 
 	teiknFragmentFrå(w, "pages/dashboard", "heimehovud_module", map[string]interface{}{
 		"HelsingTittel": helsingTittel,

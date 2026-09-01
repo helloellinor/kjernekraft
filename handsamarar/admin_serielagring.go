@@ -308,8 +308,8 @@ func (a *App) LagraSerie(w http.ResponseWriter, r *http.Request) {
 }
 
 // serietid set dagen og klokka serien segjer, og held datoen sin veke.
-func serietid(gamal time.Time, vekedag int, klokke time.Time) time.Time {
-	steg := vekedagssteg(gamal.Weekday(), vekedag)
+func serietid(gamal time.Time, Vekedag int, klokke time.Time) time.Time {
+	steg := vekedagssteg(gamal.Weekday(), Vekedag)
 	dag := gamal.AddDate(0, 0, steg)
 	return time.Date(dag.Year(), dag.Month(), dag.Day(),
 		klokke.Hour(), klokke.Minute(), 0, 0, gamal.Location())

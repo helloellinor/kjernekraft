@@ -4,6 +4,7 @@ import (
 	"testing"
 	"time"
 
+	"kjernekraft/handsamarar/vising"
 	"kjernekraft/models"
 )
 
@@ -36,7 +37,7 @@ func TestGrupperTimarLesReglaneUtOrRadene(t *testing.T) {
 	// Ein annan lærar på same timen er ein annan serie.
 	timar = append(timar, prøvetime("Yoga", "Kari", måndag.AddDate(0, 0, 14).Add(-time.Hour), 60))
 
-	seriar := GrupperTimar(timar, no)
+	seriar := vising.GrupperTimar(timar, no)
 
 	if len(seriar) != 2 {
 		t.Fatalf("venta 2 seriar, fekk %d", len(seriar))
@@ -77,7 +78,7 @@ func TestRegelIDenAvgjerGrupperingi(t *testing.T) {
 	b := prøvetime("Yoga", "Vikar-Kari", måndag.AddDate(0, 0, 7), 60)
 	b.SerieID = 42
 
-	seriar := GrupperTimar([]models.Event{b, a}, no)
+	seriar := vising.GrupperTimar([]models.Event{b, a}, no)
 
 	if len(seriar) != 1 {
 		t.Fatalf("venta 1 serie, fekk %d", len(seriar))
@@ -113,7 +114,7 @@ func TestVikarenPåFyrsteTimenVertIkkjeLaerarenIRekkja(t *testing.T) {
 		timar = append(timar, e)
 	}
 
-	seriar := GrupperTimar(timar, måndag.AddDate(0, 0, -1))
+	seriar := vising.GrupperTimar(timar, måndag.AddDate(0, 0, -1))
 	if len(seriar) != 1 {
 		t.Fatalf("venta éi rekkje, fann %d", len(seriar))
 	}
@@ -141,7 +142,7 @@ func TestRekkjaUtanVikarBerEittNamn(t *testing.T) {
 		timar = append(timar, e)
 	}
 
-	r := GrupperTimar(timar, måndag.AddDate(0, 0, -1))[0]
+	r := vising.GrupperTimar(timar, måndag.AddDate(0, 0, -1))[0]
 	if r.Lærar != "Leon" || len(r.Laerarar) != 1 {
 		t.Errorf("venta berre Leon, fekk %q %v", r.Lærar, r.Laerarar)
 	}

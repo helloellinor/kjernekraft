@@ -3,6 +3,7 @@ package handsamarar
 import (
 	"kjernekraft/handsamarar/config"
 	"kjernekraft/handsamarar/modules"
+	"kjernekraft/handsamarar/vising"
 	"log"
 	"net/http"
 	"strconv"
@@ -88,7 +89,7 @@ func (a *App) AdminPage(w http.ResponseWriter, r *http.Request) {
 	// The series are computed once: both the list and the options the filter
 	// 	// offers come from them, and two computations of the same thing can
 	// 	// drift apart.
-	seriar := GrupperTimar(events, config.GetInstance().GetCurrentTime())
+	seriar := vising.GrupperTimar(events, config.GetInstance().GetCurrentTime())
 
 	// Meldingane som ventar. Ein feil her skal ikkje taka heile
 	// administrasjonssida: fana stend tom, og resten verkar.
@@ -106,7 +107,7 @@ func (a *App) AdminPage(w http.ResponseWriter, r *http.Request) {
 	// inne i fana «Prisar». Den ytre rekkja nullstiller henne: er ein
 	// fyrst gjengen ut or prisane, hev det ingi meining aa slæpa med seg
 	// kva prisfana ein stod paa.
-	fanor := fanerekkje(r, "faneark-admin", "fane", t(lang, "admin.title"), []Tab{
+	fanor := vising.LagFanerekkje(r, "faneark-admin", "fane", t(lang, "admin.title"), []vising.Tab{
 		{Key: "meldingar", Name: t(lang, "admin.tab_messages")},
 		{Key: "timeplan", Name: t(lang, "admin.tab_schedule")},
 		{Key: "prisar", Name: t(lang, "admin.tab_prices")},
@@ -114,7 +115,7 @@ func (a *App) AdminPage(w http.ResponseWriter, r *http.Request) {
 		{Key: "innstillingar", Name: t(lang, "admin.tab_settings")},
 	}, "prisfane")
 
-	prisfanor := fanerekkje(r, "faneark-prisar", "prisfane", t(lang, "admin.tab_prices"), []Tab{
+	prisfanor := vising.LagFanerekkje(r, "faneark-prisar", "prisfane", t(lang, "admin.tab_prices"), []vising.Tab{
 		{Key: "medlemskap", Name: t(lang, "admin.tab_membership")},
 		{Key: "klippekort", Name: t(lang, "admin.tab_klippekort")},
 		{Key: "reglar", Name: t(lang, "admin.tab_rules")},
@@ -132,12 +133,12 @@ func (a *App) AdminPage(w http.ResponseWriter, r *http.Request) {
 		"Grupper":    grupper,
 		"Rabattkrav": rabattkrav,
 		"Timereglar": seriar,
-		"Siktval":    SiktvalFor(seriar),
+		"Siktval":    vising.SiktvalFor(seriar),
 		// Vekefelti i timebolken tel i dei same ISO-vikone som
 		// timeplanen. Talet kjem herifrå og ikkje frå lesaren:
 		// klokka i innstillingane er den huset held seg til.
-		"VekeNo":         veketalNo(),
-		"VikorIAaret":    VikorIAaret(config.GetInstance().GetCurrentTime()),
+		"VekeNo":         vising.VeketalNo(),
+		"VikorIAaret":    vising.VikorIAaret(config.GetInstance().GetCurrentTime()),
 		"FreezeRequests": freezeRequests,
 		"Meldingar":      meldingar,
 		"Memberships":    memberships,

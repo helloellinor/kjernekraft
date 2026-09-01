@@ -1,6 +1,7 @@
 package handsamarar
 
 import (
+	"kjernekraft/handsamarar/vising"
 	"net/http"
 	"strconv"
 
@@ -48,8 +49,8 @@ func (a *App) AdminPrisar(w http.ResponseWriter, r *http.Request) {
 			if m.Skjult {
 				continue
 			}
-			generert := MedlemskapNamn(lang, m)
-			namn := Namn(overstyrte[m.ID], lang, generert)
+			generert := vising.MedlemskapNamn(lang, m)
+			namn := vising.Namn(overstyrte[m.ID], lang, generert)
 			rader = append(rader, Prisrad{
 				ID: m.ID, Namn: namn, Generert: namn == generert,
 				Pris: kronerFromOre(m.Price), Binding: m.CommitmentMonths,
@@ -102,8 +103,8 @@ func (a *App) AdminPrisar(w http.ResponseWriter, r *http.Request) {
 		// Namnet bur ikkje i denne tabellen lenger. Er det som står i
 		// feltet det same som systemet ville skrive, er det inga
 		// overstyring — og tømer du feltet, tek du overstyringa bort.
-		namn := reintNamn(r.FormValue("namn-" + id))
-		generert := MedlemskapNamn(lang, m)
+		namn := vising.ReintNamn(r.FormValue("namn-" + id))
+		generert := vising.MedlemskapNamn(lang, m)
 		if namn == generert {
 			namn = ""
 		}
@@ -114,10 +115,10 @@ func (a *App) AdminPrisar(w http.ResponseWriter, r *http.Request) {
 		// øre. A kroner default would round the øre remainder away, and
 		// one membership in the database is not whole kroner.
 		pris := m.Price
-		if kr := prisTal(r, "pris-"+id, -1); kr >= 0 {
+		if kr := vising.PrisTal(r, "pris-"+id, -1); kr >= 0 {
 			pris = kr * 100
 		}
-		binding := prisTal(r, "binding-"+id, m.CommitmentMonths)
+		binding := vising.PrisTal(r, "binding-"+id, m.CommitmentMonths)
 
 		// Rabatten er ikkje ei avkryssing lenger, men eit val i setninga:
 		// kven medlemskapet gjeld for.
@@ -145,9 +146,9 @@ func (a *App) AdminPrisar(w http.ResponseWriter, r *http.Request) {
 	// Nye rader. Dei kjem frå den same lista og den same dokka som
 	// resten — ein legg til der ein endrar, og ikkje på eit eige skjema
 	// ein annan stad.
-	for suffiks, namn := range nyeRadene(r) {
-		pris := prisTal(r, "pris-"+suffiks, 0) * 100
-		binding := prisTal(r, "binding-"+suffiks, 0)
+	for suffiks, namn := range vising.NyeRadene(r) {
+		pris := vising.PrisTal(r, "pris-"+suffiks, 0) * 100
+		binding := vising.PrisTal(r, "binding-"+suffiks, 0)
 		student := r.FormValue("gjeld-"+suffiks) == "student"
 		ny := models.Membership{
 			Name:             namn,
@@ -164,7 +165,7 @@ func (a *App) AdminPrisar(w http.ResponseWriter, r *http.Request) {
 		// Skreiv dei noko anna enn det systemet ville skrive, er det
 		// eit namn dei meiner — og det gjeld språket dei står i.
 		ny.ID = int(id)
-		if namn != MedlemskapNamn(lang, ny) {
+		if namn != vising.MedlemskapNamn(lang, ny) {
 			if err := a.DB.SetProduktnamn("medlemskap", int(id), lang, namn); err != nil {
 				SvarFeilMelding(w, r, http.StatusInternalServerError, "kunne ikkje lagre namnet")
 				return

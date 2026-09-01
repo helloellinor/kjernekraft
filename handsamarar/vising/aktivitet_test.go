@@ -1,4 +1,4 @@
-package handsamarar
+package vising
 
 import (
 	"bytes"
@@ -75,7 +75,7 @@ func TestAktivitetsbolkenTeiknarSeg(t *testing.T) {
 		t.Errorf("brettet er %.0f×%.0f, venta 13×4", a.Width, a.Height)
 	}
 
-	tm := NyMalstyrar("templates")
+	tm := NyMalstyrar("../templates")
 	mal, ok := tm.GetTemplate("pages/dashboard")
 	if !ok {
 		t.Fatal("malen pages/dashboard vart ikkje lasta")

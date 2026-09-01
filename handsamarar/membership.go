@@ -3,6 +3,7 @@ package handsamarar
 import (
 	"kjernekraft/database"
 	"kjernekraft/handsamarar/config"
+	"kjernekraft/handsamarar/vising"
 	"kjernekraft/models"
 	"log"
 	"net/http"
@@ -43,14 +44,14 @@ func (a *App) KlippekortPage(w http.ResponseWriter, r *http.Request) {
 	// 	// points at (?fane=kjop-klipp&fill=…): the choice lives in the URL, and
 	// 	// the server reads it, so that link opens the right tab with no
 	// 	// JavaScript involved at all.
-	faner := []Tab{
+	faner := []vising.Tab{
 		{Key: "korta", Name: t(lang, "dashboard.my_punch_cards")},
 		{Key: "kjop-klipp", Name: t(lang, "klippekort.buy")},
 	}
 
 	data := sidedata(r, SidaKlippekort, "Klippekort", map[string]any{
-		"Categories": Categories(pakkar),
-		"Faner": fanerekkje(r, "faneark-klippekort", "fane",
+		"Categories": vising.Categories(pakkar),
+		"Faner": vising.LagFanerekkje(r, "faneark-klippekort", "fane",
 			t(lang, "navigation.punch_cards"), faner),
 		"Nærast":   models.NærastUtløp(kort),
 		"KlippAtt": klippAtt,

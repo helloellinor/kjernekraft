@@ -1,11 +1,10 @@
 package prover
 
 import (
+	"kjernekraft/handsamarar/vising"
 	"os"
 	"regexp"
 	"testing"
-
-	"kjernekraft/handsamarar"
 )
 
 // class_type is free text, so the kind must be washed before it becomes
@@ -27,7 +26,7 @@ func TestSlagklasseVaskarKlassetypen(t *testing.T) {
 		`" onclick="x`: "",
 	}
 	for inn, ut := range fasit {
-		if fekk := handsamarar.SlagKlasse(inn); fekk != ut {
+		if fekk := vising.SlagKlasse(inn); fekk != ut {
 			t.Errorf("SlagKlasse(%q) = %q, venta %q", inn, fekk, ut)
 		}
 	}
@@ -52,7 +51,7 @@ func TestSlagfargarKjennerDeiSameSlagi(t *testing.T) {
 		iArket[m[1]] = true
 	}
 
-	for _, slag := range handsamarar.Slagi {
+	for _, slag := range vising.Slagi {
 		if !iArket[slag] {
 			t.Errorf("`%s` stend i Slagi, men fær ingen farge i 00-palett.css", slag)
 		}
