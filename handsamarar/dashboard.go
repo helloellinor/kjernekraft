@@ -9,8 +9,6 @@ import (
 	"time"
 )
 
-var OsloLoc *time.Location
-
 // ElevDashboard serves the Elev dashboard home page
 func (a *App) ElevDashboard(w http.ResponseWriter, r *http.Request) {
 	user := brukaren(r)

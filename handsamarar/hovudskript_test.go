@@ -2,6 +2,7 @@ package handsamarar
 
 import (
 	"bytes"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -56,17 +57,18 @@ func TestNamnemenyenHevSkriptetSittPåKvarSidaHanStendPå(t *testing.T) {
 		html := ut.String()
 
 		knapp := strings.Contains(html, `id="namn-knapp"`)
-		skript := strings.Contains(html, "namnemeny.js")
+		// Skripti gjeng ut som éin bunt no, so spurnaden er tvidelt:
+		// kjem bunten med sida, og stend namnemeny.js i honom.
+		skript := strings.Contains(html, "js/kjernekraft.js") &&
+			slices.Contains(skriptFiler, "namnemeny.js")
 
 		if knapp && !skript {
 			t.Errorf("%q: namneknappen stend i hovudet, men namnemeny.js vert ikkje send. "+
 				"Knappen er daud paa den sida.", side)
 		}
-		// Den andre vegen er ikkje ein feil — eit skript utan knapp gjer
-		// ingen skade — men det er sløsing, og det tyder som oftast at
-		// noko anna er gale.
-		if skript && !knapp {
-			t.Errorf("%q: namnemeny.js vert send, men knappen stend ikkje der", side)
-		}
+		// Den andre vegen var ein sløsingssjekk medan skripti vart valde
+		// per sida. Bunten sender med vilje alt til alle — med hx-boost
+		// fær sida du gjeng *til* aldri ein ny <head> — so «skript utan
+		// knapp» er det normale no, og ikkje noko teikn.
 	}
 }

@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -197,7 +198,7 @@ func TestBoostenByterBerreInnhaldet(t *testing.T) {
 	// Skripti skal lastast utan vilkår: sida du *gjeng til* fær aldri ein
 	// ny <head>, so eit {{if eq .CurrentPage …}} tyder at skriptet hennar
 	// aldri kjem.
-	i := strings.Index(base, "js/htmx.min.js")
+	i := strings.Index(base, "js/kjernekraft.js")
 	j := strings.Index(base, "{{if .JS}}")
 	if i < 0 || j < 0 || j < i {
 		t.Fatal("fann ikkje skript-blokka")
@@ -206,7 +207,7 @@ func TestBoostenByterBerreInnhaldet(t *testing.T) {
 		t.Error("skripti vert lasta etter kva sida ein stend på — " +
 			"då fær sida du gjeng til aldri sitt eige skript")
 	}
-	if !strings.Contains(base[i:j], "js/sideskift.js") {
-		t.Error("sideskift.js er ikkje lasta — leidingi og bindingane fylgjer ikkje med")
+	if !slices.Contains(skriptFiler, "sideskift.js") {
+		t.Error("sideskift.js er ikkje i bunten — leidingi og bindingane fylgjer ikkje med")
 	}
 }

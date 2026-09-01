@@ -2,6 +2,7 @@ package handsamarar
 
 import (
 	"bytes"
+	"slices"
 	"strings"
 	"testing"
 
@@ -85,7 +86,8 @@ func TestKlippfyllVertSendMedSida(t *testing.T) {
 			t.Errorf("%q: %v", side, err)
 			continue
 		}
-		if !strings.Contains(ut.String(), "klippfyll.js") {
+		if !strings.Contains(ut.String(), "js/kjernekraft.js") ||
+			!slices.Contains(skriptFiler, "klippfyll.js") {
 			t.Errorf("%q: klippfyll.js vert ikkje send — «Fyll på» er daud der", side)
 		}
 	}

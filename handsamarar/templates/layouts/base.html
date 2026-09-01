@@ -45,42 +45,22 @@
 
     {{if .UserName}}{{template "botnlina" .}}{{end}}
 
-    <!-- htmx ligg i repoet og vert lasta her. Han var aldri lasta paa ei
-         einaste sida som gjeng gjenom denne malen, so `hx-get` paa
-         paameldingslista henta aldri noko — ho stod og lasta i all
-         æva. csrf.js hektar seg paa honom, og lyt difor koma etter. -->
-    {{/* Dei fire fyrste tener fleire sidone. `defer` let HTML-en verta
-         teikna fyrst og held rekkjefylgda (htmx før CSRF). */}}
-    {{/* Alle skripti, paa kvar sida.
+    {{/* Alle skripti, på kvar sida, som éi fil.
 
-         Dei vart lasta etter kva sida du stod paa. Med `hx-boost` gjeng du
-         til timeplanen utan at dokumentet vert bytt ut, og daa kjem aldri
+         Dei vart lasta etter kva sida du stod på. Med `hx-boost` gjeng du
+         til timeplanen utan at dokumentet vert bytt ut, og då kjem aldri
          timeplanen sitt skript — det stod i den nye <head>-en me ikkje
-         hentar. Difor alle, alltid: til saman kring 110 kB, bufra etter
-         fyrste lastingi, og dei ligg utanfor <main> so dei aldri vert
-         koeyrde um att.
+         hentar. Difor alle, alltid.
 
-         `defer` held rekkjefylgda: htmx fyrst, so csrf.js som hektar seg
-         paa honom. */}}
-    <script defer src="{{asset "js/htmx.min.js"}}"></script>
-    <script defer src="{{asset "js/htmx-preload.js"}}"></script>
-    <script defer src="{{asset "js/csrf.js"}}"></script>
-    <script defer src="{{asset "js/feil.js"}}"></script>
-    <script defer src="{{asset "js/rutenett.js"}}"></script>
-    <script defer src="{{asset "js/ljosband.js"}}"></script>
-    <script defer src="{{asset "js/klistrelag.js"}}"></script>
-    <script defer src="{{asset "js/namnemeny.js"}}"></script>
-    <script defer src="{{asset "js/klippfyll.js"}}"></script>
-    <script defer src="{{asset "js/bolkveljar.js"}}"></script>
-    <script defer src="{{asset "js/dokk.js"}}"></script>
-    <script defer src="{{asset "js/stadfest.js"}}"></script>
-    <script defer src="{{asset "js/folk.js"}}"></script>
-    <script defer src="{{asset "js/endringar.js"}}"></script>
-    <script defer src="{{asset "js/prisar.js"}}"></script>
-    <script defer src="{{asset "js/veketal.js"}}"></script>
-    <script defer src="{{asset "js/timeplan-veke.js"}}"></script>
-    <script defer src="{{asset "js/dagfokus.js"}}"></script>
-    <script defer src="{{asset "js/sideskift.js"}}"></script>
+         Og difor som éi fil: nitten <script defer> er nitten rundturar
+         fyre sida kann teikna ferdig, og alle nitten gjekk til alle
+         sidone likevel. Same grepet som stilarket — ei lenkje, ein
+         spurnad, ingi byggjesteg. Rekkjefylgda (htmx fyre utvidingi si,
+         csrf.js etter htmx) bur no i `skriptFiler` i
+         handsamarar/skriptet.go.
+
+         `defer` står att: han let HTML-en verta teikna fyrst. */}}
+    <script defer src="{{asset "js/kjernekraft.js"}}"></script>
 
     {{if .JS}}<script>{{.JS}}</script>{{end}}
     {{if .ExternalJS}}{{range .ExternalJS}}

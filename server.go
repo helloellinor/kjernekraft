@@ -128,6 +128,9 @@ func main() {
 	// under static/css/deler/, men hev framleis éi adresse. Sjå
 	// handlers/stilark.go.
 	r.Get("/static/css/kjernekraft.css", app.Stilark)
+	// Og skripti like eins: nitten filer under static/js/, éi adressa.
+	// Sjå handlers/skriptet.go.
+	r.Get("/static/js/kjernekraft.js", app.Skriptet)
 
 	statiske := http.StripPrefix("/static/", http.FileServer(http.Dir("./static/")))
 	r.Handle("/static/*", http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {

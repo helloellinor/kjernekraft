@@ -37,6 +37,24 @@ type TemplateManager struct {
 	fingeravtrykk string
 }
 
+// Malfunksjonar visingslaget legg attaat.
+//
+// Malstyraren skal ikkje kjenna merket, slagfargane eller timeplanen.
+// Gjorde han det, kunde ikkje kjerna og visingi liggja i kvar sin pakke:
+// kjerna hadde importert visingi, og visingi kjerna.
+//
+// Difor eit register i staden. Kvart lag melder inn det det vil at malar
+// skal kunna kalla, og malstyraren veit berre at nokon hev meldt inn noko.
+var ekstraMalfunksjonar = template.FuncMap{}
+
+// RegistrerMalfunksjonar melder inn malfunksjonar. Han lyt kallast fyre
+// den fyrste malen vert lesen — altså fyre fyrste GetTemplateManager().
+func RegistrerMalfunksjonar(m template.FuncMap) {
+	for namn, fn := range m {
+		ekstraMalfunksjonar[namn] = fn
+	}
+}
+
 var templateManager *TemplateManager
 var tmplOnce sync.Once
 
@@ -56,7 +74,7 @@ func GetTemplateManager() *TemplateManager {
 // Template function map with commonly used functions
 func getTemplateFuncs() template.FuncMap {
 	settings := config.GetInstance()
-	return template.FuncMap{
+	f := template.FuncMap{
 		"asset": staticURL,
 		// Klassetypen som ein CSS-krok. Verdet kjem raatt frå
 		// `events.class_type`, der administrasjonen skriv fritt, so det
@@ -65,23 +83,8 @@ func getTemplateFuncs() template.FuncMap {
 		// standardfargen sin.
 		//
 		// The list lives in slag.go; the activity board uses the same one.
-		"slagklasse": SlagKlasse,
 		// Ruta utan time. Ho er den same figuren for alle, so han vert
 		// rekna ein gong og ikkje per rute.
-		"markDead":     DeadSilhouette,
-		"markIndeks":   SkiveIndeks,
-		"markSilhuett": Silhuett,
-		"markDagfane":  Dagfane,
-		"markGlas": func() map[string]float64 {
-			x, y, r := GlasMidt()
-			return map[string]float64{"X": x, "Y": y, "R": r}
-		},
-		"markSkivetal": SkiveTal,
-		"markViewBox": func() string {
-			return fmt.Sprintf("%.2f 0 %.2f %.2f", MarkLeft, MarkWidth, MarkHeight)
-		},
-		"markWidth":  func() float64 { return MarkWidth },
-		"markHeight": func() float64 { return MarkHeight },
 		"sub": func(a, b int) int {
 			return a - b
 		},
@@ -328,7 +331,6 @@ func getTemplateFuncs() template.FuncMap {
 		"holPerKort": func() int { return models.HolPerKort },
 		// Kor mange rader i vika som er heilt gjengne. Malen treng talet
 		// til knappen som hentar dei fram att.
-		"pastRowCount": PastRowCount,
 		// `list` saman med `dict` er det som skal til for å gje ein
 		// komponent ei liste med ting frå ein mal — fanerekkja tek ei.
 		"list": func(values ...interface{}) []interface{} { return values },
@@ -347,6 +349,10 @@ func getTemplateFuncs() template.FuncMap {
 			return dict
 		},
 	}
+	for namn, fn := range ekstraMalfunksjonar {
+		f[namn] = fn
+	}
+	return f
 }
 
 // malfingeravtrykk gjeng gjenom malmappa og lagar ein streng av

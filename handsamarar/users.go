@@ -13,8 +13,6 @@ import (
 	"golang.org/x/crypto/bcrypt"
 )
 
-var DB *database.Database // Set this from main
-
 // Innlogging serves the login page
 func (a *App) Innlogging(w http.ResponseWriter, r *http.Request) {
 	if r.Method == "GET" {

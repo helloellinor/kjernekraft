@@ -35,3 +35,8 @@ func NyApp(db *database.Database) *App {
 		Nå: func() time.Time { return config.GetInstance().GetCurrentTime() },
 	}
 }
+
+// DB er ein global attlevning frå den tidi handsamarane ikkje hadde App.
+// Han vert sett frå main. Han høyrer heime her, saman med App, og ikkje i
+// innloggingsfila der han låg.
+var DB *database.Database // Set this from main

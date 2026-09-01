@@ -65,3 +65,7 @@ func oslo() *time.Location {
 // samanlikninga det ho ser ut til å tyde.
 func fyre(lagra, no time.Time) bool  { return veggklokka(lagra).Before(no) }
 func etter(lagra, no time.Time) bool { return veggklokka(lagra).After(no) }
+
+// OsloLoc er klokka huset går etter. Han låg i dashboard.go — i
+// elev-framsida — medan kvar einaste tidsrekning i huset les honom.
+var OsloLoc *time.Location
