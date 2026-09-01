@@ -1,4 +1,4 @@
-package handsamarar
+package kjerne
 
 import (
 	"os"
@@ -26,7 +26,7 @@ func TestMalenKjennerBerreSidenyklarSomFinst(t *testing.T) {
 	}
 
 	ukjende := make(map[string][]string)
-	err := filepath.Walk("templates", func(sti string, info os.FileInfo, err error) error {
+	err := filepath.Walk("../templates", func(sti string, info os.FileInfo, err error) error {
 		if err != nil {
 			return err
 		}

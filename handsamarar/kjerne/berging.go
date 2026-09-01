@@ -1,4 +1,4 @@
-package handsamarar
+package kjerne
 
 import (
 	"bytes"
@@ -26,7 +26,7 @@ import (
 // otherwise.
 func Recoverer(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		b := &bufra{w: w}
+		b := &Bufra{w: w}
 		defer func() {
 			p := recover()
 			if p == nil {
@@ -46,7 +46,7 @@ func Recoverer(next http.Handler) http.Handler {
 			w.WriteHeader(http.StatusInternalServerError)
 
 			lang := GetLanguageFromRequest(r)
-			melding := html.EscapeString(t(lang, "feil.krasj"))
+			melding := html.EscapeString(T(lang, "feil.krasj"))
 			if r.Header.Get("HX-Request") == "true" {
 				// Same skapnad som skjemafeilarne elles sender, so
 				// meldingi ber den regelen som alt finst.
@@ -66,29 +66,29 @@ func Recoverer(next http.Handler) http.Handler {
 	})
 }
 
-// bufra holds the response in memory until the handler has said its piece.
+// Bufra holds the response in memory until the handler has said its piece.
 // That is what makes the 500 above always possible: before the first byte
 // has reached the wire, nothing is promised.
-type bufra struct {
+type Bufra struct {
 	w      http.ResponseWriter
 	status int
 	kropp  bytes.Buffer
 }
 
-func (b *bufra) Header() http.Header { return b.w.Header() }
+func (b *Bufra) Header() http.Header { return b.w.Header() }
 
 // WriteHeader hugsar berre det fyrste talet, som net/http sjølv gjer.
-func (b *bufra) WriteHeader(status int) {
+func (b *Bufra) WriteHeader(status int) {
 	if b.status == 0 {
 		b.status = status
 	}
 }
 
-func (b *bufra) Write(p []byte) (int, error) {
+func (b *Bufra) Write(p []byte) (int, error) {
 	return b.kropp.Write(p)
 }
 
-func (b *bufra) send() {
+func (b *Bufra) send() {
 	if b.status != 0 {
 		b.w.WriteHeader(b.status)
 	}

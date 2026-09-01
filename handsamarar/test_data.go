@@ -3,6 +3,7 @@ package handsamarar
 import (
 	"encoding/json"
 	"kjernekraft/handsamarar/config"
+	"kjernekraft/handsamarar/kjerne"
 	"kjernekraft/models"
 	"log"
 	"math/rand"
@@ -64,7 +65,7 @@ func (a *App) shuffleTestData() error {
 	var events []models.Event
 
 	// Generate events for the current week (Monday to Sunday)
-	now := time.Now().In(OsloLoc)
+	now := time.Now().In(kjerne.OsloLoc)
 	monday := getStartOfWeek(now)
 
 	// Generate 5-12 events per day with randomization

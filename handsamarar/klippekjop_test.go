@@ -2,7 +2,6 @@ package handsamarar
 
 import (
 	"bytes"
-	"html/template"
 	"kjernekraft/models"
 	"regexp"
 	"strings"
@@ -58,8 +57,7 @@ func TestSidaSeierBerreDetBasenSeier(t *testing.T) {
 		pakke(3, "Reformer/Apparatus", 5, 74900, false),
 	}
 
-	tm := &TemplateManager{templates: make(map[string]*template.Template), basePath: "templates"}
-	tm.loadTemplates()
+	tm := NyMalstyrar("templates")
 	mal, ok := tm.GetTemplate("pages/klippekort")
 	if !ok {
 		t.Fatal("malen pages/klippekort vart ikkje lasta")

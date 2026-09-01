@@ -3,6 +3,7 @@ package handsamarar
 import (
 	"encoding/json"
 	"fmt"
+	"kjernekraft/handsamarar/kjerne"
 	"net/http"
 	"strconv"
 	"time"
@@ -22,12 +23,12 @@ func (a *App) RoomConflict(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	start, err := time.ParseInLocation("2006-01-02 15:04", q.Get("date")+" "+q.Get("start"), OsloLoc)
+	start, err := time.ParseInLocation("2006-01-02 15:04", q.Get("date")+" "+q.Get("start"), kjerne.OsloLoc)
 	if err != nil {
 		http.Error(w, "ugyldig starttid", http.StatusBadRequest)
 		return
 	}
-	slutt, err := time.ParseInLocation("2006-01-02 15:04", q.Get("date")+" "+q.Get("end"), OsloLoc)
+	slutt, err := time.ParseInLocation("2006-01-02 15:04", q.Get("date")+" "+q.Get("end"), kjerne.OsloLoc)
 	if err != nil {
 		http.Error(w, "ugyldig slutttid", http.StatusBadRequest)
 		return

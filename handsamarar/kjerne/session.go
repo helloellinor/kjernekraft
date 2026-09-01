@@ -1,4 +1,4 @@
-package handsamarar
+package kjerne
 
 import (
 	"context"
@@ -33,7 +33,7 @@ const (
 
 var sessionStore *sessions.CookieStore
 
-// userCtxKey ber brukaren gjenom eit einskilt kall. Brukaren vert lesen
+// userCtxKey ber Brukaren gjenom eit einskilt kall. Brukaren vert lesen
 // or basen ein gong per soknad og ikkje ein gong per handsamar.
 type ctxKey int
 
@@ -85,10 +85,10 @@ func decodeKey(raw string) []byte {
 	return []byte(raw)
 }
 
-// sessionUserID takes only the id from the cookie. Everything else about
+// SessionUserID takes only the id from the cookie. Everything else about
 // the user — name, permissions — comes from the database. A permission
 // sitting in the cookie is a permission the browser can rewrite.
-func sessionUserID(r *http.Request) (int64, bool) {
+func SessionUserID(r *http.Request) (int64, bool) {
 	session, err := sessionStore.Get(r, sessionName)
 	if err != nil {
 		return 0, false
@@ -100,31 +100,31 @@ func sessionUserID(r *http.Request) (int64, bool) {
 	return id, true
 }
 
-// GetUserFromSession gjev brukaren for denne soknaden, eller nil.
+// GetUserFromSession gjev Brukaren for denne soknaden, eller nil.
 // Brukaren kjem or samanhengen og ingen annan stad. WithUser er lagd på
-// rutaren fyre kvar einaste rute, so han hev alt slege upp brukaren når
+// rutaren Fyre kvar einaste rute, so han hev alt slege upp Brukaren når
 // dette vert kalla — og gjorde han det ikkje, er svaret «ingen innlogga»,
 // ikkje eit nytt basesøk.
 //
-// Fallet attende til basen som stod her las brukaren um att på eigi hand.
+// Fallet attende til basen som stod her las Brukaren um att på eigi hand.
 // Det gav funksjonen ei basetilkopling, og av di han vert kalla frå
-// brukaren(), sessionIsAdmin(), sessionUserName() og IsLoggedIn(), drog
+// Brukaren(), SessionIsAdmin(), SessionUserName() og IsLoggedIn(), drog
 // den tilkoplingi seg gjenom heile økt- og mellomvare-laget.
 func GetUserFromSession(r *http.Request) *models.User {
 	u, _ := r.Context().Value(userCtxKey).(*models.User)
 	return u
 }
 
-// brukaren gives the logged-in user, assuming RequireAuth or RequireAdmin
+// Brukaren gives the logged-in user, assuming RequireAuth or RequireAdmin
 // has already said yes. It is for handlers behind that middleware and only
 // for those. There used to be an `if user == nil` check in every handler,
 // twenty-four of them, and none could fire: the middleware had already
 // turned away anyone without a session. Should a route ever be registered
 // outside the groups,
-func brukaren(r *http.Request) *models.User {
+func Brukaren(r *http.Request) *models.User {
 	user := GetUserFromSession(r)
 	if user == nil {
-		panic("brukaren() kalla utanfor RequireAuth/RequireAdmin")
+		panic("Brukaren() kalla utanfor RequireAuth/RequireAdmin")
 	}
 	return user
 }
@@ -179,7 +179,7 @@ func IsLoggedIn(r *http.Request) bool {
 	return GetUserFromSession(r) != nil
 }
 
-// IsAdmin les løyvet or brukaren basen gav oss.
+// IsAdmin les løyvet or Brukaren basen gav oss.
 func IsAdmin(user *models.User) bool {
 	if user == nil {
 		return false
@@ -207,7 +207,7 @@ func tokensEqual(a, b string) bool {
 	return len(a) > 0 && subtle.ConstantTimeCompare([]byte(a), []byte(b)) == 1
 }
 
-// withUser legg brukaren i kall-samanhengen.
-func withUser(r *http.Request, user *models.User) *http.Request {
+// MedBrukar legg Brukaren i kall-samanhengen.
+func MedBrukar(r *http.Request, user *models.User) *http.Request {
 	return r.WithContext(context.WithValue(r.Context(), userCtxKey, user))
 }

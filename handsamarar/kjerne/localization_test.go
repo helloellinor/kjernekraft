@@ -1,4 +1,4 @@
-package handsamarar
+package kjerne
 
 import (
 	"net/http"
@@ -14,34 +14,20 @@ import (
 // og en». Ein paastand i eit dokument veit ikkje når han vert usann.
 // Desse prøvone gjer han til noko som brest når han brest.
 
-const målKatalog = "../mål"
+const målKatalog = "../../mål"
 
 // lastMaali les umsetjingsfilone med den same koden som tenaren nyttar,
 // berre med ein annan sti. loadTranslations tegjer når ei fil ikkje let
 // seg lesa — difor prøver me at kvart mål *hev* noko i seg fyrst.
 func lastMaali(t *testing.T) map[string]map[string]interface{} {
 	t.Helper()
-
-	l := &Localization{
-		languages: make(map[string]map[string]interface{}),
-		basePath:  målKatalog,
-	}
-	l.loadTranslations()
-
-	// Set han som den samlingi resten av koden nyttar. `t()` gjeng
-	// gjennom singletonen, og han leitar etter «mål» relativt til
-	// arbeidskatalogen — som under prøvor er pakkekatalogen og ikkje
-	// rota. Utan dette gjev `t()` att nykelen sin, og ei prøva som
-	// samanliknar ord ville samanlikna nyklar.
-	localization = l
-	locOnce.Do(func() {})
-
-	for _, mål := range l.GetSupportedLanguages() {
-		if len(l.languages[mål]) == 0 {
+	maali := LesUmsetjingarFrå(målKatalog)
+	for _, mål := range GetLocalization().GetSupportedLanguages() {
+		if len(maali[mål]) == 0 {
 			t.Fatalf("%s/common.json gav ingen nyklar — fila manglar, er tom, eller er ugild JSON", mål)
 		}
 	}
-	return l.languages
+	return maali
 }
 
 // flatNyklar gjer det nøsta kartet um til «admin.class_table.title».
@@ -112,7 +98,7 @@ func TestMalaneBedBerreUmNyklarSomFinst(t *testing.T) {
 
 	sakna := make(map[string][]string)
 
-	err := filepath.Walk("templates", func(sti string, info os.FileInfo, err error) error {
+	err := filepath.Walk("../templates", func(sti string, info os.FileInfo, err error) error {
 		if err != nil {
 			return err
 		}

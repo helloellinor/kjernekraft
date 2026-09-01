@@ -1,4 +1,4 @@
-package handsamarar
+package kjerne
 
 import "net/http"
 
@@ -35,28 +35,28 @@ const (
 )
 
 // sidenyklar er alle nyklane som finst. Prøva samanliknar henne med det
-// malen spør etter.
+// malen spør Etter.
 var sidenyklar = []Sidenykel{
 	SidaHeim, SidaTimeplan, SidaMedlemskap, SidaKlippekort, SidaBetaling,
 	SidaAdmin, SidaProfil, SidaArket, SidaInnsjekk, SidaInnlogging,
 	SidaRegistrering, SidaVilkaar, SidaGloymtPassord, SidaTestdata,
 }
 
-// sidedata byggjer det kvar sida treng, og legg ekstra uppå.
+// Sidedata byggjer det kvar sida treng, og legg ekstra uppå.
 //
 // Dei fem same nyklane — sida, målet, kjennemerket, løyvet og namnet —
 // vart sette saman for hand i femten handsamarar. Det er ikkje berre
 // gjentaking: `CSRFToken` som fell ut gjev eit skjema som ikkje kann
 // sendast, og `IsAdmin` som fell ut gøymer administrasjonslenkja for den
 // som skal hava henne. Slikt skal ein ikkje kunna gløyma.
-func sidedata(r *http.Request, side Sidenykel, tittel string, ekstra map[string]any) map[string]any {
+func Sidedata(r *http.Request, side Sidenykel, tittel string, ekstra map[string]any) map[string]any {
 	data := map[string]any{
 		"CurrentPage": string(side),
 		"Title":       tittel,
 		"Lang":        GetLanguageFromRequest(r),
 		"CSRFToken":   CSRFToken(r),
-		"IsAdmin":     sessionIsAdmin(r),
-		"UserName":    sessionUserName(r),
+		"IsAdmin":     SessionIsAdmin(r),
+		"UserName":    SessionUserName(r),
 		"ExternalCSS": []string{},
 	}
 	for k, v := range ekstra {

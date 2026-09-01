@@ -1,4 +1,4 @@
-package handsamarar
+package kjerne
 
 import (
 	"errors"
@@ -47,8 +47,8 @@ type TemplateManager struct {
 // skal kunna kalla, og malstyraren veit berre at nokon hev meldt inn noko.
 var ekstraMalfunksjonar = template.FuncMap{}
 
-// RegistrerMalfunksjonar melder inn malfunksjonar. Han lyt kallast fyre
-// den fyrste malen vert lesen — altså fyre fyrste GetTemplateManager().
+// RegistrerMalfunksjonar melder inn malfunksjonar. Han lyt kallast Fyre
+// den fyrste malen vert lesen — altså Fyre fyrste GetTemplateManager().
 func RegistrerMalfunksjonar(m template.FuncMap) {
 	for namn, fn := range m {
 		ekstraMalfunksjonar[namn] = fn
@@ -69,6 +69,21 @@ func GetTemplateManager() *TemplateManager {
 		templateManager.loadTemplates()
 	})
 	return templateManager
+}
+
+// NyMalstyrar lagar ein malstyrar som les frå si eigi mappa.
+//
+// Den globale singelen finn mappa si ut frå arbeidskatalogen til tenaren.
+// Prøvone gjeng med handsamarar/ som arbeidskatalog og lyt peika ein annan
+// stad — og sidan malstyraren no bur i ei onnor pakka, kann dei ikkje
+// lenger byggja han med eit strukturliteral.
+func NyMalstyrar(basePath string) *TemplateManager {
+	tm := &TemplateManager{
+		templates: make(map[string]*template.Template),
+		basePath:  basePath,
+	}
+	tm.loadTemplates()
+	return tm
 }
 
 // Template function map with commonly used functions
@@ -174,21 +189,21 @@ func getTemplateFuncs() template.FuncMap {
 			d := time.Since(*t0)
 			switch dagar := int(d.Hours() / 24); {
 			case dagar <= 0:
-				return t(lang, "admin.ago_today")
+				return T(lang, "admin.ago_today")
 			case dagar == 1:
-				return t(lang, "admin.ago_yesterday")
+				return T(lang, "admin.ago_yesterday")
 			case dagar < 14:
-				return fmt.Sprintf(t(lang, "admin.ago_days"), dagar)
+				return fmt.Sprintf(T(lang, "admin.ago_days"), dagar)
 			case dagar < 60:
-				return fmt.Sprintf(t(lang, "admin.ago_weeks"), dagar/7)
+				return fmt.Sprintf(T(lang, "admin.ago_weeks"), dagar/7)
 			default:
-				return fmt.Sprintf(t(lang, "admin.ago_months"), dagar/30)
+				return fmt.Sprintf(T(lang, "admin.ago_months"), dagar/30)
 			}
 		},
 		// printf translation: the string itself says where the number goes, so
 		// word order can differ between languages.
 		"tf": func(lang, key string, a ...interface{}) string {
-			return fmt.Sprintf(t(lang, key), a...)
+			return fmt.Sprintf(T(lang, key), a...)
 		},
 		"norskDato": func(t time.Time) string {
 			return fmt.Sprintf("%s %d. %s", norskeDagar[t.Weekday()], t.Day(), norskeMaanader[t.Month()])
@@ -288,13 +303,13 @@ func getTemplateFuncs() template.FuncMap {
 			}
 			siste := namn[len(namn)-1]
 			return strings.Join(namn[:len(namn)-1], ", ") +
-				" " + t(lang, "admin.stats_and") + " " + siste
+				" " + T(lang, "admin.stats_and") + " " + siste
 		},
 		"gonger": func(lang string, n int) string {
 			if n == 1 {
-				return t(lang, "admin.times_one")
+				return T(lang, "admin.times_one")
 			}
-			return t(lang, "admin.times")
+			return T(lang, "admin.times")
 		},
 		"toJS": func(s string) template.JS {
 			// Escape string for JavaScript use

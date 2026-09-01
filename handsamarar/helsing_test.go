@@ -3,6 +3,7 @@ package handsamarar
 import (
 	"bytes"
 	"fmt"
+	"kjernekraft/handsamarar/kjerne"
 	"os"
 	"strings"
 	"testing"
@@ -25,9 +26,9 @@ func TestHelsingaSegjerDenSameKlokkaSomTimen(t *testing.T) {
 	if err != nil {
 		t.Skip("ingi sonefil:", err)
 	}
-	gamal := OsloLoc
-	OsloLoc = oslo
-	defer func() { OsloLoc = gamal }()
+	gamal := kjerne.OsloLoc
+	kjerne.OsloLoc = oslo
+	defer func() { kjerne.OsloLoc = gamal }()
 
 	// Slik drivaren les «2026-08-27 16:30:00»: rett klokke, feil merkelapp.
 	start := time.Date(2026, 8, 27, 16, 30, 0, 0, time.UTC)
@@ -64,9 +65,9 @@ func TestSeinTimeIDagVertIkkjeIMorgon(t *testing.T) {
 	if err != nil {
 		t.Skip("ingi sonefil:", err)
 	}
-	gamal := OsloLoc
-	OsloLoc = oslo
-	defer func() { OsloLoc = gamal }()
+	gamal := kjerne.OsloLoc
+	kjerne.OsloLoc = oslo
+	defer func() { kjerne.OsloLoc = gamal }()
 
 	start := time.Date(2026, 8, 27, 23, 0, 0, 0, time.UTC) // 23:00 på veggen
 	nå := time.Date(2026, 8, 27, 18, 0, 0, 0, oslo)
@@ -106,7 +107,7 @@ func TestBriefingenSegjerAldriNokoRart(t *testing.T) {
 		t.Fatal("malen pages/dashboard vart ikkje lasta")
 	}
 
-	oslo := OsloLoc
+	oslo := kjerne.OsloLoc
 	if oslo == nil {
 		oslo = time.UTC
 	}

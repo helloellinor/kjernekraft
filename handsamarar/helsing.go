@@ -3,6 +3,7 @@ package handsamarar
 import (
 	"fmt"
 	"kjernekraft/handsamarar/config"
+	"kjernekraft/handsamarar/kjerne"
 	"strings"
 	"time"
 	"unicode"
@@ -46,7 +47,7 @@ func HelsingTittel(lang, namn, når string, nå time.Time, nettFerdig bool) stri
 // night. The boundaries are where a person changes words, not where the
 // clock does.
 func doegnhelsing(lang string, nå time.Time) string {
-	switch h := nå.In(OsloLoc).Hour(); {
+	switch h := nå.In(kjerne.OsloLoc).Hour(); {
 	case h < 5:
 		return t(lang, "greeting.god_natt")
 	case h < 10:
@@ -74,7 +75,7 @@ func HelsingNår(lang string, neste *models.Event, nå time.Time) string {
 	// convert it. See tid.go — a conversion here made the greeting run
 	// two hours late.
 	start := veggklokka(neste.StartTime)
-	nå = nå.In(OsloLoc)
+	nå = nå.In(kjerne.OsloLoc)
 
 	iDag := nå.Format("2006-01-02")
 	iMorgon := nå.AddDate(0, 0, 1).Format("2006-01-02")
@@ -114,7 +115,7 @@ func NestePresis(lang string, neste *models.Event, nå time.Time) string {
 		return ""
 	}
 	start := veggklokka(neste.StartTime)
-	nå = nå.In(OsloLoc)
+	nå = nå.In(kjerne.OsloLoc)
 
 	iDag := nå.Format("2006-01-02")
 	iMorgon := nå.AddDate(0, 0, 1).Format("2006-01-02")

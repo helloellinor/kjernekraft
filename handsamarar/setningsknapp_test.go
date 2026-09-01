@@ -2,7 +2,6 @@ package handsamarar
 
 import (
 	"bytes"
-	"html/template"
 	"strings"
 	"testing"
 )
@@ -15,8 +14,7 @@ import (
 //
 // Prøva held honom inne i setningi. Fell han ut att, stend han aaleine.
 func TestKnappenSlutterSetningiOgStendIkkjeAaleine(t *testing.T) {
-	tm := &TemplateManager{templates: make(map[string]*template.Template), basePath: "templates"}
-	tm.loadTemplates()
+	tm := NyMalstyrar("templates")
 	mal, ok := tm.GetTemplate("pages/admin")
 	if !ok {
 		t.Fatal("malen pages/admin vart ikkje lasta")

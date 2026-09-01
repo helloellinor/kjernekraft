@@ -1,4 +1,4 @@
-package handsamarar
+package kjerne
 
 import (
 	"crypto/sha256"

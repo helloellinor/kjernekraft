@@ -1,8 +1,9 @@
 package handsamarar
 
-import "testing"
-
-import "kjernekraft/models"
+import (
+	"kjernekraft/models"
+	"testing"
+)
 
 // Namnet på eit produkt skal koma frå fakta, og ei overstyring skal
 // gjelde eitt språk — ikkje alle.

@@ -2,7 +2,6 @@ package handsamarar
 
 import (
 	"bytes"
-	"html/template"
 	"strings"
 	"testing"
 	"time"
@@ -76,11 +75,7 @@ func TestAktivitetsbolkenTeiknarSeg(t *testing.T) {
 		t.Errorf("brettet er %.0f×%.0f, venta 13×4", a.Width, a.Height)
 	}
 
-	tm := &TemplateManager{
-		templates: make(map[string]*template.Template),
-		basePath:  "templates",
-	}
-	tm.loadTemplates()
+	tm := NyMalstyrar("templates")
 	mal, ok := tm.GetTemplate("pages/dashboard")
 	if !ok {
 		t.Fatal("malen pages/dashboard vart ikkje lasta")

@@ -1,6 +1,7 @@
 package handsamarar
 
 import (
+	"kjernekraft/handsamarar/kjerne"
 	"net/http"
 	"time"
 
@@ -13,7 +14,7 @@ import (
 func merkeVika() (time.Time, time.Time, []models.Event) {
 	// A fixed week, so the samples do not change while you look at them.
 	// 	// Monday is "today", and the time is ten to twelve.
-	måndag := time.Date(2026, 8, 24, 0, 0, 0, 0, OsloLoc)
+	måndag := time.Date(2026, 8, 24, 0, 0, 0, 0, kjerne.OsloLoc)
 	nå := måndag.Add(11*time.Hour + 50*time.Minute)
 	iDag := måndag.Format("2006-01-02")
 
@@ -44,9 +45,9 @@ func merkeVika() (time.Time, time.Time, []models.Event) {
 	ut := make([]models.Event, 0, len(slag))
 	for i, s := range slag {
 		start, _ := time.ParseInLocation("2006-01-02 15:04",
-			måndag.AddDate(0, 0, s.dag).Format("2006-01-02")+" "+s.frå, OsloLoc)
+			måndag.AddDate(0, 0, s.dag).Format("2006-01-02")+" "+s.frå, kjerne.OsloLoc)
 		slutt, _ := time.ParseInLocation("2006-01-02 15:04",
-			måndag.AddDate(0, 0, s.dag).Format("2006-01-02")+" "+s.til, OsloLoc)
+			måndag.AddDate(0, 0, s.dag).Format("2006-01-02")+" "+s.til, kjerne.OsloLoc)
 		ut = append(ut, models.Event{
 			ID:               900 + i,
 			Title:            titlar[i].tittel,
@@ -78,13 +79,13 @@ func merkeVika() (time.Time, time.Time, []models.Event) {
 // carries without being a state.
 func medlemskortProvor(lang string) []map[string]interface{} {
 	// Fixed dates, so the samples do not change while you look at them.
-	medlemSidan := time.Date(2024, 3, 11, 0, 0, 0, 0, OsloLoc)
+	medlemSidan := time.Date(2024, 3, 11, 0, 0, 0, 0, kjerne.OsloLoc)
 	// Neste fornying er alltid ein maanad fram (database.go), og
 	// bindingi er start + commitment_months. Verkstaden lyt syna båe
 	// greinene av «Gjeld til», so tali her er dei som fell ut av eit
 	// kjøp gjort 11. mars.
-	nesteFornying := time.Date(2026, 9, 11, 0, 0, 0, 0, OsloLoc)
-	aaretUt := time.Date(2027, 3, 11, 0, 0, 0, 0, OsloLoc)
+	nesteFornying := time.Date(2026, 9, 11, 0, 0, 0, 0, kjerne.OsloLoc)
+	aaretUt := time.Date(2027, 3, 11, 0, 0, 0, 0, kjerne.OsloLoc)
 
 	kort := func(namn, stoda string, pris, binding int, student, tildelt bool) models.MembershipWithDetails {
 		m := models.MembershipWithDetails{}

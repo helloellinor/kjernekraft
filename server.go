@@ -2,6 +2,7 @@ package main
 
 import (
 	"cmp"
+	"kjernekraft/handsamarar/kjerne"
 	"log"
 	"net"
 	"net/http"
@@ -37,8 +38,8 @@ func main() {
 	settings := config.GetInstance()
 	log.Printf("Application started with timezone: %s", settings.GetTimezone())
 
-	// Keep backward compatibility with OsloLoc
-	handsamarar.OsloLoc = settings.GetLocation()
+	// Keep backward compatibility with kjerne.OsloLoc
+	kjerne.OsloLoc = settings.GetLocation()
 
 	// Økti fyrst: manglar nykelen, skal me ikkje starta i det heile.
 	if err := handsamarar.InitializeSessionStore(); err != nil {

@@ -2,7 +2,6 @@ package handsamarar
 
 import (
 	"bytes"
-	"html/template"
 	"kjernekraft/database"
 	"kjernekraft/handsamarar/modules"
 	"strings"
@@ -12,11 +11,7 @@ import (
 func lastMalane(t *testing.T) *TemplateManager {
 	t.Helper()
 
-	tm := &TemplateManager{
-		templates: make(map[string]*template.Template),
-		basePath:  "templates",
-	}
-	tm.loadTemplates()
+	tm := NyMalstyrar("templates")
 	return tm
 }
 

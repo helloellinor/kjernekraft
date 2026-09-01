@@ -2,7 +2,6 @@ package handsamarar
 
 import (
 	"bytes"
-	"html/template"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -115,11 +114,7 @@ func TestDeiTvoMyrkeBlokkaneErSamde(t *testing.T) {
 // sjølv teikna seg — og ho lyt teikna båe temaom, av di det er heile
 // grunnen til at ho finst.
 func TestVerkstadenTeiknarSeg(t *testing.T) {
-	tm := &TemplateManager{
-		templates: make(map[string]*template.Template),
-		basePath:  "templates",
-	}
-	tm.loadTemplates()
+	tm := NyMalstyrar("templates")
 
 	mal, ok := tm.GetTemplate("pages/arket")
 	if !ok {

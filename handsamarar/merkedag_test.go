@@ -1,6 +1,7 @@
 package handsamarar
 
 import (
+	"kjernekraft/handsamarar/kjerne"
 	"strings"
 	"testing"
 	"time"
@@ -29,14 +30,11 @@ import (
 // point it right first.
 func sikraUmsetjingar(t_ *testing.T) {
 	t_.Helper()
-	locOnce.Do(func() {})
-	if localization == nil || len(localization.languages) == 0 {
-		localization = &Localization{
-			languages: make(map[string]map[string]interface{}),
-			basePath:  "../mål",
-		}
-		localization.loadTranslations()
-	}
+	// Den globale umsetjingi les «mål» relativt til arbeidskatalogen, som
+	// under prøvor er pakkekatalogen og ikkje rota. loadTranslations tegjer
+	// når ei fil ikkje let seg lesa — so t() gjev att nykelen, og ei prøva
+	// som samanliknar tvo nyklar stend grøn av di båe er like gale.
+	kjerne.LesUmsetjingarFrå("../mål")
 	if t("nn", "timeplan.saturday") == "timeplan.saturday" {
 		t_.Fatal("umsetjingarne let seg ikkje lesa fraa ../locales")
 	}

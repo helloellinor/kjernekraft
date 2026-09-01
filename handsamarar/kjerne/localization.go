@@ -1,4 +1,4 @@
-package handsamarar
+package kjerne
 
 import (
 	"encoding/json"
@@ -182,4 +182,26 @@ func (l *Localization) GetLanguageFlag(code string) string {
 		return flag
 	}
 	return "🏳️"
+}
+
+// t is the translation, called from Go rather than from a template.
+func T(lang, key string) string {
+	return GetLocalization().T(lang, key)
+}
+
+// LesUmsetjingarFrå set umsetjingane frå ei onnor mappa enn den vanlege,
+// og gjer deim til dei T() nyttar.
+//
+// Han finst for prøvone. Dei gjeng med pakkekatalogen som arbeidskatalog,
+// og singelen leitar etter «mål» relativt til honom — so utan dette gjev
+// T() att nykelen sin, og ei prøva som samanliknar ord samanliknar nyklar.
+func LesUmsetjingarFrå(sti string) map[string]map[string]interface{} {
+	l := &Localization{
+		languages: make(map[string]map[string]interface{}),
+		basePath:  sti,
+	}
+	l.loadTranslations()
+	localization = l
+	locOnce.Do(func() {})
+	return l.languages
 }
