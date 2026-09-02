@@ -79,59 +79,68 @@
 
 {{if eq .Faner.Vald "kjop-klipp"}}
 <div class="bolk" id="bolk-kjop-klipp">
-<h2 class="section-title" id="kjop-klipp" data-fyll="{{t .Lang "klippekort.fill_up_prefix"}}">{{t .Lang "klippekort.buy"}}</h2>
+{{/* Kom du hit frå eit kort som gjeng ut, veit sida kva du vil, og
+     yverskrifti seier det. Tenaren les ?fill= — eit skript gjorde det
+     fyrr, og klikka seg gjenom trappa på dine vegne. */}}
+<h2 class="section-title" id="kjop-klipp">{{if .Klippetabell.Fyll}}{{t .Lang "klippekort.fill_up_prefix"}} {{.Klippetabell.Fyll}}{{else}}{{t .Lang "klippekort.buy"}}{{end}}</h2>
 <p class="page-description">{{t .Lang "klippekort.buy_lead"}}</p>
 
-{{if .Categories}}
-<section class="content-section" id="steg-1">
-    <h3 class="undertittel">{{t .Lang "klippekort.step_kind"}}</h3>
-    {{/* Ingen ikon. Resten av huset hev ingen, og seks emoji var det
-         einaste som skilde denne sida frå dei hine. */}}
-    <div class="kategorival">
-        {{range .Categories}}
-        <button type="button" class="kort kategorikort" data-kategori="{{.Key}}"
-                data-namn="{{.Name}}" aria-pressed="false">
-            <span class="kategorinamn">{{.Name}}</span>
-            <span class="kategorital">{{len .Packages}} {{t $.Lang "klippekort.packages"}}</span>
-        </button>
-        {{end}}
-    </div>
-</section>
+{{if not .Klippetabell.Tom}}
+{{/* Prislista, ikkje ei trapp.
 
-{{range .Categories}}
-<section class="content-section steg" id="pakkar-{{.Key}}" hidden>
-    <h3 class="undertittel">{{tf $.Lang "klippekort.step_count" .Name}}</h3>
-    <div class="packages-grid">
-        {{range .Packages}}
-        <button type="button" class="kort package-card{{if .IsPopular}} framheva{{end}}"
-                data-pakke="{{.ID}}" data-klipp="{{.KlippCount}}"
-                data-pris="{{kroner .Price}}" data-namn="{{.Name}}"
-                aria-pressed="false">
-            {{if .IsPopular}}<span class="popular-badge">{{t $.Lang "klippekort.popular"}}</span>{{end}}
-            <h4 class="package-name">{{tf $.Lang "klippekort.n_klipp" .KlippCount}}</h4>
-            {{if .Description}}<p class="package-description">{{.Description}}</p>{{end}}
-            <span class="package-price">{{kroner .Price}}</span>
-            <span class="price-per-session">{{tf $.Lang "klippekort.per_session" (kroner .PricePerSession)}}</span>
-            <span class="package-gyldig">{{tf $.Lang "klippekort.valid_days" .ValidDays}}</span>
-        </button>
-        {{end}}
-    </div>
-</section>
-{{end}}
+     Pakkane er tvo aksar — kva slag, og kor mange — og det er ei
+     matrisa. Ho stod som tri steg fyrr: vel slag, so vel tal, so
+     stadfest. Trappa gøymde den eine samanlikningi den som kjøper
+     faktisk gjer: fell prisen per klipp nok til at den store er verd
+     det? Med tri steg saag du aldri meir enn ei rad om gongen.
 
-<section class="content-section steg" id="purchase-section" hidden>
-    <h3 class="undertittel">{{t .Lang "klippekort.confirm"}}</h3>
-    <p class="kjopsetning" id="kjopsetning"></p>
-    {{/* Sagt fyre du trykkjer, ikkje i ei rute etterpå. Betalingi er
-         ikkje kopla på: kjøpet skriv eit kort i basen og tek ingen
-         pengar. Det er ei mellombels stoda, og ho skal stå der ein kann
-         sjå henne — ikkje syna seg som ei yverrasking i ein alert. */}}
-    <p class="merknad">{{t .Lang "klippekort.no_payment_yet"}}</p>
-    <button type="button" class="btn-primary" id="kjop-knapp">{{t .Lang "klippekort.buy_button"}}</button>
-    <p class="svar" id="kjopsvar" role="status"
-       data-ok="{{t .Lang "klippekort.bought"}}"
-       data-gale="{{t .Lang "klippekort.buy_failed"}}"></p>
-</section>
+     Kvar celle er ein knapp som kjøper. Prisen, prisen per klipp og kor
+     lenge kortet varer stend på knappen — sagt fyre du trykkjer, ikkje
+     i ei rute etterpå (§7). hx-confirm bed um trykk nummer tvo. */}}
+<p class="merknad">{{t .Lang "klippekort.no_payment_yet"}}</p>
+
+<table class="klippetabell">
+    <thead>
+        <tr>
+            <th scope="col"><span class="visuelt-gøymd">{{t .Lang "klippekort.step_kind"}}</span></th>
+            {{range .Klippetabell.Kolonnar}}
+            <th scope="col">{{tf $.Lang "klippekort.n_klipp" .}}</th>
+            {{end}}
+        </tr>
+    </thead>
+    <tbody>
+        {{range .Klippetabell.Rader}}
+        <tr{{if .Framheva}} class="framheva"{{end}}>
+            <th scope="row">{{.Namn}}</th>
+            {{$slag := .Namn}}
+            {{range .Celler}}
+            <td>
+                {{if .}}
+                <button type="button" class="klippeval{{if .IsPopular}} framheva{{end}}"
+                        hx-post="/api/klippekort/purchase?package_id={{.ID}}"
+                        hx-confirm="{{tf $.Lang "klippekort.confirm_buy" .KlippCount $slag (kroner .Price)}}"
+                        hx-target="#kjopsvar" hx-swap="innerHTML">
+                    {{/* Talet stend i cella og. Paa breidt glas seier
+                         kolonneyverskrifti det, og denne er gøymd; paa
+                         smalt glas gjeng yverskriftene burt og denne
+                         tek yver. */}}
+                    <span class="klippetal">{{tf $.Lang "klippekort.n_klipp" .KlippCount}}</span>
+                    <span class="klippepris">{{kroner .Price}}</span>
+                    <span class="klippeperklipp">{{tf $.Lang "klippekort.per_session" (kroner .PricePerSession)}}</span>
+                    <span class="klippegyldig">{{tf $.Lang "klippekort.valid_days" .ValidDays}}</span>
+                </button>
+                {{else}}
+                <span class="klippetom" aria-hidden="true">–</span>
+                {{end}}
+            </td>
+            {{end}}
+        </tr>
+        {{end}}
+    </tbody>
+</table>
+
+<p class="svar" id="kjopsvar" role="status"></p>
+
 {{else}}
 <p class="tomt">{{t .Lang "klippekort.no_packages"}}</p>
 {{end}}

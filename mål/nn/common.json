@@ -256,7 +256,8 @@
     "fill_up_prefix": "Fyll på",
     "setning_kva": "%s går ut fyrst.",
     "setning_klipp_one": "Du har %s klipp att.",
-    "setning_klipp_many": "Du har %s klipp att."
+    "setning_klipp_many": "Du har %s klipp att.",
+    "confirm_buy": "Kjøpa %d klipp på %s for %s?"
   },
   "admin": {
     "title": "Administrasjon",

@@ -256,7 +256,8 @@
     "fill_up_prefix": "Top up",
     "setning_kva": "%s expires first.",
     "setning_klipp_one": "You have %s clip left.",
-    "setning_klipp_many": "You have %s clips left."
+    "setning_klipp_many": "You have %s clips left.",
+    "confirm_buy": "Buy %d clips for %s at %s?"
   },
   "admin": {
     "title": "Administration",

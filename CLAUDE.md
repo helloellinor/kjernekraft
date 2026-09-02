@@ -33,3 +33,10 @@ Treng du funksjonalitet navet ikkje har, har du løyve til å byggja henne inn
 3. Berre standardbiblioteket; standard nynorsk i tekst og kommentarar.
 4. Etterpå: skriv éi linje i `ENDRINGAR.md`, oppdater wikisida «Navet», og
    køyr `nav oppdater`.
+
+### Det du ikkje treng melda
+
+Gitframdrifta (ureine filer, upusha commitar) og Claude-øktene les navet
+sjølv, live frå repoa og transkripsjonane — dei treng inga melding og kan
+aldri bli stale. Brukaren ser dei på tavla, så ikkje rapporter git-tilstand
+i samtalen; berre instansar og portar krev aktiv melding.

@@ -65,7 +65,10 @@ func TestSidaSeierBerreDetBasenSeier(t *testing.T) {
 
 	var ut bytes.Buffer
 	if err := mal.ExecuteTemplate(&ut, "content", map[string]interface{}{
-		"Lang": "nn", "Categories": Categories(pakkar),
+		// Tabellen, ikkje trappa. Merk at dei tvo kategoriane her ikkje
+		// hev dei same klipptali — Reformer manglar 10 — so prøva
+		// prøver ogso at ei tom celle ikkje finn på ein pris.
+		"Lang": "nn", "Klippetabell": Klippetabellen(pakkar, "", "nn"),
 		// Kjøpsbolken vert berre teikna naar han er vald: tenaren
 		// teiknar éi fana, ikkje baae. Sjaa faner.go.
 		"Faner": proveFanerekkje("faneark-klippekort", "kjop-klipp", "korta", "kjop-klipp"),
@@ -96,7 +99,9 @@ func TestSidaSeierBerreDetBasenSeier(t *testing.T) {
 
 	// Kvar pakke skal kunna kjøpast: id-en er det kjøpet sender.
 	for _, p := range pakkar {
-		if !strings.Contains(html, `data-pakke="`+itoa(p.ID)+`"`) {
+		// Id-en stend i adressa knappen sender til. Han låg i
+		// data-pakke fyrr, og eit skript plukka honom derifrå.
+		if !strings.Contains(html, `?package_id=`+itoa(p.ID)+`"`) {
 			t.Errorf("pakke %d hev ingen id paa sida — ho kann ikkje kjøpast", p.ID)
 		}
 	}

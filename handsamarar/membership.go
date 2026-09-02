@@ -50,7 +50,10 @@ func (a *App) KlippekortPage(w http.ResponseWriter, r *http.Request) {
 	}
 
 	data := sidedata(r, SidaKlippekort, "Klippekort", map[string]any{
-		"Categories": vising.Categories(pakkar),
+		// Kjøpsbolken er ei prisliste. ?fill= kjem frå eit kort som gjeng
+		// ut, og tenaren les honom — eit skript klikka seg gjenom trappa
+		// på dine vegne fyrr.
+		"Klippetabell": vising.Klippetabellen(pakkar, r.URL.Query().Get("fill"), lang),
 		"Faner": vising.LagFanerekkje(r, "faneark-klippekort", "fane",
 			t(lang, "navigation.punch_cards"), faner),
 		"Nærast":   models.NærastUtløp(kort),

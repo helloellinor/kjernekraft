@@ -642,3 +642,162 @@
   gap: var(--rom-4);
   padding: var(--rom-6) var(--rom-4);
 }
+
+
+/* ── Klippetabellen ──────────────────────────────────────────────────
+   Kjøpsbolken er ei prisliste og ikkje ei trapp. Pakkane er tvo aksar —
+   kva slag klipp, og kor mange — og det er ei matrisa. Ho stod som tri
+   steg fyrr, og trappa gøymde den eine samanlikningi den som kjøper
+   gjer: fell prisen per klipp nok til at den store er verd det? Med tri
+   steg saag du aldri meir enn ei rad om gongen.
+
+   Cellone er knappar og ikkje kort: eit kort ligg eit blad upp fraa
+   arket (§2), og seks kort i eit rutenet er nettupp det rotet tabellen
+   skal rydda. Ei celle er ei lina paa arket med tal i. */
+
+/* Ingen rulling. §4 er absolutt, og 25-tabellar.css seier det same:
+   ei celle som er for smal bryt teksti si, og ei spalta som ikkje er
+   verd plassen gjeng ut paa smale glas — ho skuvar ikkje resten ut or
+   glaset. Cellone her er korte tal, so dei toler aa verta smale. */
+.klippetabell { margin-block: var(--rom-4); }
+
+.klippetabell th[scope="row"] {
+  text-align: left;
+  padding: var(--rom-3) var(--rom-4);
+  border-bottom: 1px solid var(--kant);
+  /* Slaget namngjev rada si — merkelapp-vidd, som kolonneyverskriftene
+     (§5: vidd ber rang). */
+  font-stretch: var(--vidd-merkelapp);
+  white-space: nowrap;
+}
+
+.klippetabell td {
+  padding: var(--rom-2);
+  border-bottom: 1px solid var(--kant);
+  vertical-align: top;
+}
+
+/* Knappen fyller cella. Ingen ramma, ingen skugge — han *er* cella. */
+.klippeval {
+  display: flex; flex-direction: column; gap: var(--rom-1);
+  width: 100%;
+  padding: var(--rom-3);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+
+.klippeval:hover { background: var(--flate); }
+
+/* Fokuset er det same som elles i huset. */
+.klippeval:focus-visible {
+  outline: 2px solid var(--merke);
+  outline-offset: 2px;
+}
+
+/* Prisen er tale, og tal er vide og i taldskrift (§5). */
+/* Talet i cella. Det seier det same som kolonneyverskrifti, og stend
+   difor stilt til yverskrifti gjeng burt paa smalt glas. */
+.klippetal { display: none; }
+
+.klippepris {
+  /* «3 000 kr» er eitt tal og skal ikkje brytast paa mellomromet i
+     tusenskiljet — det gjorde det paa 390 px, og «kr» stod aaleine paa
+     lina under. */
+  white-space: nowrap;
+  font-family: var(--skrift-tal);
+  font-stretch: var(--vidd-tittel);
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.klippeperklipp,
+.klippegyldig {
+  font-size: .82rem;
+  color: var(--blekk-lys);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pakka huset vil peika paa. Ei lina i produktfargen langs venstre
+   kanten — same grepet som eit valt kort, og som eit innfelt skugge og
+   ikkje ein border, so ingen ting flyttar seg (§3). */
+.klippeval.framheva {
+  box-shadow: inset 3px 0 0 0 var(--merke);
+  padding-left: calc(var(--rom-3) + 3px);
+}
+
+/* Kom du hit fraa eit kort som gjeng ut, er rada di framheva. Dei hine
+   stend att: «fyll paa» er ikkje det same som «du fær ikkje sjaa
+   resten». */
+.klippetabell tr.framheva th[scope="row"] { color: var(--merke); }
+
+/* Eit slag som ikkje hev den pakka. Streken seier «ikkje her» utan aa
+   seia «noko er gale». */
+.klippetom { display: block; padding: var(--rom-3); color: var(--blekk-svakt); }
+
+/* Yverskrifti fyrste kolonna treng ikkje ord — rada namngjev seg sjølv —
+   men skjermlesaren treng ho. */
+.visuelt-gøymd {
+  position: absolute; width: 1px; height: 1px;
+  margin: -1px; padding: 0; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+
+/* Paa smalt glas gjeng tabellen frå matrisa til tvo bolkar, ein per
+   slag. §4 er absolutt: fire spaltor fekk ikkje plass paa ein telefon —
+   «20 klipp» stod utanfor glaset og radnamnet laag yver prisen.
+   Samanlikningi innanfor eit slag stend att, som er den viktigaste;
+   samanlikningi *millom* slagi vert eit rull nedyver i staden for eit
+   augnekast. Det er prisen for at alt er lesande. */
+@media (max-width: 48rem) {
+  .klippetabell,
+  .klippetabell tbody,
+  .klippetabell tr,
+  .klippetabell th[scope="row"] { display: block; }
+
+  /* Yverskriftene gjeng burt; talet i cella seier det same. */
+  .klippetabell thead { display: none; }
+  .klippetal { display: block; font-stretch: var(--vidd-merkelapp);
+               font-size: .8rem; letter-spacing: .09em;
+               text-transform: uppercase; color: var(--blekk-lys); }
+
+  .klippetabell tr {
+    border-bottom: 1px solid var(--kant);
+    padding-block: var(--rom-4);
+  }
+  .klippetabell tr:last-child { border-bottom: 0; }
+
+  .klippetabell th[scope="row"] {
+    border-bottom: 0;
+    padding: 0 0 var(--rom-3);
+    font-size: 1.05rem;
+  }
+
+  /* Eitt val i breiddi. Tri spaltor attmed kvarandre vart for smale paa
+     ein telefon — «20 klipp» stod utanfor glaset, og §4 er absolutt.
+     Ei einaste spalta kann ikkje renna ut, og eit val ein kann lesa er
+     meir verdt enn tri ein ikkje kann.
+
+     Samanlikningi vert eit rull nedyver i staden for eit augnekast. Det
+     er prisen, og han er rett veg: legibiliteten fyrst. */
+  .klippetabell tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--rom-2);
+  }
+  .klippetabell th[scope="row"] { grid-column: 1 / -1; }
+  .klippetabell tr td {
+    display: block;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+  }
+  .klippeval { padding: var(--rom-2); }
+  .klippepris { font-size: 1.05rem; }
+  .klippeperklipp, .klippegyldig { font-size: .74rem; }
+}

@@ -1,6 +1,8 @@
 package handsamarar
 
 import (
+	"fmt"
+	"html/template"
 	"kjernekraft/handsamarar/config"
 	"net/http"
 	"strconv"
@@ -142,10 +144,11 @@ func (a *App) PurchaseKlippekort(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	response := map[string]interface{}{
-		"success": true,
-		"message": "Klippekort kjøpt!",
-	}
-
-	SvarJSON(w, response)
+	// Svaret gjeng inn i lina under tabellen. `klippkjopt` bed korti og
+	// avgiftene henta seg sjølve — dei stend med
+	// hx-trigger="load, klippkjopt from:body" i malen, og det var
+	// htmx.trigger() i skriptet fyrr.
+	w.Header().Set("HX-Trigger", "klippkjopt")
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	fmt.Fprint(w, template.HTMLEscapeString(t(GetLanguageFromRequest(r), "klippekort.bought")))
 }
