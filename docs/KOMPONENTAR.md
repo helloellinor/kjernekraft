@@ -65,14 +65,50 @@ Teljaren og dei tvo knappane som kjem fram naar noko er endra.
 
 ---
 
-## Fanone — `vising.Fanerekkje`
+## Fanone — `.faner` / `.fane`
 
-| | |
-|---|---|
-| **Bygg han med** | `vising.LagFanerekkje(r, id, nykel, merkelapp, faner)` |
-| **Ei fana er ei lenkja** naar ho byter side — `?fane=` i adressa, tenaren teiknar éin bolk |
-| **Ei fana er ein knapp** naar ho byter noko *inne i* sida. Daa `aria-selected` |
-| **Ikkje** | bygg rekkja med `dict`. Structen er kontrakten, og feil feltnamn skal vera ein byggjefeil |
+Noko som stend i **éi av fleire stillingar**. Det er den same forma anten
+det er sidefanone øvst, brytaren i timestyringi, bunkeskyvaren yver
+folkelista eller vala i klippekjøpet — av di det er den same tingen.
+
+### Storleik — den vanlegaste feilen
+
+`.faner` er **`inline-flex`** og `.fane` er **`flex: none`**. Rekkja er
+med vilje so brei som fanone i henne, og ikkje eit strå breidare.
+
+**Ho vert likevel strekt naar ho er barn av ein flex.** `align-self` er
+`stretch` som standard, og `inline-flex` vernar ikkje mot det: rekkja
+fyller heile spalta og fanone flyt frå kvarandre. Det ser ut som ein
+feil i komponenten. Det er det ikkje.
+
+> **Regelen:** ligg ei `.faner` i ein flex-spalte, skal foreldret ha
+> `align-items: start` — eller rekkja `align-self: start`. Rett det paa
+> foreldret. Komponenten er rett.
+
+### Kva slag fana
+
+| | Lenkja | Knapp |
+|---|---|---|
+| **Naar** | valet byter **sida** | valet byter noko **inne i** sida |
+| **Merke** | `aria-current="page"` | `aria-selected="true"` |
+| **Adressa** | `?fane=` — tenaren les han og teiknar éin bolk | ingi adressa; ei lenkja hadde teke deg til tenaren og kome att med det du skreiv burte |
+| **Rolla** | inga `role="tablist"` — det er lenkjor | `role="tablist"` + `role="tab"` + `aria-controls` |
+| **Bygg** | `vising.LagFanerekkje(r, id, nykel, merkelapp, faner)` | for hand, eller som hx-get-brytarar (sjå klippeval.html) |
+
+**Ikkje** bygg rekkja med `dict`. Structen *er* kontrakten, og eit feil
+feltnamn skal vera ein byggjefeil — ein `dict` gjev deg den tome
+strengen, og «Prising» sende ein gong ei rad med tri tome knappar.
+
+### Fanone i to lag
+
+Eit andre lag er berre ei ny `.faner` inne i bolken det fyrste laget
+opna. Døme: `?fane=folk` gjev folkelista, og bunkeskyvaren yver henne er
+ei `.faner rollefaner` — same komponenten, `margin-bottom: 0` av di han
+sit rett yver det han siktar.
+
+**Berre eitt lag eig adressa.** Skriv baae til `?fane=`, tek det andre
+laget valet frå det fyrste. Det ytste laget er lenkjor med `?fane=`; det
+indre er knappar, eller ein eigen nykel (`?slag=`, `?tal=`).
 
 ---
 

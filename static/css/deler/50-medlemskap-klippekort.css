@@ -673,7 +673,14 @@
      Borni som *skal* vera smale seier det sjølve med `align-self`. */
 }
 
-.klippbrytar { display: flex; flex-direction: column; gap: var(--rom-2); }
+.klippbrytar {
+  display: flex; flex-direction: column; gap: var(--rom-2);
+  /* `.faner` er `inline-flex` og skal vera so brei som fanone i henne.
+     Som flex-barn vert ho likevel strekt: `align-self` er `stretch` som
+     standard, og `inline-flex` vernar ikkje mot det. Difor `start` her
+     — paa foreldret, ikkje paa komponenten. Komponenten er rett. */
+  align-items: start;
+}
 
 .klippbrytarnamn {
   font-family: var(--skrift-yver);
@@ -755,7 +762,14 @@
      Borni som *skal* vera smale seier det sjølve med `align-self`. */
 }
 
-.klippbrytar { display: flex; flex-direction: column; gap: var(--rom-2); }
+.klippbrytar {
+  display: flex; flex-direction: column; gap: var(--rom-2);
+  /* `.faner` er `inline-flex` og skal vera so brei som fanone i henne.
+     Som flex-barn vert ho likevel strekt: `align-self` er `stretch` som
+     standard, og `inline-flex` vernar ikkje mot det. Difor `start` her
+     — paa foreldret, ikkje paa komponenten. Komponenten er rett. */
+  align-items: start;
+}
 
 .klippbrytarnamn {
   font-family: var(--skrift-yver);
