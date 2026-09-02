@@ -731,10 +731,16 @@
   color: var(--blekk);
   text-align: center;
 
-  /* Rektangelet gjeng fraa x=16 til x=160; sirklane bular ut til x=0 og
-     x=176. Kubiske kurvor bind dei saman, so det ytste punktet paa
-     sirkelen renn inn i kanten utan eit knekk. */
-  clip-path: path("M 18 0 C 9 3, 0 11, 0 24 C 0 37, 9 45, 18 48 L 122 48 C 131 45, 140 37, 140 24 C 140 11, 131 3, 122 0 Z");
+  /* Vegen: 140 x 48. Kroppen gjeng fraa x=16 til x=124; buken bular ut
+     til x=0 og x=140 — seksten piksel paa kvar side, og det skal vera
+     mykje.
+
+     Buken tek ikkje heile den stutte sida. Ein aattandepart stend flat
+     ovanfor og ein aattandepart nedanfor — 6 px av 48 — so kanten
+     byrjar som ein kant fyre han bular. Det er dette som skil ein
+     prislapp fraa ein pille: fyrste utkastet hadde buken heilt ut i
+     hyrni, og daa var det ein knapp. */
+  clip-path: path("M 16 0 L 124 0 L 124 6 C 136 6, 140 12, 140 24 C 140 36, 136 42, 124 42 L 124 48 L 16 48 L 16 42 C 4 42, 0 36, 0 24 C 0 12, 4 6, 16 6 Z");
 }
 
 .lapp-pris {

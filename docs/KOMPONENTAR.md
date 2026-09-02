@@ -149,3 +149,26 @@ Grunnen er ikkje smak. Nitten `fetch`-kall laag inne i malar, og adressa
 laag i ein tabell eit anna stad enn knappen — difor peika «Sei upp» paa
 `/api/membership/cancel`, ei rute som aldri hev funnest, og ingen saag
 det.
+
+---
+
+## Prislappen — `.kortprislapp`
+
+Prisen paa ei vara, forma som ein norsk prislapp.
+
+| | |
+|---|---|
+| **Storleik** | fast, 140 × 48 px. `clip-path: path()` reknar i piksel, ikkje prosent |
+| **Kvifor fast** | lappen er den same for 2 000 og for 10 000, so ingen ting flyttar seg naar valet skifter (§3) |
+| **Forma** | kropp fraa x=16 til x=124; buken bular ut til x=0 og x=140 |
+| **Buken** | tek **ikkje** heile den stutte sida: ein aattandepart flat ovanfor, ein nedanfor (6 px av 48) |
+| **Papir** | `--ark-djup` — eit anna stykke papir enn kortet han heng paa |
+| **Innhald** | prisen, og prisen per klipp under |
+
+**Tvo feil eg gjorde fyrst, so ingen gjer deim att:**
+
+1. **Tvo pseudo-sirklar attmed eit rektangel.** Det gjev fire hyrne der
+   sirkel møter kant. Utlina skal vera *ei* lina.
+2. **Radien lik halve høgdi.** Daa er det ein pille, ikkje ein lapp.
+   Buken lyt vera mindre enn halve høgdi *og* stogga fyre hyrni — det er
+   den flate aattandeparten som gjer at forma les som ein prislapp.
