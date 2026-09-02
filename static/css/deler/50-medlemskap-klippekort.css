@@ -669,23 +669,29 @@
   color: var(--blekk-lys);
 }
 
-/* Avlesnaden. Han skiftar tal, ikkje storleik.
+/* Kortet du kjøper. Same kortet som i lista — `.kort .klippekort-card`
+   ber alt forma — so her stend berre det som skil eit kort du *kann*
+   kjøpa frå eit du hev.
 
-   Talet stend i taldskrift med tabularskritt, og feltet er breidt nok
-   til det lengste talet huset kann syna. Elles hadde «10 000 kr» skuva
-   alt under seg nedyver naar du gjekk frå 5 til 20 klipp — og §3 seier
-   at ingen ting skal flytta seg. */
-.klippavlesnad {
-  display: flex; flex-direction: column; gap: var(--rom-1);
-  min-height: 5.5rem;
+   Han skiftar innhald, ikkje storleik: ti hol same kor stor pakka er,
+   og talet i taldskrift med tabularskritt. «3 750» og «10 000» tek same
+   plassen, so ingen ting flyttar seg når du byter val (§3). */
+
+.klippkortval { display: flex; flex-direction: column; gap: var(--rom-3);
+                max-width: var(--kortbreidd); }
+.klippkortprove { width: 100%; }
+
+/* Prisen stend på kortet, under klipperada. */
+.klippprislina {
+  display: flex; align-items: baseline; gap: var(--rom-3);
+  margin: 0;
 }
 
 .klipppris {
   font-family: var(--skrift-tal);
   font-stretch: var(--vidd-tittel);
   font-variant-numeric: tabular-nums;
-  font-size: 2.2rem;
-  line-height: 1.1;
+  font-size: 1.5rem;
   white-space: nowrap;
   min-width: 7ch;
 }

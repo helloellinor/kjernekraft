@@ -37,29 +37,67 @@
     </div>
   </div>
 
-  {{/* Avlesnaden. Han skiftar tal, ikkje storleik: linone er dei same
-       tri kvar gong, og talet stend i taldskrift med tabularskritt, so
-       «3 750» og «10 000» tek same plassen (§3). */}}
-  <div class="klippavlesnad" id="klippavlesnad" role="status" aria-live="polite">
+  {{/* Kortet du kjøper, teikna som det kortet du fær.
+
+       Det stod eit bart tal her fyrr — ein pris og tvo linor under. Men
+       det me sel er ikkje eit tal, det er eit kort: ti hol, eit slag, ei
+       gyldigtid. So teiknar me kortet, umklipt, med prisen på.
+
+       Same forma som i kortlista (modules/membership/klippekort.html):
+       `.klippehakka`, `.card-header`, `.klipprad`. Knappen stend der
+       «Fyll på» stend på eit kort du alt hev — her heiter han «Kjøp».
+
+       Ti hol alltid, same kor stor pakka er: rekkja er ei form og ikkje
+       ein maalar (models.HolPerKort). Difor skiftar ikkje kortet
+       storleik når du byter val (§3). */}}
+  <div class="klippkortval" id="klippavlesnad" role="status" aria-live="polite">
+  <div class="kort klippekort-card klippkortprove">
     {{if .Finst}}
-    <span class="klipppris">{{kroner .Pakke.Price}}</span>
-    <span class="klippnote">{{tf .Lang "klippekort.per_session" (kroner .Pakke.PricePerSession)}}</span>
-    <span class="klippnote">{{tf .Lang "klippekort.valid_days" .Pakke.ValidDays}}</span>
+    <div class="klippehakka" aria-hidden="true">
+      {{range $i := seq (holPerKort)}}<i class="klipphakk"></i>{{end}}
+    </div>
+
+    <div class="card-header">
+      <h3 class="card-title">{{.ValdSlag}}</h3>
+      <span class="card-expiry">{{tf .Lang "klippekort.valid_days" .Pakke.ValidDays}}</span>
+    </div>
+
+    <div class="klipprad">
+      <p class="klipptal">
+        <b class="att">{{.Pakke.KlippCount}}</b>
+        <span>{{t .Lang "klippekort.klipp_ord"}}</span>
+      </p>
+      <button type="button" class="btn klippkjop"
+              hx-post="/api/klippekort/purchase?package_id={{.Pakke.ID}}"
+              hx-confirm="{{tf .Lang "klippekort.confirm_buy" .Pakke.KlippCount .ValdSlag (kroner .Pakke.Price)}}"
+              hx-target="#kjopsvar" hx-swap="innerHTML">{{t .Lang "klippekort.buy_short"}}</button>
+    </div>
+
+    </div>
+    {{/* Prisen stend *under* kortet og ikkje inni. Kortet hev ei fast
+         form — `aspect-ratio` etter e^½ (ARKET §9) — so alt ein legg
+         inni renn yver kanten. Det gjorde det. */}}
+    <p class="klippprislina">
+      <span class="klipppris">{{kroner .Pakke.Price}}</span>
+      <span class="klippnote">{{tf .Lang "klippekort.per_session" (kroner .Pakke.PricePerSession)}}</span>
+    </p>
     {{else}}
-    <span class="klipppris klipppris-tom">—</span>
-    <span class="klippnote">{{t .Lang "klippekort.no_such_package"}}</span>
-    <span class="klippnote">&nbsp;</span>
+    <div class="klippehakka" aria-hidden="true">
+      {{range $i := seq (holPerKort)}}<i class="klipphakk"></i>{{end}}
+    </div>
+    <div class="card-header">
+      <h3 class="card-title">{{.ValdSlag}}</h3>
+      <span class="card-expiry">&nbsp;</span>
+    </div>
+    <div class="klipprad">
+      <p class="klipptal"><b class="att">—</b>
+        <span>{{t .Lang "klippekort.no_such_package"}}</span></p>
+      <button type="button" class="btn klippkjop" disabled>{{t .Lang "klippekort.buy_short"}}</button>
+    </div>
+    </div>
+    <p class="klippprislina"><span class="klipppris klipppris-tom">—</span></p>
     {{end}}
   </div>
-
-  {{if .Finst}}
-  <button type="button" class="btn-primary klippkjop"
-          hx-post="/api/klippekort/purchase?package_id={{.Pakke.ID}}"
-          hx-confirm="{{tf .Lang "klippekort.confirm_buy" .Pakke.KlippCount .ValdSlag (kroner .Pakke.Price)}}"
-          hx-target="#kjopsvar" hx-swap="innerHTML">{{t .Lang "klippekort.buy_button"}}</button>
-  {{else}}
-  <button type="button" class="btn-primary klippkjop" disabled>{{t .Lang "klippekort.buy_button"}}</button>
-  {{end}}
 
   <p class="svar" id="kjopsvar" role="status"></p>
 </div>
