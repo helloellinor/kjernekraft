@@ -56,16 +56,6 @@
     </select>{{index (deling $v) 1}}
   </p>
 
-  <aside class="dokk endringsdokk" id="regeldokk" hidden>
-    <div class="dokkinnhald">
-      <span class="endringstal" aria-live="polite"
-            data-ein="{{t .Lang "profile.changed_one"}}"
-            data-fleire="{{t .Lang "profile.changed_many"}}"></span>
-      <div class="dokkhandling">
-        <button type="button" class="btn" data-angra>{{t .Lang "profile.discard"}}</button>
-        <button type="submit" class="btn-primary">{{t .Lang "profile.save"}}</button>
-      </div>
-    </div>
-  </aside>
+  {{template "endringsdokk" (endringsdokk "regeldokk" .Lang "")}}
 </form>
 {{end}}

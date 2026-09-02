@@ -35,6 +35,9 @@ func init() {
 		"markWidth":  func() float64 { return MarkWidth },
 		"markHeight": func() float64 { return MarkHeight },
 
+		// Lagringsdokka. Kontrakten er ein type, ikkje ein dict.
+		"endringsdokk": NyEndringsdokk,
+
 		// Timeplanen.
 		"pastRowCount": PastRowCount,
 	})

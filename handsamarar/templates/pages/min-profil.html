@@ -90,16 +90,6 @@
 
     {{/* Dokka kjem fram når noko er endra. Feltet merkjer seg sjølv;
          dokka ber handlingi. */}}
-    <aside class="dokk endringsdokk" id="lagre-dokk" hidden>
-        <div class="dokkinnhald">
-            <span class="endringstal" id="endringstal" aria-live="polite"
-                  data-ein="{{t .Lang "profile.changed_one"}}"
-                  data-fleire="{{t .Lang "profile.changed_many"}}"></span>
-            <div class="dokkhandling">
-                <button type="button" class="btn" id="angra" data-angra>{{t .Lang "profile.discard"}}</button>
-                <button type="submit" form="profil" class="btn-primary">{{t .Lang "profile.save"}}</button>
-            </div>
-        </div>
-    </aside>
+    {{template "endringsdokk" (endringsdokk "lagre-dokk" .Lang "profil")}}
 </div>
 {{end}}
