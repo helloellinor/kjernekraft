@@ -27,11 +27,21 @@
     <p class="kortdato">{{t $.Lang "payments.expires"}} {{.ExpiryMonth}}/{{.ExpiryYear}}</p>
     <div class="korthandling">
       {{if not .IsDefault}}
-      <button type="button" class="btn" data-kort="{{.ID}}" data-handling="standard">
+      {{/* Svaret er tomt naar det gjeng bra, so lina under lista vert
+           tømd; gjeng det gale, stend grunnen der i staden. Lista
+           hentar seg sjølv paa `kortendra`, som tenaren sender som
+           HX-Trigger. */}}
+      <button type="button" class="btn" data-kort="{{.ID}}"
+              hx-post="/api/payment-methods/set-default"
+              hx-vals='{"payment_method_id": "{{.ID}}"}'
+              hx-target="#betalingssvar" hx-swap="innerHTML">
         {{t $.Lang "payments.set_standard"}}
       </button>
       {{end}}
-      <button type="button" class="btn-danger" data-kort="{{.ID}}" data-handling="fjern"
+      <button type="button" class="btn-danger" data-kort="{{.ID}}"
+              hx-post="/api/payment-methods/remove"
+              hx-vals='{"payment_method_id": "{{.ID}}"}'
+              hx-target="#betalingssvar" hx-swap="innerHTML"
               data-stadfest="{{t $.Lang "payments.remove_confirm"}}">{{t $.Lang "payments.remove"}}</button>
     </div>
   </li>

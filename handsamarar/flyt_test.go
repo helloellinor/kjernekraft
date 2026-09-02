@@ -161,7 +161,11 @@ func TestBetalingsmaataneTeiknarSeg(t *testing.T) {
 		t.Fatal(err)
 	}
 	h := ut.String()
-	for _, vil := range []string{`data-kort="7"`, `data-handling="fjern"`, `data-handling="standard"`, `data-stadfest=`} {
+	// Knappane er htmx-soknader no. data-kort stend att av di
+	// stilarket brukar honom; det er hx-post som gjer dei levande.
+	for _, vil := range []string{`data-kort="7"`,
+		`hx-post="/api/payment-methods/remove"`,
+		`hx-post="/api/payment-methods/set-default"`, `data-stadfest=`} {
 		if !strings.Contains(h, vil) {
 			t.Errorf("fann ikkje %q", vil)
 		}

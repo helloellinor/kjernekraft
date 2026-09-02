@@ -193,9 +193,15 @@ func (a *App) SetDefaultPaymentMethod(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// TODO: Implement actual database update
-	// For now, just return success
+	//
+	// Handsamaren er endaa ein stubb: han prøver id-en og svarar greidt,
+	// men ingen ting vert lagra. Knappen *ser* ut til aa verka.
+	//
+	// Svaret er tomt med vilje: det gjeng inn i lina under lista, og ei
+	// tom lina er «ingen ting gale». `kortendra` bed lista henta seg
+	// sjølv — det skriptet gjorde med htmx.trigger().
+	w.Header().Set("HX-Trigger", "kortendra")
 	w.WriteHeader(http.StatusOK)
-	w.Write([]byte("Payment method set as default"))
 }
 
 // RemovePaymentMethod handles removing a payment method
@@ -208,9 +214,10 @@ func (a *App) RemovePaymentMethod(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// TODO: Implement actual database removal and Stripe detachment
-	// For now, just return success
+	//
+	// Same stubben som yver: ingen ting vert fjerna.
+	w.Header().Set("HX-Trigger", "kortendra")
 	w.WriteHeader(http.StatusOK)
-	w.Write([]byte("Payment method removed"))
 }
 
 // Helper function
