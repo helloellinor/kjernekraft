@@ -53,7 +53,9 @@ func (a *App) KlippekortPage(w http.ResponseWriter, r *http.Request) {
 		// Kjøpsbolken er ei prisliste. ?fill= kjem frå eit kort som gjeng
 		// ut, og tenaren les honom — eit skript klikka seg gjenom trappa
 		// på dine vegne fyrr.
-		"Klippetabell": vising.Klippetabellen(pakkar, r.URL.Query().Get("fill"), lang),
+		"Klippeval": vising.Klippevalet(pakkar, r.URL.Query().Get("fill"),
+			skjemaTalStille(r, "tal"), lang),
+		"Fyll": r.URL.Query().Get("fill"),
 		"Faner": vising.LagFanerekkje(r, "faneark-klippekort", "fane",
 			t(lang, "navigation.punch_cards"), faner),
 		"Nærast":   models.NærastUtløp(kort),

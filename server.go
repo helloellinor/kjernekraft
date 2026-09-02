@@ -218,6 +218,8 @@ func main() {
 
 		// Klippekort management API routes
 		r.Post("/api/klippekort/purchase", app.PurchaseKlippekort)
+		// Brytarane i kjøpsbolken teiknar bolken på nytt.
+		r.Get("/api/klippekort/val", app.KlippekortVal)
 
 		// Event signup API routes
 		r.Post("/api/events/signup", app.EventSignup)

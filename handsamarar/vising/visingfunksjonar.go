@@ -48,7 +48,7 @@ func init() {
 		"meldingsrad": NyMeldingsrad,
 
 		// Klippekjøpet som prisliste.
-		"klippetabell": Klippetabellen,
+		"klippeval": Klippevalet,
 
 		// Timeplanen.
 		"pastRowCount": PastRowCount,

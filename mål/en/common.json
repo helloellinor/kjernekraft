@@ -257,7 +257,9 @@
     "setning_kva": "%s expires first.",
     "setning_klipp_one": "You have %s clip left.",
     "setning_klipp_many": "You have %s clips left.",
-    "confirm_buy": "Buy %d clips for %s at %s?"
+    "confirm_buy": "Buy %d clips for %s at %s?",
+    "step_count_short": "How many",
+    "no_such_package": "That kind has no such package."
   },
   "admin": {
     "title": "Administration",

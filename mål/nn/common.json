@@ -257,7 +257,9 @@
     "setning_kva": "%s går ut fyrst.",
     "setning_klipp_one": "Du har %s klipp att.",
     "setning_klipp_many": "Du har %s klipp att.",
-    "confirm_buy": "Kjøpa %d klipp på %s for %s?"
+    "confirm_buy": "Kjøpa %d klipp på %s for %s?",
+    "step_count_short": "Kor mange",
+    "no_such_package": "Det slaget hev ikkje den pakka."
   },
   "admin": {
     "title": "Administrasjon",

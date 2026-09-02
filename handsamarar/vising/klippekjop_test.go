@@ -65,10 +65,10 @@ func TestSidaSeierBerreDetBasenSeier(t *testing.T) {
 
 	var ut bytes.Buffer
 	if err := mal.ExecuteTemplate(&ut, "content", map[string]interface{}{
-		// Tabellen, ikkje trappa. Merk at dei tvo kategoriane her ikkje
-		// hev dei same klipptali — Reformer manglar 10 — so prøva
-		// prøver ogso at ei tom celle ikkje finn på ein pris.
-		"Lang": "nn", "Klippetabell": Klippetabellen(pakkar, "", "nn"),
+		// Brytarane og avlesnaden. Bolken syner *ein* pris om gongen, so
+		// prøva ser eitt kronetal for pakka og eitt per gong — ikkje
+		// atten. Det er heile poenget med bolken.
+		"Lang": "nn", "Klippeval": Klippevalet(pakkar, "", 0, "nn"),
 		// Kjøpsbolken vert berre teikna naar han er vald: tenaren
 		// teiknar éi fana, ikkje baae. Sjaa faner.go.
 		"Faner": proveFanerekkje("faneark-klippekort", "kjop-klipp", "korta", "kjop-klipp"),
@@ -83,9 +83,10 @@ func TestSidaSeierBerreDetBasenSeier(t *testing.T) {
 	// noko — det hende her, og difor tel me treffi fyrst.
 	pris := regexp.MustCompile("([0-9\u00a0]+)\u00a0kr")
 	treff := pris.FindAllStringSubmatch(html, -1)
-	if len(treff) < 2*len(pakkar) {
-		t.Fatalf("fann %d kronetal, venta minst %d — proova ser ikkje det ho skal",
-			len(treff), 2*len(pakkar))
+	// To tal: prisen og prisen per gong for den valde pakka. Fleire kann
+	// koma frå hx-confirm, som ogso ber prisen.
+	if len(treff) < 2 {
+		t.Fatalf("fann %d kronetal, venta minst 2 — proova ser ikkje det ho skal", len(treff))
 	}
 
 	lovlege := map[string]bool{"499": true, "899": true, "749": true,
@@ -97,12 +98,21 @@ func TestSidaSeierBerreDetBasenSeier(t *testing.T) {
 		}
 	}
 
-	// Kvar pakke skal kunna kjøpast: id-en er det kjøpet sender.
+	// Den valde pakka skal kunna kjøpast: id-en er det kjøpet sender.
+	// Berre éi om gongen no — bolken syner eitt val, ikkje alle seks —
+	// og kvar av dei hine er eit brytartrykk unna.
+	val := Klippevalet(pakkar, "", 0, "nn")
+	if !val.Finst() {
+		t.Fatal("fyrstevalet peikar ikkje på noka pakke")
+	}
+	if !strings.Contains(html, `?package_id=`+itoa(val.Pakke.ID)+`"`) {
+		t.Errorf("den valde pakka (%d) hev ingen kjøpsknapp", val.Pakke.ID)
+	}
+	// Og kvar pakke skal vera naaeleg: brytarane ber alle slag og tal.
 	for _, p := range pakkar {
-		// Id-en stend i adressa knappen sender til. Han låg i
-		// data-pakke fyrr, og eit skript plukka honom derifrå.
-		if !strings.Contains(html, `?package_id=`+itoa(p.ID)+`"`) {
-			t.Errorf("pakke %d hev ingen id paa sida — ho kann ikkje kjøpast", p.ID)
+		if !strings.Contains(html, `slag=`+p.Category) &&
+			!strings.Contains(html, `tal=`+itoa(p.KlippCount)) {
+			t.Errorf("korkje slaget eller talet til pakke %d stend som brytar", p.ID)
 		}
 	}
 
