@@ -90,6 +90,24 @@ func (db *Database) Grupper() ([]Gruppe, error) {
 	return ut, rows.Err()
 }
 
+// GruppeMedID hentar ei gruppe.
+//
+// Han finst av di tenaren teiknar merket attende etter ei endring, og
+// namnet på gruppa skal koma or basen og ikkje or adressa: eit namn
+// klienten sender er eit namn klienten kann finna på.
+func (db *Database) GruppeMedID(gruppeID int64) (*Gruppe, error) {
+	var g Gruppe
+	err := db.Conn.QueryRow(`
+		SELECT g.id, g.namn, COUNT(m.user_id)
+		FROM grupper g LEFT JOIN gruppemedlem m ON m.gruppe_id = g.id
+		WHERE g.id = ? GROUP BY g.id, g.namn`, gruppeID).
+		Scan(&g.ID, &g.Namn, &g.Medlem)
+	if err != nil {
+		return nil, err
+	}
+	return &g, nil
+}
+
 // LagGruppe lagar ei gruppe. Same namnet to gonger er den same gruppa.
 func (db *Database) LagGruppe(namn string) (int64, error) {
 	namn = strings.TrimSpace(namn)

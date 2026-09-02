@@ -41,6 +41,9 @@ func init() {
 		// Rabattkrav-rada.
 		"kravrad": NyKravrad,
 
+		// Gruppemerket i folkelista.
+		"gruppemerke": NyGruppemerke,
+
 		// Timeplanen.
 		"pastRowCount": PastRowCount,
 	})
