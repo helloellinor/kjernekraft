@@ -32,6 +32,8 @@ func TestDokkaTeiknarSegHeil(t *testing.T) {
 		`class="endringstal"`, // teljaren endringar.js les
 		`data-angra`,          // angreknappen han hektar seg på
 		`type="submit"`,
+		// Aatvaringi htmx-vakti les naar ei boosta lenkje vil byta bolken.
+		`data-aatvaring="Du hev`,
 	} {
 		if !strings.Contains(h, krav) {
 			t.Errorf("dokka manglar %s", krav)

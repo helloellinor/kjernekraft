@@ -52,7 +52,8 @@
     "changed_many": "%d endringar",
     "rabatt_ventar": "Ventar på at studioet ser beviset.",
     "rabatt_til": "Gjeld til %s.",
-    "rabatt_avvist": "Ikkje godkjend. Syn beviset i resepsjonen."
+    "rabatt_avvist": "Ikkje godkjend. Syn beviset i resepsjonen.",
+    "leave_unsaved": "Du hev endringar som ikkje er lagra. Gjeng du vidare, misser du deim."
   },
   "language": {
     "select_language": "Vel språk",

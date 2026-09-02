@@ -741,6 +741,14 @@ grep -rn 'http\.Error(' handsamarar/ --include='*.go' \
                                                      # errors go out one way
 grep -rn 'json\.NewEncoder(w)' handsamarar/ --include='*.go' | grep -v svarjson.go
                                                      # and so does JSON
+
+# The bundle has to parse. Nineteen files are concatenated into one
+# response (handsamarar/skriptet.go); a syntax error in any of them takes
+# every script on every page with it, silently.
+for f in static/js/*.js; do
+  deno eval --no-lock \
+    "try{new Function(Deno.readTextFileSync('$f'))}catch(e){console.log('$f: '+e.message)}"
+done
 grep -rn 'overflow-x' static/css/                    # no sideways scrolling
 grep -rn 'font-stretch:[^;]*%' static/css/ | grep -v 00-token.css   # the ladder, not a literal
 ./scripts/daude-klassar.sh                           # no class nobody writes

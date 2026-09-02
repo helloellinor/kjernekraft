@@ -13,6 +13,42 @@
 
     [].slice.call(document.querySelectorAll("form[data-endringar]")).forEach(start);
 
+    // Ulagra endringar og htmx-navigasjon.
+    //
+    // `beforeunload` nedanfor fangar berre *ekte* navigasjon. Fanone i
+    // administrasjonen er `hx-boost`-lenkjor: htmx byter bolken ut og
+    // dokumentet vert aldri lasta ut, so vakti fyrde aldri. Ein kunde
+    // endra ein pris, trykkja «Folk», og missa alt utan eit ord.
+    //
+    // `htmx:confirm` er htmx si eigi grind, og han fyrer fyre *kvar*
+    // soknad — ikkje berre der `hx-confirm` stend. Me stengjer honom
+    // medan ei dokk stend open, og slepper soknaden fram att med
+    // `issueRequest()` når brukaren hev svara.
+    //
+    // Berre lenkjor. Bolkar som hentar seg sjølve — reglane,
+    // klippekortprisane, påmeldingslista — er `div`-ar og `form`-ar, og
+    // dei skal ikkje spyrja um noko. Ein tab-byte er ein <a>.
+    document.body.addEventListener("htmx:confirm", function (e) {
+        var el = e.detail && e.detail.elt;
+        if (!el || el.tagName !== "A") return;
+
+        var opne = opneDokker();
+        if (!opne.length) return;
+
+        e.preventDefault();
+        if (window.confirm(opne[0].dataset.aatvaring || "")) {
+            // Dokkene fylgjer bolken ut uansett; me gøymer deim so
+            // ikkje neste soknad i same byte spør um att.
+            opne.forEach(function (d) { d.hidden = true; });
+            e.detail.issueRequest(true);
+        }
+    });
+
+    function opneDokker() {
+        return [].slice.call(document.querySelectorAll(".endringsdokk"))
+            .filter(function (d) { return !d.hidden; });
+    }
+
     // Skjema som kjem inn etter at sida er lasta — reglane og
     // klippekortprisane hentar seg sjølve — lyt startast når dei kjem.
     document.body.addEventListener("htmx:afterSwap", function (e) {

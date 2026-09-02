@@ -7,7 +7,8 @@
 
      Kontrakten er vising.Endringsdokk. Bygg han med `endringsdokk`. */}}
 {{define "endringsdokk"}}
-<aside class="dokk endringsdokk" id="{{.ID}}" hidden>
+<aside class="dokk endringsdokk" id="{{.ID}}" hidden
+       data-aatvaring="{{t .Lang "profile.leave_unsaved"}}">
   <div class="dokkinnhald">
     <span class="endringstal" aria-live="polite"
           data-ein="{{t .Lang "profile.changed_one"}}"

@@ -52,7 +52,8 @@
     "changed_many": "%d changes",
     "rabatt_ventar": "Waiting for the studio to see your proof.",
     "rabatt_til": "Valid until %s.",
-    "rabatt_avvist": "Not approved. Show your proof at the front desk."
+    "rabatt_avvist": "Not approved. Show your proof at the front desk.",
+    "leave_unsaved": "You have unsaved changes. If you continue, they will be lost."
   },
   "language": {
     "select_language": "Select language",
