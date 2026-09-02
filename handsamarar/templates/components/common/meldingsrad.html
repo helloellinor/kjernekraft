@@ -1,0 +1,30 @@
+{{/* Ei rad i meldingsfana.
+
+     Knappen er ein hx-post med rada som mål. Tenaren svarar med rada i
+     ny stoda, so ordet, klassa og den slokna knappen kjem derifrå og
+     ikkje frå eit skript som set deim for hand.
+
+     Kontrakten er vising.Meldingsrad. Bygg han med `meldingsrad`. */}}
+{{define "meldingsrad"}}
+<div class="meldingsrad{{if .Kvittert}} kvittert{{end}}{{if .Feil}} gale{{end}}"
+     data-melding="{{.Melding.ID}}">
+  {{/* Ei setning og ikkje ei rad i ein tabell: det er éi hending med
+       fire ledd, ikkje fire tal ein samanliknar nedyver. */}}
+  <span class="meldingsord">
+    {{.Melding.FråNamn}} {{t .Lang "admin.msg_cancelled"}}
+    <span class="meldingstime">{{.Melding.Tittel}}</span>
+    {{t .Lang "admin.msg_which_ran"}}
+    <span class="meldingstid">{{.Melding.TimeStart.Format "2.1. 15:04"}}</span>{{if .Melding.TilNamn}},
+    {{t .Lang "admin.msg_set_up_by"}} {{.Melding.TilNamn}}{{end}}.
+  </span>
+  <a class="meldingsepost" href="mailto:{{.Melding.FråEpost}}">{{.Melding.FråEpost}}</a>
+  <span class="meldingsnaar">{{.Melding.Laga.Format "2.1. 15:04"}}</span>
+  <span class="meldingshandling">
+    <button type="button" class="btn melding-kvitt"
+            {{if .Avgjord}}disabled{{else}}
+            hx-post="/api/admin/melding?melding_id={{.Melding.ID}}"
+            hx-target="closest .meldingsrad" hx-swap="outerHTML"{{end}}>{{t .Lang "admin.msg_handled"}}</button>
+  </span>
+  <span class="meldingssvar">{{if .Feil}}{{.Feil}}{{else if .Kvittert}}{{t .Lang "admin.msg_done"}}{{end}}</span>
+</div>
+{{end}}

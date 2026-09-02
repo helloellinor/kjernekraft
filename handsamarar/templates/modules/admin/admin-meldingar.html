@@ -20,24 +20,7 @@
     <ul class="folk-liste" id="meldingar">
         {{range .Meldingar}}
         <li class="folk-rad">
-            <div class="meldingsrad" data-melding="{{.ID}}">
-                {{/* Ei setning og ikkje ei rad i ein tabell: det er éi
-                     hending med fire ledd, ikkje fire tal ein
-                     samanliknar nedyver. */}}
-                <span class="meldingsord">
-                    {{.FråNamn}} {{t $.Lang "admin.msg_cancelled"}}
-                    <span class="meldingstime">{{.Tittel}}</span>
-                    {{t $.Lang "admin.msg_which_ran"}}
-                    <span class="meldingstid">{{.TimeStart.Format "2.1. 15:04"}}</span>{{if .TilNamn}},
-                    {{t $.Lang "admin.msg_set_up_by"}} {{.TilNamn}}{{end}}.
-                </span>
-                <a class="meldingsepost" href="mailto:{{.FråEpost}}">{{.FråEpost}}</a>
-                <span class="meldingsnaar">{{.Laga.Format "2.1. 15:04"}}</span>
-                <span class="meldingshandling">
-                    <button type="button" class="btn melding-kvitt">{{t $.Lang "admin.msg_handled"}}</button>
-                </span>
-                <span class="meldingssvar"></span>
-            </div>
+            {{template "meldingsrad" (meldingsrad . $.Lang)}}
         </li>
         {{end}}
     </ul>
@@ -49,30 +32,4 @@
     {{end}}
 </div>
 
-<script>
-// Meldingi vert teki der ho stend. Rada stend att med ordet i seg, so du
-// ser kva du gjorde utan at lista flyttar seg under handi di (§3).
-(function () {
-    var liste = document.getElementById('meldingar');
-    if (!liste) return;
-
-    liste.addEventListener('click', function (e) {
-        var knapp = e.target.closest('.melding-kvitt');
-        if (!knapp || knapp.disabled) return;
-        var rad = knapp.closest('.meldingsrad');
-
-        fetch('/api/admin/melding?melding_id=' + rad.dataset.melding, { method: 'POST' })
-            .then(function (svar) {
-                if (!svar.ok) return svar.text().then(function (t) { throw new Error(t); });
-                rad.classList.add('kvittert');
-                rad.querySelector('.meldingssvar').textContent = '{{t .Lang "admin.msg_done"}}';
-                knapp.disabled = true;
-            })
-            .catch(function (feil) {
-                rad.querySelector('.meldingssvar').textContent = feil.message;
-                rad.classList.add('gale');
-            });
-    });
-})();
-</script>
 {{end}}

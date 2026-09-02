@@ -44,6 +44,9 @@ func init() {
 		// Gruppemerket i folkelista.
 		"gruppemerke": NyGruppemerke,
 
+		// Meldingsrada.
+		"meldingsrad": NyMeldingsrad,
+
 		// Timeplanen.
 		"pastRowCount": PastRowCount,
 	})

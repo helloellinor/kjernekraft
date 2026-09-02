@@ -116,6 +116,27 @@ func (db *Database) VentandeMeldingar() ([]Melding, error) {
 // HandsamaMelding takes the notice out of the tab. It is not deleted: what
 // happened, happened, and an empty tab should mean "nothing is waiting",
 // not "nothing has happened".
+// MeldingMedID hentar éi melding, handsama eller ikkje.
+//
+// Han finst av di tenaren teiknar rada attende etter at nokon hev teke
+// meldingi — same malen som i lista.
+func (db *Database) MeldingMedID(id int64) (*Melding, error) {
+	var m Melding
+	err := db.Conn.QueryRow(`
+		SELECT m.id, m.slag, m.event_id, m.tittel, m.timestart, m.laga,
+		       COALESCE(f.name, ''), COALESCE(f.email, ''), COALESCE(tl.name, '')
+		FROM meldingar m
+		JOIN users f ON f.id = m.fraa_user_id
+		LEFT JOIN users tl ON tl.id = m.til_user_id
+		WHERE m.id = ?`, id).
+		Scan(&m.ID, &m.Slag, &m.EventID, &m.Tittel, &m.TimeStart, &m.Laga,
+			&m.FråNamn, &m.FråEpost, &m.TilNamn)
+	if err != nil {
+		return nil, err
+	}
+	return &m, nil
+}
+
 func (db *Database) HandsamaMelding(id int64, nå time.Time) error {
 	_, err := db.Conn.Exec(
 		`UPDATE meldingar SET handsama = ? WHERE id = ? AND handsama IS NULL`,

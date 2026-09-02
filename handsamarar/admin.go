@@ -178,5 +178,9 @@ func frysingssvar(w http.ResponseWriter, r *http.Request, gjer func(int64) error
 		SvarFeilMelding(w, r, http.StatusInternalServerError, "Kunde ikkje endra frysingi")
 		return
 	}
+	// Sida kjem på nytt: ei frysing syner seg i fleire tabellar enn den
+	// eine rada, og alle er teikna av tenaren. Det er htmx sitt ord for
+	// det location.reload() gjorde.
+	w.Header().Set("HX-Refresh", "true")
 	SvarJSON(w, map[string]any{"success": true, "message": kvittering})
 }

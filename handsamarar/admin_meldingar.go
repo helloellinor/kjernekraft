@@ -5,6 +5,7 @@ import (
 	"strconv"
 
 	"kjernekraft/handsamarar/config"
+	"kjernekraft/handsamarar/vising"
 )
 
 // HandsamaMelding takes a notice out of the tab.
@@ -20,9 +21,22 @@ func (a *App) HandsamaMelding(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if err := a.DB.HandsamaMelding(id, config.GetInstance().GetCurrentTime()); err != nil {
-		SvarFeilMelding(w, r, http.StatusInternalServerError, "Could not update melding")
+	lang := GetLanguageFromRequest(r)
+
+	melding, err := a.DB.MeldingMedID(id)
+	if err != nil {
+		SvarFeilMelding(w, r, http.StatusNotFound, "Invalid melding_id")
 		return
 	}
-	w.WriteHeader(http.StatusOK)
+	rad := vising.NyMeldingsrad(*melding, lang)
+
+	if err := a.DB.HandsamaMelding(id, config.GetInstance().GetCurrentTime()); err != nil {
+		// Grunnen stend i rada, ikkje i staden for henne (ARKET §3).
+		rad.Feil = "Could not update melding"
+		TeiknBitMedStoda(w, "pages/admin", "meldingsrad", http.StatusInternalServerError, rad)
+		return
+	}
+
+	rad.Kvittert = true
+	teiknFragment(w, "meldingsrad", rad)
 }

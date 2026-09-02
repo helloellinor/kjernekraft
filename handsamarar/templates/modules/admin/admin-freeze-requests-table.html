@@ -26,8 +26,19 @@
                 <td>{{.CommitmentMonths}}</td>
                 <td>{{.CreatedAt.Format "02.01.2006 15:04"}}</td>
                 <td>
-                    <button class="btn-primary" onclick="approveFreezeRequest({{.UserID}})">{{t $.Lang "admin.approve"}}</button>
-                    <button class="btn-danger" onclick="rejectFreezeRequest({{.UserID}})">{{t $.Lang "admin.reject"}}</button>
+                    {{/* hx-confirm er htmx sitt eige spursmaal fyre soknaden.
+                         Gjeng det bra, svarar tenaren med HX-Refresh og sida
+                         kjem paa nytt — frysingi syner seg i fleire tabellar
+                         enn denne. Gjeng det gale, vert grunnen lagd inn i
+                         rada, og rada stend (ARKET §3). */}}
+                    <button class="btn-primary"
+                            hx-post="/api/admin/freeze-requests/approve?user_id={{.UserID}}"
+                            hx-confirm="{{t $.Lang "admin.alerts.approve_freeze_confirm"}}"
+                            hx-target="closest tr" hx-swap="beforeend">{{t $.Lang "admin.approve"}}</button>
+                    <button class="btn-danger"
+                            hx-post="/api/admin/freeze-requests/reject?user_id={{.UserID}}"
+                            hx-confirm="{{t $.Lang "admin.alerts.reject_freeze_confirm"}}"
+                            hx-target="closest tr" hx-swap="beforeend">{{t $.Lang "admin.reject"}}</button>
                 </td>
             </tr>
             {{end}}

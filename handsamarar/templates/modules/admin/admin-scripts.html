@@ -1,44 +1,9 @@
-{{define "admin_scripts"}}
-<script>
-    // Load localized text
-    const ADMIN_TEXTS = {
-        approveConfirm: {{t .Lang "admin.alerts.approve_freeze_confirm" | toJS}},
-        rejectConfirm: {{t .Lang "admin.alerts.reject_freeze_confirm" | toJS}},
-        freezeApproved: {{t .Lang "admin.alerts.freeze_approved" | toJS}},
-        freezeRejected: {{t .Lang "admin.alerts.freeze_rejected" | toJS}},
-        eventUpdated: {{t .Lang "admin.alerts.event_updated" | toJS}},
-        timeFieldsRequired: {{t .Lang "admin.alerts.time_fields_required" | toJS}},
-        errorPrefix: {{t .Lang "admin.alerts.error_prefix" | toJS}}
-    };
+{{/* Denne bolken heldt tvo funksjonar for frysingskøen: eit confirm(),
+     ein fetch, eit alert() og ein location.reload(). Alle fire er no
+     attributt paa knappane i admin-freeze-requests-table.html —
+     hx-confirm, hx-post, og HX-Refresh frå tenaren.
 
-    function approveFreezeRequest(userId) {
-        if (confirm(ADMIN_TEXTS.approveConfirm)) {
-            fetch('/api/admin/freeze-requests/approve?user_id=' + userId, { method: 'POST' })
-                .then(response => {
-                    if (response.ok) {
-                        alert(ADMIN_TEXTS.freezeApproved);
-                        location.reload();
-                    } else {
-                        response.text().then(text => alert(ADMIN_TEXTS.errorPrefix + text));
-                    }
-                })
-                .catch(error => alert(ADMIN_TEXTS.errorPrefix + error));
-        }
-    }
-
-    function rejectFreezeRequest(userId) {
-        if (confirm(ADMIN_TEXTS.rejectConfirm)) {
-            fetch('/api/admin/freeze-requests/reject?user_id=' + userId, { method: 'POST' })
-                .then(response => {
-                    if (response.ok) {
-                        alert(ADMIN_TEXTS.freezeRejected);
-                        location.reload();
-                    } else {
-                        response.text().then(text => alert(ADMIN_TEXTS.errorPrefix + text));
-                    }
-                })
-                .catch(error => alert(ADMIN_TEXTS.errorPrefix + error));
-        }
-    }
-</script>
-{{end}}
+     Bolken stend att tom av di admin.html kallar honom. Fyll honom
+     ikkje med nytt skript: det som skal hende naar nokon trykkjer,
+     skal standa paa knappen. */}}
+{{define "admin_scripts"}}{{end}}

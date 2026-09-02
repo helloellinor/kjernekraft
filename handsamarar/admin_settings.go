@@ -31,26 +31,30 @@ func getSettings(w http.ResponseWriter, r *http.Request) {
 
 // updateSettings updates application settings
 func updateSettings(w http.ResponseWriter, r *http.Request) {
-	var request struct {
-		Timezone string `json:"timezone"`
-	}
-
-	if err := json.NewDecoder(r.Body).Decode(&request); err != nil {
-		SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid JSON")
-		return
+	// Skjemafelt fyrst — det er slik htmx sender eit <select>. JSON
+	// stend att for kall som alt fanst.
+	tidssone := r.FormValue("timezone")
+	if tidssone == "" {
+		var request struct {
+			Timezone string `json:"timezone"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&request); err != nil {
+			SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid JSON")
+			return
+		}
+		tidssone = request.Timezone
 	}
 
 	settings := config.GetInstance()
 
-	if request.Timezone != "" {
-		if err := settings.SetTimezone(request.Timezone); err != nil {
+	if tidssone != "" {
+		if err := settings.SetTimezone(tidssone); err != nil {
 			SvarFeilMelding(w, r, http.StatusBadRequest, "Invalid timezone: "+err.Error())
 			return
 		}
 	}
 
-	SvarJSON(w, map[string]string{
-		"status":  "success",
-		"message": "Settings updated successfully",
-	})
+	// Klokka stend i heile huset, ikkje berre på denne fana.
+	w.Header().Set("HX-Refresh", "true")
+	w.WriteHeader(http.StatusOK)
 }

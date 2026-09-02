@@ -570,7 +570,9 @@
     "step_vikar": "Substitute",
     "step_cancel": "Cancel",
     "step_class": "The class",
-    "step_length": "Length"
+    "step_length": "Length",
+    "timezone": "Time zone:",
+    "current_time": "Current time:"
   },
   "terms": {
     "title": "Terms and conditions"

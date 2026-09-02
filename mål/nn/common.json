@@ -570,7 +570,9 @@
     "step_vikar": "Vikar",
     "step_cancel": "Avlys",
     "step_class": "Timen",
-    "step_length": "Lengd"
+    "step_length": "Lengd",
+    "timezone": "Tidssona:",
+    "current_time": "Klokka no:"
   },
   "terms": {
     "title": "Handelsvilkår"
