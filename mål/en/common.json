@@ -261,7 +261,8 @@
     "step_count_short": "How many",
     "no_such_package": "That kind has no such package.",
     "buy_short": "Buy",
-    "klipp_ord": "clips"
+    "klipp_ord": "clips",
+    "per_klipp_kort": "%d/clip"
   },
   "admin": {
     "title": "Administration",

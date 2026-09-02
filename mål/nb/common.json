@@ -261,7 +261,8 @@
     "step_count_short": "Hvor mange",
     "no_such_package": "Den typen har ikke den pakken.",
     "buy_short": "Kjøp",
-    "klipp_ord": "klipp"
+    "klipp_ord": "klipp",
+    "per_klipp_kort": "%d/klipp"
   },
   "admin": {
     "title": "Administrasjon",

@@ -700,42 +700,59 @@
 
 /* ── Prislappen paa kortet ──────────────────────────────────────────
    Forma er den norske prislappen: eit liggjande rektangel med ein
-   halvsirkel som bular ut paa kvar side. Diameteren er litt mindre enn
-   høgdi paa rektangelet, so buken stikk ut utan aa gjera lappen
-   rundvoren.
+   halvsirkel som bular ut paa kvar side. Men ikkje eit hardt møte
+   millom sirkel og kant — utlina gjeng *jamt* fraa det ytste punktet
+   paa sirkelen inn til hyrna, slik ein strikk ville lagt seg rundt ein
+   firkant med ein sirkel i kvar ende.
 
-   Sirklane er tvo pseudoelement i same fargen. Ingi ramma: ei ramma
-   hadde vorte tri strekar som møtest, og skøytane hadde synt.
+   Difor `clip-path: path()` og ikkje tvo pseudoelement: tvo sirklar
+   attmed eit rektangel gjev fire harde møte. Ein veg gjev ei lina.
 
-   Fargen er `--produkt` — den same som vengen paa kortkanten. Lappen
-   seier kva slag kort dette er, og kva det kostar, med ein og same
-   fargen. */
+   `path()` reknar i piksel og ikkje i prosent, so lappen hev fast
+   storleik. Det er ingi naud: han er den same for 2 000 og 10 000, og
+   daa flyttar ingen ting seg naar du byter val (§3).
+
+   Papir, ikkje plast: `--ark` er arkfargen, den same soga som kortet er
+   skore or. Produktfargen ligg i vengen paa kortkanten; lappen treng
+   honom ikkje ein gong til. */
 .kortprislapp {
-  position: relative;
-  display: inline-block;
-  padding: .16rem .5rem;
-  background: var(--produkt);
-  color: var(--ark-djup);
+  --lapp-b: 8.75rem;   /* 140 px — same tali som vegen under */
+  --lapp-h: 3rem;      /*  48 px */
+
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 0;
+  width: var(--lapp-b); height: var(--lapp-h);
+  flex: none;
+  /* Papir, ikkje plast. `--ark-djup` er det djupaste arket huset hev, so
+     lappen les som eit anna stykke papir enn kortet han heng paa — som
+     ein lapp knytt til ei vara, ikkje ein flekk maala paa henne. */
+  background: var(--ark-djup, var(--ark));
+  color: var(--blekk);
+  text-align: center;
+
+  /* Rektangelet gjeng fraa x=16 til x=160; sirklane bular ut til x=0 og
+     x=176. Kubiske kurvor bind dei saman, so det ytste punktet paa
+     sirkelen renn inn i kanten utan eit knekk. */
+  clip-path: path("M 18 0 C 9 3, 0 11, 0 24 C 0 37, 9 45, 18 48 L 122 48 C 131 45, 140 37, 140 24 C 140 11, 131 3, 122 0 Z");
+}
+
+.lapp-pris {
   font-family: var(--skrift-tal);
   font-variant-numeric: tabular-nums;
-  font-size: .92rem;
-  line-height: 1.25;
+  font-size: 1rem; font-weight: 500;
+  line-height: 1.15;
   white-space: nowrap;
-  border-radius: 1px;
 }
 
-.kortprislapp::before,
-.kortprislapp::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: .92em; height: .92em;
-  margin-top: -.46em;
-  border-radius: 50%;
-  background: var(--produkt);
+.lapp-kvar {
+  font-family: var(--skrift-tal);
+  font-variant-numeric: tabular-nums;
+  font-size: .72rem;
+  line-height: 1.15;
+  color: var(--blekk-lys);
+  white-space: nowrap;
 }
-.kortprislapp::before { left: -.46em; }
-.kortprislapp::after { right: -.46em; }
 
 /* Talet og lappen fylgjast aat; knappen stend for seg i hyrna. */
 .klippvenstre {

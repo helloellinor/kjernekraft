@@ -80,7 +80,10 @@
         </p>
         {{/* Prislappen stend paa kortet, attmed talet: det er varan som
              kostar noko, og lappen høyrer paa varan. */}}
-        <span class="kortprislapp">{{kroner .Pakke.Price}}</span>
+        <span class="kortprislapp">
+          <b class="lapp-pris">{{kroner .Pakke.Price}}</b>
+          <span class="lapp-kvar">{{tf .Lang "klippekort.per_klipp_kort" (kronerTal .Pakke.PricePerSession)}}</span>
+        </span>
       </div>
       <button type="button" class="btn klippkjop"
               hx-post="/api/klippekort/purchase?package_id={{.Pakke.ID}}"
@@ -89,10 +92,6 @@
     </div>
 
     </div>
-    {{/* Kva kvar gong kjem paa. Han stend under kortet av di kortet
-         hev ei fast form (aspect-ratio, ARKET §9) og ikkje toler meir
-         inni seg. */}}
-    <p class="kortprisnote">{{tf .Lang "klippekort.per_session" (kroner .Pakke.PricePerSession)}}</p>
     {{else}}
     <div class="klippehakka" aria-hidden="true">
       {{range $i := seq (holPerKort)}}<i class="klipphakk"></i>{{end}}
@@ -107,7 +106,6 @@
       <button type="button" class="btn klippkjop" disabled>{{t .Lang "klippekort.buy_short"}}</button>
     </div>
     </div>
-    <p class="kortprisnote">—</p>
     {{end}}
   </div>
 
