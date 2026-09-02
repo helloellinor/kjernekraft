@@ -20,6 +20,10 @@ func (a *App) FreezeMembership(w http.ResponseWriter, r *http.Request) {
 		"message": "Forespørsel om frysing er sendt!",
 	}
 
+	// Sida kjem på nytt. Ei endring på medlemskapet syner seg i kortet,
+	// i knappane og i klippekort-bolken — alle teikna av tenaren. Det
+	// er htmx sitt ord for det location.reload() gjorde.
+	w.Header().Set("HX-Refresh", "true")
 	SvarJSON(w, response)
 }
 
@@ -39,6 +43,10 @@ func (a *App) CancelFreezeRequest(w http.ResponseWriter, r *http.Request) {
 		"message": "Forespørsel om frysing er trukket tilbake!",
 	}
 
+	// Sida kjem på nytt. Ei endring på medlemskapet syner seg i kortet,
+	// i knappane og i klippekort-bolken — alle teikna av tenaren. Det
+	// er htmx sitt ord for det location.reload() gjorde.
+	w.Header().Set("HX-Refresh", "true")
 	SvarJSON(w, response)
 }
 
@@ -61,5 +69,9 @@ func (a *App) UnfreezeMembership(w http.ResponseWriter, r *http.Request) {
 		"message": "Medlemskapet er reaktivert!",
 	}
 
+	// Sida kjem på nytt. Ei endring på medlemskapet syner seg i kortet,
+	// i knappane og i klippekort-bolken — alle teikna av tenaren. Det
+	// er htmx sitt ord for det location.reload() gjorde.
+	w.Header().Set("HX-Refresh", "true")
 	SvarJSON(w, response)
 }

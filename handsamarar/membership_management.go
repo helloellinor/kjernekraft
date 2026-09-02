@@ -88,6 +88,10 @@ func (a *App) RemoveMembership(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// Sida kjem på nytt. Ei endring på medlemskapet syner seg i kortet,
+	// i knappane og i klippekort-bolken — alle teikna av tenaren. Det
+	// er htmx sitt ord for det location.reload() gjorde.
+	w.Header().Set("HX-Refresh", "true")
 	response := map[string]interface{}{
 		"success": true,
 		"message": "Medlemskap avsluttet!",

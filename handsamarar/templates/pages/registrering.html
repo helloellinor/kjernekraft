@@ -78,7 +78,13 @@
             <input type="checkbox" id="terms_accepted" name="terms_accepted" required>
             <label for="terms_accepted">
                 {{t .Lang "signup.terms_prefix"}}
-                <button type="button" class="lenkjeknapp" id="opna-vilkaar">{{t .Lang "signup.terms_link"}}</button>
+                {{/* Dialogen er nettlesaren sitt arbeid; teksten er tenaren sitt.
+                     `once` gjer at han berre vert henta ein gong — det var
+                     det `lasta`-flagget gjorde. */}}
+                <button type="button" class="lenkjeknapp" id="opna-vilkaar"
+                        hx-get="/terms?fragment=1"
+                        hx-target="#vilkaar-tekst" hx-trigger="click once"
+                        hx-on:click="document.getElementById('vilkaar').showModal()">{{t .Lang "signup.terms_link"}}</button>
                 <span class="paakravd" aria-hidden="true">*</span>
             </label>
         </div>
@@ -104,20 +110,4 @@
     </form>
 </dialog>
 
-<script>
-(function () {
-    var dialog = document.getElementById("vilkaar");
-    var tekst = document.getElementById("vilkaar-tekst");
-    var lasta = false;
-
-    document.getElementById("opna-vilkaar").addEventListener("click", function () {
-        dialog.showModal();
-        if (lasta) return;
-        fetch("/terms?fragment=1")
-            .then(function (r) { return r.text(); })
-            .then(function (html) { tekst.innerHTML = html; lasta = true; })
-            .catch(function () { tekst.textContent = {{t .Lang "signup.terms_error" | toJS}}; });
-    });
-})();
-</script>
 {{end}}

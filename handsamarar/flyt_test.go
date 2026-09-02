@@ -52,7 +52,9 @@ func TestFlytaneTeiknarSeg(t *testing.T) {
 			"Faner":         proveFanerekkje("faneark-medlemskapet", "medlemskapet", "medlemskapet", "byt"),
 			"SwitchOptions": nil,
 		}, []string{
-			`data-handling="freeze"`, `data-handling="remove"`,
+			// Knappane er htmx-soknader no; det er dei som gjer dei
+			// levande, slik data-handling gjorde fyrr.
+			`hx-post="/api/membership/freeze"`, `hx-post="/api/membership/remove"`,
 			`class="btn-danger"`, `class="merknad"`, `id="medlemssvar"`,
 			"/api/membership/remove",
 			// Det som ikkje kann gjerast um att krev trykk nummer tvo.
