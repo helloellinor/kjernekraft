@@ -38,6 +38,9 @@ func init() {
 		// Lagringsdokka. Kontrakten er ein type, ikkje ein dict.
 		"endringsdokk": NyEndringsdokk,
 
+		// Rabattkrav-rada.
+		"kravrad": NyKravrad,
+
 		// Timeplanen.
 		"pastRowCount": PastRowCount,
 	})

@@ -89,4 +89,5 @@ var (
 	SvarJSONStatus         = kjerne.SvarJSONStatus
 	SvarFeil               = kjerne.SvarFeil
 	SvarFeilMelding        = kjerne.SvarFeilMelding
+	TeiknBitMedStoda       = kjerne.TeiknBitMedStoda
 )

@@ -157,6 +157,23 @@ func (db *Database) VentandeRabattkrav() ([]Rabattkrav, error) {
 	return ut, rows.Err()
 }
 
+// RabattkravMedID hentar eitt krav, med namnet og posten til den som bad.
+//
+// Han finst av di tenaren teiknar rada attende etter ei avgjerd — same
+// malen som i lista — og ei rad utan namn er ikkje ei rad.
+func (db *Database) RabattkravMedID(kravID int64) (*Rabattkrav, error) {
+	var k Rabattkrav
+	err := db.Conn.QueryRow(`
+		SELECT k.id, k.user_id, u.name, u.email, k.stoda, k.bede_um
+		FROM rabattkrav k JOIN users u ON u.id = k.user_id
+		WHERE k.id = ?`, kravID).
+		Scan(&k.ID, &k.UserID, &k.Namn, &k.Epost, &k.Stoda, &k.BedeUm)
+	if err != nil {
+		return nil, err
+	}
+	return &k, nil
+}
+
 // AvgjerRabattkrav svarar på eit krav.
 //
 // Godkjenning og utgangsdato gjeng i same økti som stoda på kravet:
