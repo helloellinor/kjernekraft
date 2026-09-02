@@ -380,13 +380,22 @@
 
 /* Number and action on the same line. The button used to sit below and
       own a whole row alone, while five rem stood empty to the right of the
-      number. baseline puts the type in the button on the same baseline as
-      the number, so the two read as one row rather than two things that
-      happened to end up next to each other. Below 30 rem it wraps
-      underneath — that is §4 before anything else. */
+      number. Below 30 rem it wraps underneath — that is §4 before
+      anything else.
+
+      Det stod `align-items: baseline` her, so typen i knappen stod paa
+      same grunnlina som tale og dei tvo las som *ei* rad. Det var ei
+      medviti avgjerd, og ho er avløyst 2. september 2026 (ARKET §9):
+      tale er fire og ein halv rem høgt, so ein knapp paa grunnlina hans
+      flyt uppe i kortet med ein fjerdedel av kortet tomt under seg.
+
+      Regelen som gjeld no: **ei handling paa eit produkt justerer ned.**
+      Kortet er ei vara, knappen er det du gjer med henne, og han høyrer
+      i hyrna. */
 .klipprad {
-  display: flex; align-items: baseline; justify-content: space-between;
+  display: flex; justify-content: space-between;
   gap: var(--rom-4); flex-wrap: wrap;
+  align-items: flex-end;
 }
 .klipprad .klipptal { flex: 0 1 auto; }
 
@@ -655,8 +664,13 @@
 .klippval {
   display: flex; flex-direction: column;
   gap: var(--rom-4);
-  align-items: start;
   margin-block: var(--rom-5);
+  /* IKKJE `align-items: start`. Kortstabelen under er ein `.kortplass`
+     — `container-type: inline-size` — og ein tilhaldar som krympar til
+     innhaldet sitt er ein ring: han fall saman til ingen ting, og
+     kortet med honom. Tvo gonger.
+
+     Borni som *skal* vera smale seier det sjølve med `align-self`. */
 }
 
 .klippbrytar { display: flex; flex-direction: column; gap: var(--rom-2); }
@@ -677,31 +691,98 @@
    og talet i taldskrift med tabularskritt. «3 750» og «10 000» tek same
    plassen, so ingen ting flyttar seg når du byter val (§3). */
 
-.klippkortval { display: flex; flex-direction: column; gap: var(--rom-3);
-                max-width: var(--kortbreidd); }
-.klippkortprove { width: 100%; }
+/* ── Prislappen paa kortet ──────────────────────────────────────────
+   Forma er den norske prislappen: eit liggjande rektangel med ein
+   halvsirkel som bular ut paa kvar side. Diameteren er litt mindre enn
+   høgdi paa rektangelet, so buken stikk ut utan aa gjera lappen
+   rundvoren.
 
-/* Prisen stend på kortet, under klipperada. */
-.klippprislina {
-  display: flex; align-items: baseline; gap: var(--rom-3);
-  margin: 0;
-}
+   Sirklane er tvo pseudoelement i same fargen. Ingi ramma: ei ramma
+   hadde vorte tri strekar som møtest, og skøytane hadde synt.
 
-.klipppris {
+   Fargen er `--produkt` — den same som vengen paa kortkanten. Lappen
+   seier kva slag kort dette er, og kva det kostar, med ein og same
+   fargen. */
+.kortprislapp {
+  position: relative;
+  display: inline-block;
+  padding: .16rem .5rem;
+  background: var(--produkt);
+  color: var(--ark-djup);
   font-family: var(--skrift-tal);
-  font-stretch: var(--vidd-tittel);
   font-variant-numeric: tabular-nums;
-  font-size: 1.5rem;
+  font-size: .92rem;
+  line-height: 1.25;
   white-space: nowrap;
-  min-width: 7ch;
+  border-radius: 1px;
 }
 
-.klipppris-tom { color: var(--blekk-svakt); }
+.kortprislapp::before,
+.kortprislapp::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: .92em; height: .92em;
+  margin-top: -.46em;
+  border-radius: 50%;
+  background: var(--produkt);
+}
+.kortprislapp::before { left: -.46em; }
+.kortprislapp::after { right: -.46em; }
 
-.klippnote {
-  font-size: .88rem;
+/* Talet og lappen fylgjast aat; knappen stend for seg i hyrna. */
+.klippvenstre {
+  display: flex; align-items: baseline; gap: var(--rom-4);
+  flex-wrap: wrap; min-width: 0;
+}
+
+.kortprisnote {
+  margin: 0;
+  font-size: .84rem;
   color: var(--blekk-lys);
   font-variant-numeric: tabular-nums;
 }
 
-.klippkjop { align-self: start; }
+.klippval {
+  display: flex; flex-direction: column;
+  gap: var(--rom-4);
+  margin-block: var(--rom-5);
+  /* IKKJE `align-items: start`. Kortstabelen under er ein `.kortplass`
+     — `container-type: inline-size` — og ein tilhaldar som krympar til
+     innhaldet sitt er ein ring: han fall saman til ingen ting, og
+     kortet med honom. Tvo gonger.
+
+     Borni som *skal* vera smale seier det sjølve med `align-self`. */
+}
+
+.klippbrytar { display: flex; flex-direction: column; gap: var(--rom-2); }
+
+.klippbrytarnamn {
+  font-family: var(--skrift-yver);
+  font-size: .8rem; font-weight: 500;
+  font-stretch: var(--vidd-merkelapp);
+  letter-spacing: .09em; text-transform: uppercase;
+  color: var(--blekk-lys);
+}
+
+/* Kortet du kjøper. Same kortet som i lista — `.kort .klippekort-card`
+   ber alt forma — so her stend berre det som skil eit kort du *kann*
+   kjøpa frå eit du hev.
+
+   Han skiftar innhald, ikkje storleik: ti hol same kor stor pakka er,
+   og talet i taldskrift med tabularskritt. «3 750» og «10 000» tek same
+   plassen, so ingen ting flyttar seg når du byter val (§3). */
+
+/* ── Prislappen ─────────────────────────────────────────────────────
+   Kortet er ei vara, og ei vara ber prisen sin paa ein lapp. Han heng
+   under kortet av di kortet hev ei fast form (aspect-ratio) og alt ein
+   legg inni renn yver kanten.
+
+   Forma er ein lapp: spiss i den enden som heng, og eit hol i spissen.
+   `clip-path` skjer spissen; holet er eit element for seg, i fargen paa
+   arket, so det ser gjenom lappen. */
+
+
+
+
+

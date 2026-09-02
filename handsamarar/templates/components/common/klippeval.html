@@ -50,8 +50,18 @@
        Ti hol alltid, same kor stor pakka er: rekkja er ei form og ikkje
        ein maalar (models.HolPerKort). Difor skiftar ikkje kortet
        storleik når du byter val (§3). */}}
-  <div class="klippkortval" id="klippavlesnad" role="status" aria-live="polite">
-  <div class="kort klippekort-card klippkortprove">
+  {{/* Sagt fyre du trykkjer, ikkje i ei rute etterpå (§7). Difor stend
+       han her, millom valet og kortet — ikkje øvst på sida, langt frå
+       knappen han handlar um. */}}
+  <p class="merknad">{{t .Lang "klippekort.no_payment_yet"}}</p>
+
+  {{/* `klippekort-cards kortplass` — den same innpakkingi som
+       kortlista og verkstaden nyttar (pages/arket.html:371). Ikkje ei
+       eigi: `kortplass` gjev `container-type`, og kortet mæler seg i
+       `cqi` mot honom. Utan tilhaldar fell det attende på glaset utan
+       at noko seier ifrå, og då veks det ut or forma si. */}}
+  <div class="klippekort-cards kortplass" id="klippavlesnad" role="status" aria-live="polite">
+  <div class="kort klippekort-card">
     {{if .Finst}}
     <div class="klippehakka" aria-hidden="true">
       {{range $i := seq (holPerKort)}}<i class="klipphakk"></i>{{end}}
@@ -63,10 +73,15 @@
     </div>
 
     <div class="klipprad">
-      <p class="klipptal">
-        <b class="att">{{.Pakke.KlippCount}}</b>
-        <span>{{t .Lang "klippekort.klipp_ord"}}</span>
-      </p>
+      <div class="klippvenstre">
+        <p class="klipptal">
+          <b class="att">{{.Pakke.KlippCount}}</b>
+          <span>{{t .Lang "klippekort.klipp_ord"}}</span>
+        </p>
+        {{/* Prislappen stend paa kortet, attmed talet: det er varan som
+             kostar noko, og lappen høyrer paa varan. */}}
+        <span class="kortprislapp">{{kroner .Pakke.Price}}</span>
+      </div>
       <button type="button" class="btn klippkjop"
               hx-post="/api/klippekort/purchase?package_id={{.Pakke.ID}}"
               hx-confirm="{{tf .Lang "klippekort.confirm_buy" .Pakke.KlippCount .ValdSlag (kroner .Pakke.Price)}}"
@@ -74,13 +89,10 @@
     </div>
 
     </div>
-    {{/* Prisen stend *under* kortet og ikkje inni. Kortet hev ei fast
-         form — `aspect-ratio` etter e^½ (ARKET §9) — so alt ein legg
-         inni renn yver kanten. Det gjorde det. */}}
-    <p class="klippprislina">
-      <span class="klipppris">{{kroner .Pakke.Price}}</span>
-      <span class="klippnote">{{tf .Lang "klippekort.per_session" (kroner .Pakke.PricePerSession)}}</span>
-    </p>
+    {{/* Kva kvar gong kjem paa. Han stend under kortet av di kortet
+         hev ei fast form (aspect-ratio, ARKET §9) og ikkje toler meir
+         inni seg. */}}
+    <p class="kortprisnote">{{tf .Lang "klippekort.per_session" (kroner .Pakke.PricePerSession)}}</p>
     {{else}}
     <div class="klippehakka" aria-hidden="true">
       {{range $i := seq (holPerKort)}}<i class="klipphakk"></i>{{end}}
@@ -95,7 +107,7 @@
       <button type="button" class="btn klippkjop" disabled>{{t .Lang "klippekort.buy_short"}}</button>
     </div>
     </div>
-    <p class="klippprislina"><span class="klipppris klipppris-tom">—</span></p>
+    <p class="kortprisnote">—</p>
     {{end}}
   </div>
 
