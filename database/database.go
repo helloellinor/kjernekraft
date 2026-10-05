@@ -1628,7 +1628,7 @@ func (db *Database) AddUserMembership(userID int64, membershipID int64) error {
 	}
 
 	// Get membership details for start/end dates
-	membership, err := db.GetMembershipByID(membershipID)
+	membership, err := db.valbartMedlemskap(membershipID)
 	if err != nil {
 		return err
 	}
@@ -1675,7 +1675,7 @@ func (db *Database) ChangeUserMembership(userID int64, newMembershipID int64) er
 	}
 
 	// Get new membership details
-	newMembership, err := db.GetMembershipByID(newMembershipID)
+	newMembership, err := db.valbartMedlemskap(newMembershipID)
 	if err != nil {
 		return err
 	}
@@ -1725,14 +1725,14 @@ func (db *Database) RemoveUserMembership(userID int64) error {
 
 // GetMembershipByID gets a membership by its ID
 func (db *Database) GetMembershipByID(membershipID int64) (*models.Membership, error) {
-	query := `SELECT id, name, price, commitment_months, is_student_senior, is_special_offer, description, features, active 
+	query := `SELECT id, name, price, commitment_months, is_student_senior, is_special_offer, description, features, active, skjult
 	          FROM memberships WHERE id = ?`
 
 	var membership models.Membership
 	err := db.Conn.QueryRow(query, membershipID).Scan(
 		&membership.ID, &membership.Name, &membership.Price, &membership.CommitmentMonths,
 		&membership.IsStudentSenior, &membership.IsSpecialOffer, &membership.Description,
-		&membership.Features, &membership.Active,
+		&membership.Features, &membership.Active, &membership.Skjult,
 	)
 
 	if err != nil {
@@ -1740,6 +1740,25 @@ func (db *Database) GetMembershipByID(membershipID int64) (*models.Membership, e
 	}
 
 	return &membership, nil
+}
+
+// ErrSkjultMedlemskap is what you get for asking for a membership nobody
+// can pick. Black follows a permission (svartmedlem.go); a row in
+// user_memberships pointing at it would be free access that outlives the
+// permission. The list never shows it, but a list is not a lock: the id
+// is a form field, and anyone can post one.
+var ErrSkjultMedlemskap = errors.New("dette medlemskapet kann ikkje veljast")
+
+// valbartMedlemskap fetches a membership a user may hold a row for.
+func (db *Database) valbartMedlemskap(membershipID int64) (*models.Membership, error) {
+	m, err := db.GetMembershipByID(membershipID)
+	if err != nil {
+		return nil, err
+	}
+	if m.Skjult {
+		return nil, ErrSkjultMedlemskap
+	}
+	return m, nil
 }
 
 // KannByteMedlemskap checks if a user can change to a specific membership
@@ -1757,7 +1776,7 @@ func (db *Database) KannByteMedlemskap(userID int64, newMembershipID int64, nå 
 	}
 
 	// Get new membership details
-	newMembership, err := db.GetMembershipByID(newMembershipID)
+	newMembership, err := db.valbartMedlemskap(newMembershipID)
 	if err != nil {
 		return false, "Ugyldig nytt medlemskap"
 	}
