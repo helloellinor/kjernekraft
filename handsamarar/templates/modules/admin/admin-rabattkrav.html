@@ -8,7 +8,10 @@
     {{if .Rabattkrav}}
     {{/* Aatvaringi stend fyre knappane og ikkje etter (§7): ei
          godkjenning varer i tri år, og det er verdt aa vita fyre du
-         trykkjer og ikkje når det er gjort. */}}
+         trykkjer og ikkje når det er gjort. Han stend i ein `.notat` med
+         lista, som er det som segjer at han høyrer til henne og ikkje
+         til yverskrifti yver (ARKET §6). */}}
+    <div class="notat">
     <p class="merknad opplysing">{{tf .Lang "admin.rabatt_note" 3}}</p>
 
     <ul class="folk-liste" id="rabattkrav">
@@ -18,6 +21,7 @@
         </li>
         {{end}}
     </ul>
+    </div>
     {{else}}
     <p class="tomt">{{t .Lang "admin.rabatt_none"}}</p>
     {{end}}

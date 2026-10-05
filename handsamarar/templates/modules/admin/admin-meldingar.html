@@ -14,7 +14,11 @@
     <h2 class="section-title">{{t .Lang "admin.messages_title"}}</h2>
     {{if .Meldingar}}
     {{/* Klippet er alt lagt attende — det hender i avlysingi og ikkje
-         her. Knappen tek meldingi ut or fana; han rører ikkje timen. */}}
+         her. Knappen tek meldingi ut or fana; han rører ikkje timen.
+
+         `.notat` med lista under: merknaden handlar um knappen i kvar
+         rad, og det er innpakkingi som segjer det (ARKET §6). */}}
+    <div class="notat">
     <p class="merknad opplysing">{{t .Lang "admin.messages_note"}}</p>
 
     <ul class="folk-liste" id="meldingar">
@@ -24,6 +28,7 @@
         </li>
         {{end}}
     </ul>
+    </div>
     {{else}}
     {{/* Ei tom fana tyder «ingen ting ventar», ikkje «ingen ting hev
          hendt» — difor vert meldingane merkte som handsama og ikkje

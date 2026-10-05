@@ -52,7 +52,14 @@
        storleik når du byter val (§3). */}}
   {{/* Sagt fyre du trykkjer, ikkje i ei rute etterpå (§7). Difor stend
        han her, millom valet og kortet — ikkje øvst på sida, langt frå
-       knappen han handlar um. */}}
+       knappen han handlar um.
+
+       Og difor stend han i ein `.notat` saman med kortet: merknaden
+       handlar um kjøpsknappen, og `.notat` er det som segjer at dei
+       tvo er eitt. Utan honom stod han like langt fraa brytarane yver
+       som fraa kortet under, og daa høyrde han til ingen av dei
+       (ARKET §6). */}}
+  <div class="notat">
   <p class="merknad">{{t .Lang "klippekort.no_payment_yet"}}</p>
 
   {{/* `klippekort-cards kortplass` — den same innpakkingi som
@@ -80,9 +87,11 @@
         </p>
         {{/* Prislappen stend paa kortet, attmed talet: det er varan som
              kostar noko, og lappen høyrer paa varan. */}}
-        <span class="kortprislapp">
-          <b class="lapp-pris">{{kroner .Pakke.Price}}</b>
-          <span class="lapp-kvar">{{tf .Lang "klippekort.per_klipp_kort" (kronerTal .Pakke.PricePerSession)}}</span>
+        <span class="lappefeste">
+          <span class="kortprislapp">
+            <b class="lapp-pris">{{kroner .Pakke.Price}}</b>
+            <span class="lapp-kvar">{{tf .Lang "klippekort.per_klipp_kort" (kronerTal .Pakke.PricePerSession)}}</span>
+          </span>
         </span>
       </div>
       <button type="button" class="btn klippkjop"
@@ -107,6 +116,7 @@
     </div>
     </div>
     {{end}}
+  </div>
   </div>
 
   <p class="svar" id="kjopsvar" role="status"></p>

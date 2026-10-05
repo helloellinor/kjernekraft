@@ -263,6 +263,30 @@
         </div>
     </section>
 
+    <section class="verkstad-bolk" id="merknaden">
+        <h2 class="section-title">Merknaden</h2>
+        <p class="verkstad-regel">
+            Tvo slag, og skilnaden er fargen aaleine: raud strek der du
+            ikkje kann gjera det um att, husfarge der det berre er sant.
+            Eit tridje slag byter <code>--merknadsfarge</code> og ingen
+            ting anna.
+        </p>
+        <p class="verkstad-regel">
+            Romet segjer kven merknaden høyrer til. Han stend i ein
+            <code>.notat</code> med emnet sitt — <code>--rom-2</code>
+            inni, foreldret sitt gap utanfor — og daa les auga festet
+            utan at noko er skrive. Tri bolkar under: hjelp yver det ho
+            forklaarar, aatvaring yver knappen ho gjeld, og eit par som
+            høyrer uppyver. Merknaden aaleine, utan innpakking, stod
+            fyrr <b>41,1 px</b> fraa det yver og <b>46,2 px</b> fraa det
+            under — og høyrde daa til ingen av dei.
+        </p>
+        <div class="verkstad-par">
+            <div class="verkstad-prova" data-tema="ljos" data-theme="light">{{template "prov_merknaden" .}}</div>
+            <div class="verkstad-prova" data-tema="myrk" data-theme="dark">{{template "prov_merknaden" .}}</div>
+        </div>
+    </section>
+
     <section class="verkstad-bolk" id="merket">
         <h2 class="section-title">Merket</h2>
         <p class="verkstad-regel">
@@ -566,6 +590,35 @@
     <div class="kort no-klippekort">
         <p>Du hev ingen klippekort.</p>
         <a href="#tomrommet" class="btn-primary">Kjøp klippekort</a>
+    </div>
+</div>
+{{end}}
+
+{{/* Merknaden hev aldri stade i verkstaden. Difor saag ingen at dei tvo
+     slagi hadde nær like mykje luft yver seg som under, og aller minst
+     at tvo merknader paa rad stod lenger fraa kvarandre (66,7 px) enn
+     kvar av dei stod fraa emnet sitt. Tri bolkar her, av di det er tri
+     tilfelle: hjelp som peikar ned, aatvaring som peikar ned, og eit par
+     som peikar upp. */}}
+{{define "prov_merknaden"}}
+<div class="verkstad-stabel">
+    <div class="notat">
+        <p class="merknad opplysing">Vel slag og tal. Prisen kjem fram under.</p>
+        <div class="faner">
+            <button type="button" class="fane" aria-selected="true">Yoga</button>
+            <button type="button" class="fane" aria-selected="false">Klas</button>
+        </div>
+    </div>
+
+    <div class="notat">
+        <p class="merknad">Ingi betaling skjer no. Du fær kortet med ein gong.</p>
+        <p class="setning"><button type="button" class="btn">Kjøp</button></p>
+    </div>
+
+    <div class="notat">
+        <p class="setning"><input type="text" class="felt" value="37" aria-label="Vike"></p>
+        <p class="merknad">Aa segja upp gjeld med ein gong, og kann ikkje gjerast um att.</p>
+        <p class="merknad opplysing">Ei frysing er ei bøn studioet lyt godkjenna.</p>
     </div>
 </div>
 {{end}}

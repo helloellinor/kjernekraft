@@ -62,8 +62,14 @@
         {{/* Grunnen når han kjem. Gjeng det bra, svarar tenaren med
              HX-Refresh og sida kjem på nytt — gruppa skal standa i kvar
              person si rad *og* i veljaren på timeplanfana, og båe er
-             teikna av tenaren. */}}
-        <span id="gruppefeil" class="merknad" role="alert"></span>
+             teikna av tenaren.
+
+             `.svar gale` og ikkje `.merknad`: ein merknad er sagt *fyre*
+             trykket, og dette kjem etter. Han tok klassa for den raude
+             streken i margen, og fekk med henne eit romsystem laga for
+             noko heilt anna (ARKET §6). `.svar:empty::before` held lina
+             si høgd fyre ordi kjem, so ingen ting flyttar seg (§3). */}}
+        <span id="gruppefeil" class="svar gale" role="alert"></span>
     </p>
 
     {{/* The people list is its own section, and carries its title.

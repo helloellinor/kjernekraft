@@ -41,6 +41,33 @@
     0 1px 2px rgb(28 31 27 / .07),
     0 6px 14px -3px rgb(28 31 27 / .13);
 
+  /* ---- prislappen ----
+     Papiret i huset er kjølegraatt (--ark er #edeeea). Lappen er eit
+     ANNA papir: varm krem, den gule etikettrullen prispistolen et av.
+     Han skal kjennast som noko som er klistra paa kortet, ikkje som
+     eit felt malt i det, og det er varmen som seier det — ikkje eit
+     omriss, ikkje ein farge huset elles brukar.
+
+     Ingen produktfarge. §1 gjev kvar farge ei meining — turkis er
+     medlemskap, rosa er klippekort — og ein lapp som tok ein av deim
+     hadde sagt noko det ikkje er meint at han seier. Krem tyder
+     ingen ting anna enn papir, og det er heile poenget.
+
+     Blekket er lappen sitt eige, ikkje huset sitt: prispistolen slær
+     mest svart paa etiketten same kva rom han stend i. 13,4 : 1 mot
+     kremen. */
+  --l-lapp-papir: #f2e9d1;
+  --l-lapp-blekk: #23201a;
+
+  /* Skuggen under lappen. Han lyt vera drop-shadow og ikkje box-shadow:
+     `clip-path` skjer box-shadow bort saman med hyrna, medan `filter`
+     kjem etter klippet og fylgjer silhuetten. Difor tvo lag som i
+     --skugge-kort, men skrivne som filterfunksjonar, og utan spreiing —
+     drop-shadow hev ingen fjerde verdi. */
+  --l-skugge-lapp:
+    drop-shadow(0 1px 0.5px rgb(28 31 27 / .20))
+    drop-shadow(0 3px 5px rgb(28 31 27 / .16));
+
   /* ---- dark, once ----
      Flat values only. The derived tokens differ per theme (18 % against
      12 %) and so must be written in each block. */
@@ -73,6 +100,22 @@
     0 1px 2px rgb(0 0 0 / .45),
     0 6px 16px -3px rgb(0 0 0 / .55);
 
+  /* Lappen i det myrke. Papiret dimmar, blekket gjer det ikkje: ein
+     etikett ber fargen sin med seg inn i eit myrkt rom — det er den
+     same tanken som --svartkort, som er svart blekk i ljoset og folie
+     i myrkret fordi eit svartkort ikkje sluttar aa vera svart.
+
+     Kremen fell fraa L* 92 til L* 72. Det er endaa 7,6 : 1 mot
+     kortflata, so lappen lyser — han skal lysa, ein prislapp er det
+     ljosaste paa varan — men han er ikkje kvit, og ei kvit flate her
+     hadde stade som eit hol i sida. */
+  --m-lapp-papir: #b8b096;
+  --m-lapp-blekk: #1a1813;
+
+  --m-skugge-lapp:
+    drop-shadow(0 1px 0.5px rgb(0 0 0 / .55))
+    drop-shadow(0 3px 6px rgb(0 0 0 / .55));
+
   /* ---- the kinds of class ----
      Four kinds, four colours. They used to borrow var(--klas),
      var(--tuneup) and var(--togu) through the map below. Same values,
@@ -93,6 +136,15 @@
   --m-slag-yoga:     #2fd6c6;
   --m-slag-pilates:  #b085f5;
   --m-slag-reformer: #ff5fa8;
+
+  /* ---- forma paa prislappen ----
+     Her av same grunn som `--merke-maske`: det er ei fil, ikkje ein
+     farge, og det er *denne* studioen sin lapp. Vegen er den same som
+     stod i `clip-path` fyrr, berre lagd i eit SVG med viewBox, so han
+     strekkjer seg med boksen i staden for aa stande fast i piksel.
+     Kvitt fyll: ei maske vert lesi anten som alfa eller som ljosstyrke,
+     og kvitt er synleg i baae lesingane. Svart var det ikkje. */
+  --lapp-form: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 48' preserveAspectRatio='none'%3E%3Cpath d='M7.7 0H96.3C96.3 12 104 12 104 24S96.3 36 96.3 48H7.7C7.7 36 0 36 0 24S7.7 12 7.7 0Z' fill='%23fff'/%3E%3C/svg%3E");
 
   /* ---- the mark ----
      The file, not the shape. 65-merket.css masks it and takes its

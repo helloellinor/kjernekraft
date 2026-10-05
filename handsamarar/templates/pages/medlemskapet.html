@@ -71,6 +71,13 @@
            er, kven det høyrer til, um det gjeld, og kva det kostar.
            Vengen og ljoset seier stoda i tvo kanalar (§1) — forma i
            vengen, gløden i lampa — so rada les seg ogso i graatt. */}}
+      {{/* Kortet og merknadene um knappane paa det stend i ein `.notat`.
+           Knappane sit inni kortet, so merknadene høyrer *uppyver*, og
+           `.notat` er det einaste som segjer det: elles stod dei like
+           langt fraa kortet som fraa svaret under (ARKET §6). Tvo
+           merknader er ikkje tvo ting — dei stend `--rom-2` fraa
+           kvarandre, som resten av bolken. */}}
+      <div class="notat">
       {{template "medlemskort" (dict
         "Medlemskap" .Noverande "Namn" .NoverandeNamn "UserName" .UserName
         "Lang" .Lang "MedlemSidan" .MedlemSidan
@@ -89,6 +96,7 @@
         {{if .KannSeiaUpp}}
         <p class="merknad">{{tf .Lang "medlemskapet.cancel_note" (norskDatoÅr .Noverande.RenewalDate)}}</p>
         {{end}}
+      </div>
 
         <p class="svar" id="medlemssvar" role="status"></p>
       {{else}}
