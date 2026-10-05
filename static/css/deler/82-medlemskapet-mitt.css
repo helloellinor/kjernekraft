@@ -21,15 +21,31 @@
    er berre éi. Her finst inga hovudhandling — kva du byter til, er ditt
    val og ikkje vårt. Ein fylt knapp på éi av radene hadde vore ei
    tilråding skriven med form i staden for ord. */
-.bytehovud { color: var(--blekk-lys); margin: 0 0 var(--rom-5); max-width: 60ch; }
+/* Ingen margin på hovudet eller svaret: dei stend i `.bolk`, ei
+   fleksispalte, og der legg ein margin seg attåt gapet (ARKET §6). Dei
+   tvo marginane gav 131 px frå leidingi ned til fyrste rada. */
+.bytehovud { color: var(--blekk-lys); margin: 0; max-width: 60ch; }
 .bytehovud strong { color: var(--blekk); font-weight: 500; }
+.bytehovud + .svar { margin: 0; }
 
-.byterad {
-  display: grid; gap: var(--rom-4); align-items: baseline;
+/* Spaltone høyrer til lista og ikkje til rada. Kvar rad var sitt eige
+   rutenett med `auto` for prisen, so «0 kr/md» og «1040 kr/md» gav kvar
+   si spaltebreidd, og korkje prisane eller setningane stod under
+   kvarandre. No set lista spaltone éin gong, og radene låner dei med
+   `subgrid` — `auto` vert då den breidaste prisen i heile lista. */
+.byteliste {
+  display: grid; column-gap: var(--rom-4);
   grid-template-columns: minmax(9rem, 1.1fr) auto minmax(12rem, 1.4fr) auto;
+}
+.byterad {
+  display: grid; grid-column: 1 / -1; grid-template-columns: subgrid;
+  align-items: baseline;
   padding: var(--rom-4) 0;
   border-top: 1px solid var(--haarlina);
 }
+/* Tal stend etter siste sifferet, og handlingi etter høgre kant. */
+.bytepris { text-align: right; }
+.byterad form, .byterad .byteveg { justify-self: end; }
 .byterad:last-of-type { border-bottom: 1px solid var(--haarlina); }
 .byterad form { margin: 0; }
 
@@ -76,6 +92,7 @@ a.byteveg { white-space: nowrap; }
 
      Namnet og setningi bryt fritt; prisen og knappen gjer det ikkje, og
      dei treng det ikkje — dei stend aaleine paa kvar si lina. */
+  .byteliste { grid-template-columns: minmax(0, 1fr); }
   .byterad {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--rom-2);

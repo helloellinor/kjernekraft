@@ -94,7 +94,7 @@
   font-stretch: var(--vidd-yver); font-weight: 500;
   margin: 0 0 var(--rom-2);
 }
-.package-description, .charge-date { color: var(--blekk-lys); font-size: .92rem; }
+.package-description { color: var(--blekk-lys); font-size: .92rem; }
 
 .package-price, .price {
   font-family: var(--skrift-tal);
@@ -217,6 +217,9 @@
 /* ---- detaljrader ---- */
 .detail-row {
   display: flex; justify-content: space-between; gap: var(--rom-4);
+  /* Grunnlina, ikkje toppen: merkelappen og verdet hev kvar si skrift og
+     kvar sin storleik, og toppstilte stod dei tri pikslar skeivt. */
+  align-items: baseline;
   padding: var(--rom-2) 0;
   border-bottom: 1px solid var(--haarlina);
 }

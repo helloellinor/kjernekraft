@@ -144,6 +144,7 @@
            medlemskapsfana, som er der det nye medlemskapet stend. */}}
       <p class="svar" id="bytesvar" role="status"></p>
 
+      <div class="byteliste">
       {{range .SwitchOptions}}
       <div class="byterad{{if .Disabled}} stengd{{end}}">
         <span class="bytenamn">{{.Name}}</span>
@@ -177,6 +178,7 @@
         {{end}}
       </div>
       {{end}}
+      </div>
 
     </div>
     {{end}}

@@ -3,11 +3,10 @@
 {{if .HasCharges}}
 <div class="charges-list kortplass">
     {{range .Charges}}
-    {{/* Summen fyrst, so kortet, so kva det var for.
-         Det stod motsett fyrr — «10 klipp Gruppetimer Sal», so datoen,
-         so kortet, og til slutt tale. Men når ein ser gjenom
-         belastningarne sine er det summen ein leitar etter; teksti
-         segjer berre kva han var for. */}}
+    {{/* Summen fyrst, so kva det var for. Når ein ser gjenom
+         belastningane sine er det summen ein leitar etter; teksti segjer
+         berre kva han var for. Dagen, stoda og kortet det gjekk på
+         stend på lina under (76-briefing.css). */}}
     {{/* Ei feila belastning ber aatvaringi på *talet* og ordet — same
          regelen som klippekortet som gjeng ut (§1): aldri på vengen,
          aldri på heile kortet. Summen er pengar som ikkje gjekk, og
@@ -15,7 +14,6 @@
     <div class="charge-item{{if eq .Status "failed"}} status-failed{{end}}">
         <p class="charge-line">
             <b class="charge-amount">{{kroner .Amount}}</b>,
-            <span class="charge-card">{{if and .PaymentMethodBrand .PaymentMethodLast4}}{{.PaymentMethodBrand | title}} ••{{.PaymentMethodLast4}}{{else}}{{t $.Lang "charges.payment_method_removed"}}{{end}}</span>,
             <span class="charge-what">{{.Description}}</span>.
         </p>
         <p class="charge-meta">
@@ -26,6 +24,7 @@
             {{/* Grunnen stend i klartekst attmed ordet (§7): «Mislukka»
                  aaleine let folk gissa, og dei gissar på seg sjølve. */}}
             {{if .FailureReason}}<span class="charge-failure">{{.FailureReason}}</span>{{end}}
+            <span class="charge-card">{{if and .PaymentMethodBrand .PaymentMethodLast4}}{{.PaymentMethodBrand | title}} ••{{.PaymentMethodLast4}}{{else}}{{t $.Lang "charges.payment_method_removed"}}{{end}}</span>
         </p>
     </div>
     {{end}}

@@ -84,7 +84,17 @@
   font-family: var(--skrift-tal); font-size: var(--kort-ord); font-weight: 400;
   color: var(--blekk);
 }
-.charge-card { font-family: var(--skrift-tal); font-size: var(--kort-verd); }
+/* Betalingskortet stend i enden av den andre lina, ikkje midt i den
+   fyrste. Der stod det i ei tridje skrift millom summen og teksti, og
+   lina hadde tri røyster. No hev kvar line éi: summen og kva han var for
+   øvst, og under det alt som er *um* betalingi — dagen, stoda, kortet —
+   i merkelappsteget. `margin-left: auto` set det til høgre, der kvart
+   kort i huset ber det som er um kortet og ikkje i det (ARKET §9).
+
+   Datoen bar eigen storleik og farge (.92rem, `--blekk-lys`, saman med
+   `.package-description` i 10-kortet.css) og stod difor større og
+   myrkare enn stoda attmed seg. Han arvar lina si no. */
+.charge-card { margin-left: auto; font-family: var(--skrift-tal); }
 .charge-what { color: var(--blekk); }
 .charge-meta {
   margin: 0; display: flex; flex-wrap: wrap; gap: calc(.75 * var(--kortgrunn));
