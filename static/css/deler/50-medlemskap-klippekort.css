@@ -665,8 +665,8 @@
   display: flex; flex-direction: column;
   gap: var(--rom-4);
   /* Ingi `margin-block` her. Foreldret set romet kring bolken (§6), og
-     her la ho seg attaat `.bolk` sitt gap og skuva kortstabelen fraa
-     merknaden som handlar um kjøpsknappen paa honom. */
+     her la ho seg attåt `.bolk` sitt gap og skuva kortstabelen frå
+     merknaden som handlar um kjøpsknappen på honom. */
   /* IKKJE `align-items: start`. Kortstabelen under er ein `.kortplass`
      — `container-type: inline-size` — og ein tilhaldar som krympar til
      innhaldet sitt er ein ring: han fall saman til ingen ting, og
@@ -700,139 +700,98 @@
    og talet i taldskrift med tabularskritt. «3 750» og «10 000» tek same
    plassen, so ingen ting flyttar seg når du byter val (§3). */
 
-/* ── Prislappen paa kortet ──────────────────────────────────────────
-   Forma er den norske prislappen: papirlappen prispistolen skyt paa
-   varan. Eit liggjande rektangel med ein grunn buk paa kvar av dei
-   stutte sidone.
+/* ── Prislappen på kortet ───────────────────────────────────────────
+   Forma er den norske prislappen: papirlappen prispistolen skyt på
+   varan. Eit liggjande rektangel med ein grunn buk på kvar av dei
+   stutte sidone, i éi utlina.
 
-   No er han **maalt** og ikkje gjeta. Forbiletet er ein 22 × 12-lapp,
-   291 × 161 px i biletet, og av det kjem baade tvo tali under:
+   Bukdjupni og bogen er målte på eit bilete av ein lapp (291 × 161 px),
+   ikkje gjetne: buken tek 26 av 161 i hogd, og i kvartshogdi stend
+   utlina 54 % ute — ein S, flat ved hyrna, bratt på midten, flat i det
+   ytste punktet. Tvo kubiske kurvor gjev 50 %; ein sirkelboge gjev 23 %
+   og er ei onnor form. Sidehøvet er *ikkje* forbiletet sitt: boksen er
+   104 : 48, forbiletet 291 : 161.
 
-     Buken er grunn.  Kroppen er 237 av 291 — buken tek 26 px av 161 i
-     hogd, knapt ein sjettepart. Fyrre utkastet hadde 24 av 48, helvti
-     av hogdi, og daa er det ingen lapp lenger: det er ei snelle. Buken
-     skal ana seg, ikkje bera forma.
+   Vegen ligg i ei SVG-maske med `viewBox` og ikkje i `clip-path:
+   path()`: ein veg i piksel på ein boks i rem skil lag med boksen når
+   rotskrifti veks (ARKET §2). Kva som gjekk gale på vegen hit, stend i
+   docs/KOMPONENTAR.md.
 
-     Bogen er ein S.  I kvartshogdi stend utlina 54 % ute paa
-     forbiletet. Ein sirkelboge gjenom dei same endepunkti hadde stade
-     23 % ute der — det er ei onnor form, ikkje ein finare variant av
-     same. Tvo kubiske kurvor med kontrollpunkti loddrett i baae endane
-     gjev 50 %, og heile utlina innanfor ein piksel av forbiletet.
-     Difor `C` no, og `A` fyrr.
-
-   Flat ved hyrna, bratt paa midten, flat i det ytste punktet — det er
-   det ein S er, og det er difor hyrna vert eit hyrne av seg sjølv. Dei
-   tvo flate aattandepartane som stod der fyrr, gjer kurva no.
-
-   Éi utlina og ikkje tvo pseudoelement: tvo bular attmed eit rektangel
-   gjev fire harde møte. Ein veg gjev ei lina.
-
-   **Vegen ligg i ei maske og ikkje i `clip-path: path()`, og det er
-   ein retting.** `path()` reknar i faste piksel. Boksen stod i `rem`.
-   Huset skalerer rotskrifti med `--maalestokk` (1,284 yver 48em, 1
-   under), so paa ein brei skjerm vart boksen 6,5 rem = 133,5 px medan
-   forma heldt seg paa 104: teksti midtstilte seg i 133,5 og lappen
-   slutta ved 104, og «500/klipp» vart skori av paa hogre sida. Det var
-   ikkje sett paa smal skjerm, der dei tvo tali er like. Fyrre utgaava
-   hadde same feilen med 8,75 rem mot 140 px.
-
-   Ei SVG-maske med `viewBox` strekkjer seg med boksen. Daa *kann*
-   ikkje forma og boksen skilja lag — korkje paa ein brei skjerm, eller
-   naar nokon set upp skriftstorleiken i nettlesaren. Regelen som fall
-   ut av det: ein veg i piksel og ein boks i rem er ein feil som ventar
-   paa ein brei skjerm.
-
-   Teksti skalerer med same rot, so tilhøvet millom blekk og papir
-   stend fast: «500/klipp» tek 52 av 89 px i kroppen ved rot 16, og
-   67 av 111 ved rot 20,5. Same lappen, tvo storleikar.
-
-   Papiret, blekket og skuggen stend lenger nede, kvar paa sin stad:
-   fargane i 00-palett.css, skuggen paa `.lappefeste` under lappen her.
-   Produktfargen ligg i vengen paa kortkanten; lappen treng honom ikkje
-   ein gong til — og skal ikkje ha honom (§1). */
+   Fargane stend i 00-palett.css, skuggen på `.lappefeste` under. Lappen
+   ber ingen produktfarge (§1). */
 .kortprislapp {
-  --lapp-b: 6.5rem;    /* 104 px — 104 : 48 er 26 : 12, lappemaalet */
-  --lapp-h: 3rem;      /*  48 px */
+  --lapp-b: 6.5rem;      /* 104 px ved rot 16 */
+  --lapp-h: 3rem;        /*  48 px */
+  --lapp-lyft: .1875em;  /*   3 px — sjå `padding-bottom` under */
 
   display: flex; flex-direction: column;
   align-items: center; justify-content: center;
   gap: 0;
   width: var(--lapp-b); height: var(--lapp-h);
   flex: none;
-  /* Midtstilt paa blekket. Boksane er midtstilte av `justify-content`,
+  /* Midtstilt på blekket. Boksane er midtstilte av `justify-content`,
      men ein tekstboks er ikkje blekk: linehogdi legg luft yver
      versalhogdi og «375/klipp» heng med tvo p-ar under grunnlina, so
-     blokka *ser* skeiv ut naar boksen er rett. Lyftet er maalt og
+     blokka *ser* skeiv ut når boksen er rett. Lyftet er målt og
      ikkje gjeta: fyrste og siste svarte piksel mot fyrste og siste
      piksel av papiret, i eit bilete dregi upp seks gonger. Utan lyft
-     laag blokka 1,5 px for lagt; tri piksel botnfôr flyttar henne
-     1,5 px upp, og daa er lufti yver blekket 11,17 px og under det
+     låg blokka 1,5 px for lagt; tri piksel botnfôr flyttar henne
+     1,5 px upp, og då er lufti yver blekket 11,17 px og under det
      11,17 px. Skrive i `em` og ikkje i px: skeivheiti er ein brøk av
      skrifti, so ho veks med henne. .1875em er 3 px ved rot 16. */
-  padding-bottom: var(--lapp-lyft, .1875em);
-  /* Papir, ikkje plast — og eit anna papir enn huset sitt. `--ark-djup`
-     var rett soge (djupaste arket i huset), men det er endaa arket i
-     huset: same kjølegraa, berre eit steg ned. `--lapp-papir` er varm
-     krem, etikettrullen, og varmen er det einaste som trengst for aa
-     seia at dette er noko som er klistra paa kortet og ikkje eit felt
-     som er maala i det. Fargane stend i 00-palett.css (§1).
-
-     Blekket er lappen sitt eige og ikkje huset sitt: prispistolen slær
-     mest svart paa etiketten same kva rom han stend i. */
+  padding-bottom: var(--lapp-lyft);
+  /* Papir, ikkje plast — og eit anna papir enn huset sitt: varm krem,
+     etikettrullen, og blekket er lappen sitt eige. Varmen er det som
+     segjer at han er klistra på kortet og ikkje måla i det. Fargane og
+     grunngjevingi stend i 00-palett.css (§1). */
   background: var(--lapp-papir);
   color: var(--lapp-blekk);
   text-align: center;
 
-  /* Klistra paa, ikkje sett ned. Ein grad og eit halvt mot klokka:
-     nok til at handi ein sette honom paa med er synleg, for lite til at
-     nokon ser paa det som ei skeivheit. Vridingi stend her og skuggen
-     paa `.lappefeste` utanpaa, so lyset kjem rett ovanfraa endaa lappen
+  /* Klistra på, ikkje sett ned. Ein grad og eit halvt mot klokka:
+     nok til at handi ein sette honom på med er synleg, for lite til at
+     nokon ser på det som ei skeivheit. Vridingi stend her og skuggen
+     på `.lappefeste` utanpå, so lyset kjem rett ovanfrå endå lappen
      ligg skakt — sola snur seg ikkje med lappen (§2). */
   transform: rotate(-1.5deg);
 
-  /* Vegen ligg i `--lapp-form` (00-palett.css) i eit rutenett paa
-     104 × 48: kroppen gjeng fraa x=7,7 til x=96,3, buken bular ut til
-     x=0 og x=104, og 7,7 av 48 er same tilhøvet som 26 av 161 paa
+  /* Vegen ligg i `--lapp-form` (00-palett.css) i eit rutenett på
+     104 × 48: kroppen gjeng frå x=7,7 til x=96,3, buken bular ut til
+     x=0 og x=104, og 7,7 av 48 er same tilhøvet som 26 av 161 på
      forbiletet. `viewBox` gjer tali til brøkar, so dei fylgjer boksen.
 
      Kvar buk er tvo speglvende kurvor som møtest i det ytste punktet.
      Kontrollpunkti stend loddrett yver kvarandre i hyrna (same x som
      hyrna) og loddrett i det ytste punktet (same x som kanten), so
-     utlina gjeng loddrett baae stadene: skarpt hyrne mot den flate
-     sida, jamn topp paa buken.
+     utlina gjeng loddrett båe stadene: skarpt hyrne mot den flate
+     sida, jamn topp på buken.
 
      `-webkit-mask` fyrst for eldre Safari; dei nyare tek den ustytta. */
   -webkit-mask: var(--lapp-form) center / 100% 100% no-repeat;
   mask: var(--lapp-form) center / 100% 100% no-repeat;
 }
 
-/* Feste: det einaste dette elementet gjer, er aa kasta skuggen.
-
-   Han lyt liggja utanpaa og ikkje paa lappen sjølv, og det er ikkje
-   smak. CSS legg filter *fyre* klipp og maske: eit `drop-shadow` paa
-   same elementet som forma vert skore burt med hyrna, og daa ser du
-   ingen skugge i det heile. Maalt i nettlesaren, ikkje lese i ein
-   spesifikasjon: tvo like lappar, filteret paa lappen og filteret paa
-   forelderen, og berre den andre hadde skugge.
-
-   Paa forelderen fylgjer skuggen silhuetten — og han vert rekna etter
-   at lappen er vriden, so ljoset kjem rett ovanfraa. */
+/* Feste: det einaste dette elementet gjer, er å kasta skuggen. CSS legg
+   filter *fyre* klipp og maske, so eit `drop-shadow` på lappen sjølv
+   vert skore burt med hyrna (målt; ARKET §2). På forelderen fylgjer
+   skuggen silhuetten, og han vert rekna etter at lappen er vriden, so
+   ljoset kjem rett ovanfrå. */
 .lappefeste {
   display: flex;
   flex: none;
-  /* Tvo lag, som §2 krev av alt som ligg *paa* arket: eit tett under
+  /* Tvo lag, som §2 krev av alt som ligg *på* arket: eit tett under
      kanten som teiknar honom, og eit mjukt som ber resten. Skriv som
      drop-shadow og ikkje box-shadow, difor eige token og ikkje
      --skugge-kort. */
   filter: var(--skugge-lapp);
 }
 
-/* Prenta, ikkje sett. Ein prispistol slær blekket paa etiketten, og
+/* Prenta, ikkje sett. Ein prispistol slær blekket på etiketten, og
    trykket er stort, tungt og litt utflytande. Ubuntu Mono ligg berre i
    éi vekt i huset (`UbuntuMono-R.woff2`), so 700 her er nettlesaren si
    eigi feite — og det er nettopp den smurde kanten eit slag gjev.
    Difor stend det 700 og ikkje 500: 500 gjorde ingen ting, av di det
-   ikkje finst nokor 500 aa henta. */
+   ikkje finst nokor 500 å henta. */
 .lapp-pris {
   font-family: var(--skrift-tal);
   font-variant-numeric: tabular-nums;
@@ -847,12 +806,12 @@
   font-variant-numeric: tabular-nums;
   font-size: .72rem;
   line-height: 1.15;
-  /* Lappen sitt veike blekk, ikkje huset sitt: `--blekk-lys` er maalt
-     mot huset sitt ark og vert kaldt paa kremen. */
+  /* Lappen sitt veike blekk, ikkje huset sitt: `--blekk-lys` er målt
+     mot huset sitt ark og vert kaldt på kremen. */
   color: var(--lapp-blekk-lys);
   white-space: nowrap;
-  /* Midtstillingi stend paa .kortprislapp og vert maalt paa blekket,
-     ikkje paa boksane: sjaa `--lapp-lyft` der. Her stend ingi margin. */
+  /* Midtstillingi stend på .kortprislapp og vert målt på blekket,
+     ikkje på boksane: sjå `--lapp-lyft` der. Her stend ingi margin. */
 }
 
 /* Talet og lappen fylgjast aat; knappen stend for seg i hyrna. */

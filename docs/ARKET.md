@@ -216,8 +216,10 @@ Anything that is an *object* catches light, always from above:
 | price tag | paper stuck on paper, one leaf up | `--skugge-lapp` |
 | dropdown, dialog | floats above the page | `--skugge-flytande` |
 
-`--skugge-lapp` is `--skugge-kort` written as two `drop-shadow()` filters
-instead of two box-shadows, and it exists for one reason: the price tag is cut
+`--skugge-lapp` is the same two-layer recipe as `--skugge-kort` — a tight
+layer and a soft one — written as two `drop-shadow()` filters instead of two
+box-shadows. The values are its own (a `drop-shadow` takes no spread), and it
+exists for one reason: the price tag is cut
 to shape with a mask, CSS applies `filter` *before* clipping and masking, and a
 box-shadow is drawn on the uncut box. So a shadow on the tag itself is cut away
 with the corners and never appears. The filter goes on a wrapper
@@ -524,15 +526,15 @@ per-element margins.
 
 ### Ein merknad høyrer til éin ting, og romet segjer kven (added 2026-09-02)
 
-Ein merknad — hjelp, aatvaring, eller kva tridje slag som kjem — er ikkje eit
-avsnitt millom tvo ting. Han er festa til **éin** ting: feltet han forklaarar,
-knappen han aatvarar mot, lista han tek atterhald um. Og auga les det festet av
-romet aaleine, av di lova yver seier at romet utanfor ein ting er større enn
+Ein merknad — hjelp, åtvaring, eller kva tridje slag som kjem — er ikkje eit
+avsnitt millom tvo ting. Han er festa til **éin** ting: feltet han forklårar,
+knappen han åtvarar mot, lista han tek atterhald um. Og auga les det festet av
+romet åleine, av di lova yver seier at romet utanfor ein ting er større enn
 romet inni honom.
 
 **Difor stend merknaden og emnet hans i ein `.notat`** — ei fleksispalte med
 `gap: var(--rom-2)` og ingen margin. Paret er tingen; gapet foreldret set fell
-utanfor det. Daa er romet utanfor alltid større enn romet inni, og merknaden
+utanfor det. Då er romet utanfor alltid større enn romet inni, og merknaden
 treng ikkje vita kvar han stend. Retningi er ikkje ei klassa, ho er kva du
 pakkar inn saman med honom:
 
@@ -544,7 +546,7 @@ pakkar inn saman med honom:
    han gjeld knappen under                  han gjeld lista yver
 ```
 
-Det gjekk gale her, og det gjekk gale i tri lag paa ein gong (maalt 2026-09-02,
+Det gjekk gale her, og det gjekk gale i tri lag på ein gong (målt 2026-09-02,
 rot-skrift 20,5 px):
 
 | Kva | Yver | Under | Tilhøve |
@@ -556,23 +558,23 @@ rot-skrift 20,5 px):
 
 1. **Merknaden bar sin eigen margin** — `--rom-4` yver og `--rom-5` under. Eitt
    einaste stig skil dei, og eitt stig les ingen som ei retning. Verre: han bar
-   honom paa alle sidor, og komponenten veit ikkje kvar han stend (lova yver).
-2. **Foreldret la sitt eige rom oppaa.** `.bolk` er ei fleksispalte med
+   honom på alle sidor, og komponenten veit ikkje kvar han stend (lova yver).
+2. **Foreldret la sitt eige rom oppå.** `.bolk` er ei fleksispalte med
    `gap: var(--rom-4)`, og **eit `gap` fell ikkje saman med ein margin — det
-   legg seg attaat.** So dei 20,5 pikslane kom paa baae sidor og tynte det eine
-   stiget ned til tolv prosent. Tvo romsystem paa same staden er nettupp det
-   §6 er skriven for aa stogga.
+   legg seg attåt.** So dei 20,5 pikslane kom på båe sidor og tynte det eine
+   stiget ned til tolv prosent. Tvo romsystem på same staden er nettupp det
+   §6 er skriven for å stogga.
 3. **Grunngjevingi i stilarket var sjølve feilen.** Det stod: «The note belongs
    to both — it explains what is above it and warns about what is below — so it
-   needs room at both edges.» Ein merknad som høyrer til baae høyrer til ingen.
-   Han skal svara paa spursmaalet, ikkje sleppa det.
+   needs room at both edges.» Ein merknad som høyrer til båe høyrer til ingen.
+   Han skal svara på spursmålet, ikkje sleppa det.
 
-Verst stod tvo merknader etter kvarandre: maalt **66,7 px** millom dei tvo, meir
-enn kvar av dei hadde til emnet sitt. Ei aatvaring og ei upplysing um det same
-las som tri lause ting. No stend dei `--rom-2` = 10,3 px fraa kvarandre, av di
+Verst stod tvo merknader etter kvarandre: målt **66,7 px** millom dei tvo, meir
+enn kvar av dei hadde til emnet sitt. Ei åtvaring og ei upplysing um det same
+las som tri lause ting. No stend dei `--rom-2` = 10,3 px frå kvarandre, av di
 tvo merknader um det same er inni den same `.notat`-en.
 
-Maalt etter (same sida, same rot-skrift):
+Målt etter (same sida, same rot-skrift):
 
 | Kvar | Utanfor | Inni | Tilhøve |
 |---|---|---|---|
@@ -581,28 +583,29 @@ Maalt etter (same sida, same rot-skrift):
 | `h2` → `.notat` → `.svar` (`.content-section`, flyt) | 20,5 px | 10,3 px | 2 : 1 |
 | verkstaden (`.verkstad-stabel`) | 20,5 px | 10,3 px | 2 : 1 |
 
-**Tvo ting fylgde med, og baae var det same feilen.** `.klippval` bar ein
-`margin-block: var(--rom-5)` som la seg attaat `.bolk` sitt gap og skuva kortet
-fraa merknaden um kjøpsknappen paa det. Og `.notat` maatte sjølv setjast til
+**Tvo ting fylgde med, og båe var det same feilen.** `.klippval` bar ein
+`margin-block: var(--rom-5)` som la seg attåt `.bolk` sitt gap og skuva kortet
+frå merknaden um kjøpsknappen på det. Og `.notat` måtte sjølv setjast til
 `margin: 0`, av di `:where(h2, h3, h4) + *` gjev yverskrifti si eigi luft — som
-i flyt forsvinn i samanfallet, men i ei fleksispalte kjem attaat gapet: 56,5 px
+i flyt forsvinn i samanfallet, men i ei fleksispalte kjem attåt gapet: 56,5 px
 der bolken seier 41,1. Det er den same regelen tri gonger: **i ei fleksispalte
 er kvar margin additiv, so ingen komponent kann segja noko um romet kring seg.**
 
-**Ein merknad utanfor ein `.notat` er ein floor og ikkje ei løysing.** Han fell
-attende paa `--rom-6` yver og `--rom-2` under — nedyver, av di §7 seier at ei
-aatvaring skal koma fyre trykket. Éin stad i huset lever paa det floret:
-`.utanseriehint` i `admin-class-management.html`, der emnet er heile steget
-under og innpakkingi laut ha straddla ei `{{if}}`-grein.
+**Merknaden ber ingen margin, korkje i ein `.notat` eller utanfor.** Éin stad
+i huset stend han utan innpakking: `.utanseriehint` i
+`admin-class-management.html`, der emnet er heile steget under og merknaden
+stend i ei `{{if}}`-grein som sluttar fyre det steget tek til. Den klassa ber
+romet sitt sjølv (`74-timeseriar.css`) — `--rom-6` yver og `--rom-2` under, so
+ho peikar nedyver. Unnataket bur hjå unnataket og ikkje i komponenten.
 
 **Eit tridje slag arvar alt dette.** Eit nytt slag merknad byter
 `--merknadsfarge` og ingen ting anna. Det tek ikkje med seg eigne margar, det
 stend i ein `.notat` som dei tvo hine, og fargen er den einaste skilnaden.
-Sjaa `docs/KOMPONENTAR.md`.
+Sjå `docs/KOMPONENTAR.md`.
 
 **Og han er teikna i `/arket` no.** `.merknad` hadde aldri stade i verkstaden,
-og det er difor ingen saag dette: dei tvo utgaavone ved sida av kvarandre, og
-tvo merknader stabla, er den einaste maaten det syner seg paa. Same lærdomen
+og det er difor ingen såg dette: dei tvo utgåvone ved sida av kvarandre, og
+tvo merknader stabla, er den einaste måten det syner seg på. Same lærdomen
 som `.sok` (§9).
 
 ### A box cannot query its own width (added 2026-08-28)

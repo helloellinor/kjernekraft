@@ -71,25 +71,22 @@
            er, kven det høyrer til, um det gjeld, og kva det kostar.
            Vengen og ljoset seier stoda i tvo kanalar (§1) — forma i
            vengen, gløden i lampa — so rada les seg ogso i graatt. */}}
-      {{/* Kortet og merknadene um knappane paa det stend i ein `.notat`.
-           Knappane sit inni kortet, so merknadene høyrer *uppyver*, og
-           `.notat` er det einaste som segjer det: elles stod dei like
-           langt fraa kortet som fraa svaret under (ARKET §6). Tvo
-           merknader er ikkje tvo ting — dei stend `--rom-2` fraa
-           kvarandre, som resten av bolken. */}}
+      {{/* Kortet og merknadene um knappane på det stend i ein `.notat`.
+           Knappane sit inni kortet, so merknadene gjeld det *yver* seg
+           (ARKET §6). */}}
       <div class="notat">
-      {{template "medlemskort" (dict
-        "Medlemskap" .Noverande "Namn" .NoverandeNamn "UserName" .UserName
-        "Lang" .Lang "MedlemSidan" .MedlemSidan
-        "Handlingar" true "KannSeiaUpp" .KannSeiaUpp)}}
+        {{template "medlemskort" (dict
+          "Medlemskap" .Noverande "Namn" .NoverandeNamn "UserName" .UserName
+          "Lang" .Lang "MedlemSidan" .MedlemSidan
+          "Handlingar" true "KannSeiaUpp" .KannSeiaUpp)}}
 
-      {{/* Kva som hender, sagt fyre du trykkjer. Det stod i ein
-             `confirm()` fyrr — ei rute som spring upp *etter* trykket og
-             spør «Sei opp?», som er knappen sitt eige ord med eit
-             spursmaalsteikn attaat. Ho fortalde deg ingen ting du ikkje
-             alt visste, og det ho *skulde* sagt — at frysing er ei bøn
-             studioet lyt godkjenna, og at ei uppseiing gjeld med ein
-             gong — stod ingen stad (§7). */}}
+        {{/* Kva som hender, sagt fyre du trykkjer. Det stod i ein
+               `confirm()` fyrr — ei rute som spring upp *etter* trykket og
+               spør «Sei opp?», som er knappen sitt eige ord med eit
+               spursmålsteikn attåt. Ho fortalde deg ingen ting du ikkje
+               alt visste, og det ho *skulde* sagt — at frysing er ei bøn
+               studioet lyt godkjenna, og at ei uppseiing gjeld med ein
+               gong — stod ingen stad (§7). */}}
         {{if and (eq .Noverande.Status "active") (not .Tildelt)}}
         <p class="merknad">{{t .Lang "medlemskapet.freeze_note"}}</p>
         {{end}}

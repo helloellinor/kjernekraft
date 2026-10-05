@@ -181,28 +181,15 @@
       carries both kinds side by side, and if they share a colour, red stops
       meaning anything. What is merely true you should know; what is
       irreversible should stop your hand, and only the second is red. */
-/* Ein merknad høyrer til éin ting, og romet er det einaste som segjer
-   kven. `.notat` er den tingen: merknaden og emnet hans — knappen,
-   feltet, lista — stend i same elementet, `--rom-2` fraa kvarandre, og
-   gapet foreldret set fell *utanfor* paret. Daa er romet utanfor alltid
-   større enn romet inni, som er heile §6, og merknaden treng ikkje vita
-   kvar han stend.
+/* `.notat` er merknaden og emnet hans — knappen, feltet, lista — som éin
+   ting: `--rom-2` inni, og gapet foreldret set fell utanfor paret. Kva
+   veg merknaden peikar, er kva du pakkar inn saman med honom.
 
-   Han bar margar sjølv fyrr — `--rom-4` yver og `--rom-5` under. Eitt
-   einaste stig skil dei, og eitt stig les ingen som ei retning; i ei
-   fleksispalte legg eit `gap` seg dessutan attaat ein margin i staden
-   for aa falla saman med honom, so `.bolk` sitt `--rom-4` kom paa baae
-   sidor oppaa. Maalt paa /klippekort: 41,1 px yver og 46,2 px under,
-   tolv prosent skilnad. Merknaden svævde millom tvo ting og høyrde til
-   ingen av dei. Grunngjevingi som stod her var sjølve feilen: «the note
-   belongs to both … so it needs room at both edges». Ein merknad som
-   høyrer til baae høyrer til ingen. Sjaa ARKET §6. */
-/* `margin: 0` er ikkje pynt. Gruppa ber ingen margin sjølv (§6) — og
-   utan honom tok ho med seg yverskrifti si eigi luft
-   (`:where(h2, h3, h4) + *`, 00-token.css) *attaat* gapet i bolken, av
-   di eit `gap` ikkje fell saman med ein margin: 56,5 px yver `.notat`
-   paa /klippekort der bolken seier 41,1. I flyt forsvann det same
-   steget i samanfallet og synte seg aldri. */
+   Korkje gruppa eller merknaden ber margin sjølv: i ei fleksispalte legg
+   ein margin seg attåt gapet i staden for å falla saman med det. Difor
+   òg `margin: 0` på gruppa — utan han tek ho med seg lufti
+   `:where(h2, h3, h4) + *` (00-token.css) gjev. Målingane stend i
+   ARKET §6. */
 .notat {
   display: flex; flex-direction: column; gap: var(--rom-2);
   margin: 0;
@@ -212,16 +199,8 @@
   --merknadsfarge: var(--aatvaring);
   font-size: .9rem; color: var(--blekk-lys);
   border-left: 3px solid var(--merknadsfarge); padding-left: var(--rom-4);
-  /* Utan `.notat` kring seg peikar han nedyver: `--rom-6` yver og
-     `--rom-2` under. Det er standarden av di §7 seier at ei aatvaring
-     skal koma fyre trykket, so ein merknad som ingen hev pakka inn er i
-     alle høve nærast det han handlar um. Han er ein floor og ikkje ei
-     løysing — retningi skal skrivast, ikkje gjetast. */
-  margin: var(--rom-6) 0 var(--rom-2); max-width: 44ch;
+  margin: 0; max-width: 44ch;
 }
-/* Er han pakka inn, set `.notat` alt romet, og merknaden ber ingen ting
-   sjølv (§6). */
-.notat > .merknad { margin: 0; }
 .merknad.opplysing { --merknadsfarge: var(--merke); }
 
 .svar { margin: var(--rom-4) 0 0; font-size: .95rem; color: var(--blekk-lys); }

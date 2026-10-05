@@ -183,10 +183,10 @@
           so it follows the theme by itself and must not be rewritten. */
   --faneflate: color-mix(in srgb, var(--blekk) 6%, var(--ark));
 
-  /* Det veike blekket paa prislappen. Skrive éin gong: oppskrifti er den
-     same i baae temai — blekket paa lappen, dradd mot papiret paa lappen
-     — og daa fylgjer han temaet av seg sjølv (§1). Ikkje --blekk-lys:
-     det er huset sitt graa, maalt mot huset sitt ark, og det er ein
+  /* Det veike blekket på prislappen. Skrive éin gong: oppskrifti er den
+     same i båe temai — blekket på lappen, dradd mot papiret på lappen
+     — og då fylgjer han temaet av seg sjølv (§1). Ikkje --blekk-lys:
+     det er huset sitt grå, målt mot huset sitt ark, og det er ein
      annan lapp med eit anna papir. */
   --lapp-blekk-lys: color-mix(in srgb, var(--lapp-blekk) 58%, var(--lapp-papir));
   --aatvaring-svak: var(--l-aatvaring-svak);

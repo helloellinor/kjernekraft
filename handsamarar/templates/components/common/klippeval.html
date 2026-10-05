@@ -54,69 +54,66 @@
        han her, millom valet og kortet — ikkje øvst på sida, langt frå
        knappen han handlar um.
 
-       Og difor stend han i ein `.notat` saman med kortet: merknaden
-       handlar um kjøpsknappen, og `.notat` er det som segjer at dei
-       tvo er eitt. Utan honom stod han like langt fraa brytarane yver
-       som fraa kortet under, og daa høyrde han til ingen av dei
-       (ARKET §6). */}}
+       Han og kortet stend i ein `.notat`: merknaden gjeld
+       kjøpsknappen på det (ARKET §6). */}}
   <div class="notat">
-  <p class="merknad">{{t .Lang "klippekort.no_payment_yet"}}</p>
+    <p class="merknad">{{t .Lang "klippekort.no_payment_yet"}}</p>
 
-  {{/* `klippekort-cards kortplass` — den same innpakkingi som
-       kortlista og verkstaden nyttar (pages/arket.html:371). Ikkje ei
-       eigi: `kortplass` gjev `container-type`, og kortet mæler seg i
-       `cqi` mot honom. Utan tilhaldar fell det attende på glaset utan
-       at noko seier ifrå, og då veks det ut or forma si. */}}
-  <div class="klippekort-cards kortplass" id="klippavlesnad" role="status" aria-live="polite">
-  <div class="kort klippekort-card">
-    {{if .Finst}}
-    <div class="klippehakka" aria-hidden="true">
-      {{range $i := seq (holPerKort)}}<i class="klipphakk"></i>{{end}}
-    </div>
-
-    <div class="card-header">
-      <h3 class="card-title">{{.ValdSlag}}</h3>
-      <span class="card-expiry">{{tf .Lang "klippekort.valid_days" .Pakke.ValidDays}}</span>
-    </div>
-
-    <div class="klipprad">
-      <div class="klippvenstre">
-        <p class="klipptal">
-          <b class="att">{{.Pakke.KlippCount}}</b>
-          <span>{{t .Lang "klippekort.klipp_ord"}}</span>
-        </p>
-        {{/* Prislappen stend paa kortet, attmed talet: det er varan som
-             kostar noko, og lappen høyrer paa varan. */}}
-        <span class="lappefeste">
-          <span class="kortprislapp">
-            <b class="lapp-pris">{{kroner .Pakke.Price}}</b>
-            <span class="lapp-kvar">{{tf .Lang "klippekort.per_klipp_kort" (kronerTal .Pakke.PricePerSession)}}</span>
-          </span>
-        </span>
+    {{/* `klippekort-cards kortplass` — den same innpakkingi som
+         kortlista og verkstaden nyttar (pages/arket.html:371). Ikkje ei
+         eigi: `kortplass` gjev `container-type`, og kortet mæler seg i
+         `cqi` mot honom. Utan tilhaldar fell det attende på glaset utan
+         at noko seier ifrå, og då veks det ut or forma si. */}}
+    <div class="klippekort-cards kortplass" id="klippavlesnad" role="status" aria-live="polite">
+    <div class="kort klippekort-card">
+      {{if .Finst}}
+      <div class="klippehakka" aria-hidden="true">
+        {{range $i := seq (holPerKort)}}<i class="klipphakk"></i>{{end}}
       </div>
-      <button type="button" class="btn klippkjop"
-              hx-post="/api/klippekort/purchase?package_id={{.Pakke.ID}}"
-              hx-confirm="{{tf .Lang "klippekort.confirm_buy" .Pakke.KlippCount .ValdSlag (kroner .Pakke.Price)}}"
-              hx-target="#kjopsvar" hx-swap="innerHTML">{{t .Lang "klippekort.buy_short"}}</button>
-    </div>
 
+      <div class="card-header">
+        <h3 class="card-title">{{.ValdSlag}}</h3>
+        <span class="card-expiry">{{tf .Lang "klippekort.valid_days" .Pakke.ValidDays}}</span>
+      </div>
+
+      <div class="klipprad">
+        <div class="klippvenstre">
+          <p class="klipptal">
+            <b class="att">{{.Pakke.KlippCount}}</b>
+            <span>{{t .Lang "klippekort.klipp_ord"}}</span>
+          </p>
+          {{/* Prislappen stend på kortet, attmed talet: det er varan som
+               kostar noko, og lappen høyrer på varan. */}}
+          <span class="lappefeste">
+            <span class="kortprislapp">
+              <b class="lapp-pris">{{kroner .Pakke.Price}}</b>
+              <span class="lapp-kvar">{{tf .Lang "klippekort.per_klipp_kort" (kronerTal .Pakke.PricePerSession)}}</span>
+            </span>
+          </span>
+        </div>
+        <button type="button" class="btn klippkjop"
+                hx-post="/api/klippekort/purchase?package_id={{.Pakke.ID}}"
+                hx-confirm="{{tf .Lang "klippekort.confirm_buy" .Pakke.KlippCount .ValdSlag (kroner .Pakke.Price)}}"
+                hx-target="#kjopsvar" hx-swap="innerHTML">{{t .Lang "klippekort.buy_short"}}</button>
+      </div>
+
+      </div>
+      {{else}}
+      <div class="klippehakka" aria-hidden="true">
+        {{range $i := seq (holPerKort)}}<i class="klipphakk"></i>{{end}}
+      </div>
+      <div class="card-header">
+        <h3 class="card-title">{{.ValdSlag}}</h3>
+        <span class="card-expiry">&nbsp;</span>
+      </div>
+      <div class="klipprad">
+        <p class="klipptal"><b class="att">—</b>
+          <span>{{t .Lang "klippekort.no_such_package"}}</span></p>
+        <button type="button" class="btn klippkjop" disabled>{{t .Lang "klippekort.buy_short"}}</button>
+      </div>
+      </div>
+      {{end}}
     </div>
-    {{else}}
-    <div class="klippehakka" aria-hidden="true">
-      {{range $i := seq (holPerKort)}}<i class="klipphakk"></i>{{end}}
-    </div>
-    <div class="card-header">
-      <h3 class="card-title">{{.ValdSlag}}</h3>
-      <span class="card-expiry">&nbsp;</span>
-    </div>
-    <div class="klipprad">
-      <p class="klipptal"><b class="att">—</b>
-        <span>{{t .Lang "klippekort.no_such_package"}}</span></p>
-      <button type="button" class="btn klippkjop" disabled>{{t .Lang "klippekort.buy_short"}}</button>
-    </div>
-    </div>
-    {{end}}
-  </div>
   </div>
 
   <p class="svar" id="kjopsvar" role="status"></p>

@@ -367,12 +367,9 @@ It says what you do here instead. */}}
             <div data-bolk="rekkja-{{$nr}}" id="bolk-rekkja-{{$nr}}" role="tabpanel" tabindex="0">
             {{else if $utanserie}}
             {{/* Den einaste merknaden i huset utan `.notat` kring seg: emnet
-                 hans er heile steget under, og han stend i ei grein av
-                 `{{if}}`-en som sluttar fyre det steget tek til. Ein
-                 innpakking her laut ha straddla greini og difor duplisert
-                 resten av skjemaet. Han lever paa standardromet i
-                 `.merknad` — `--rom-6` yver og `--rom-2` under — som peikar
-                 nedyver, og det er rett retning. Sjaa ARKET §6. */}}
+                 hans er heile steget under, og denne greini sluttar fyre det
+                 steget tek til. `.utanseriehint` ber difor romet sitt sjølv
+                 (74-timeseriar.css, ARKET §6). */}}
             <p class="merknad opplysing utanseriehint">{{t $.Lang "admin.serie_none_hint"}}</p>
             {{end}}
 
@@ -497,13 +494,13 @@ It says what you do here instead. */}}
                              says both what happens and what it happens to. */}}
             <h3 class="undertittel bolksteg">{{t $.Lang "admin.step_cancel"}}</h3>
 
-            {{/* Aatvaringi og knappen ho gjeld er eitt: `.notat` (ARKET §6). */}}
+            {{/* Åtvaringi og knappen ho gjeld er eitt: `.notat` (ARKET §6). */}}
             <div class="notat">
-            <p class="merknad">{{if $ein}}{{t $.Lang "admin.cancel_one_warning"}}{{else}}{{t $.Lang "admin.cancel_series_warning"}}{{end}}</p>
+                <p class="merknad">{{if $ein}}{{t $.Lang "admin.cancel_one_warning"}}{{else}}{{t $.Lang "admin.cancel_series_warning"}}{{end}}</p>
 
-            <p class="setning avlysrekkja">
-                <button type="button" class="btn-danger avlys-rekkja">{{if $ein}}{{t $.Lang "admin.cancel_one"}}{{else}}{{t $.Lang "admin.cancel_series"}}{{end}}</button>
-            </p>
+                <p class="setning avlysrekkja">
+                    <button type="button" class="btn-danger avlys-rekkja">{{if $ein}}{{t $.Lang "admin.cancel_one"}}{{else}}{{t $.Lang "admin.cancel_series"}}{{end}}</button>
+                </p>
             </div>
 
             {{if $fanor}}
@@ -531,28 +528,28 @@ It says what you do here instead. */}}
                  høyrer merknaden *uppyver* — han seier kva feltet tek imot
                  — og innpakkingi er det einaste som segjer det. */}}
             <div class="notat">
-            <p class="setning vekesetning">
-                {{t $.Lang "admin.week_word"}}
-                <input type="text" class="felt vekeval-serie" data-ikkje-endring
-                       autocomplete="off" spellcheck="false"
-                       placeholder="{{veketal (index $r.Timar 0).StartTime}}"
-                       data-veker="{{$.VikorIAaret}}"
-                       aria-label="{{t $.Lang "admin.week_scope_label"}}">
-                {{/* The line has its height before it has words, so an answer moves nothing
-                                     when it arrives (§3). */}}
-                <span class="vekesvar" role="status"
-                      data-ingen="{{t $.Lang "admin.week_scope_none"}}"
-                      data-avlyst="{{t $.Lang "admin.week_scope_cancelled"}}"></span>
-            </p>
-            {{/* Help text, because the format is not obvious. It sits under the field
-                             rather than in the placeholder: a placeholder disappears the moment
-                             you start typing, which is exactly when you need to see what is
-                             allowed.
+                <p class="setning vekesetning">
+                    {{t $.Lang "admin.week_word"}}
+                    <input type="text" class="felt vekeval-serie" data-ikkje-endring
+                           autocomplete="off" spellcheck="false"
+                           placeholder="{{veketal (index $r.Timar 0).StartTime}}"
+                           data-veker="{{$.VikorIAaret}}"
+                           aria-label="{{t $.Lang "admin.week_scope_label"}}">
+                    {{/* The line has its height before it has words, so an answer moves nothing
+                                         when it arrives (§3). */}}
+                    <span class="vekesvar" role="status"
+                          data-ingen="{{t $.Lang "admin.week_scope_none"}}"
+                          data-avlyst="{{t $.Lang "admin.week_scope_cancelled"}}"></span>
+                </p>
+                {{/* Help text, because the format is not obvious. It sits under the field
+                                 rather than in the placeholder: a placeholder disappears the moment
+                                 you start typing, which is exactly when you need to see what is
+                                 allowed.
             
-                             .merknad.opplysing and not .serievink: it stood in the weakest
-                             type on the page — what the house uses for what you *may* read —
-                             while it is the only thing saying what the field accepts. */}}
-            <p class="merknad opplysing vekehjelp">{{t $.Lang "admin.week_help"}}</p>
+                                 .merknad.opplysing and not .serievink: it stood in the weakest
+                                 type on the page — what the house uses for what you *may* read —
+                                 while it is the only thing saying what the field accepts. */}}
+                <p class="merknad opplysing vekehjelp">{{t $.Lang "admin.week_help"}}</p>
             </div>
             <p class="valtal"><span class="valde">0</span> {{t $.Lang "admin.selected_count"}}</p>
             {{end}}
@@ -582,12 +579,12 @@ It says what you do here instead. */}}
             </p>
 
             <h3 class="undertittel bolksteg">{{t $.Lang "admin.step_cancel"}}</h3>
-            {{/* Aatvaringi og knappen ho gjeld er eitt: `.notat` (ARKET §6). */}}
+            {{/* Åtvaringi og knappen ho gjeld er eitt: `.notat` (ARKET §6). */}}
             <div class="notat">
-            <p class="merknad">{{t $.Lang "admin.cancel_warning"}}</p>
-            <p class="setning">
-                <button type="button" class="btn-danger val-avlys" disabled>{{t $.Lang "admin.cancel_class"}}</button>
-            </p>
+                <p class="merknad">{{t $.Lang "admin.cancel_warning"}}</p>
+                <p class="setning">
+                    <button type="button" class="btn-danger val-avlys" disabled>{{t $.Lang "admin.cancel_class"}}</button>
+                </p>
             </div>
             {{end}}
 

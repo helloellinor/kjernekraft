@@ -10,25 +10,23 @@
          att sjølv fyrr, og daa laut det ha ein funksjon til aa gjera
          det med. */}}
     <div class="notat">
-    <div id="betalingsmaatar-plass"
-         hx-get="/api/payment-methods" hx-trigger="load, kortendra from:body" hx-swap="innerHTML">
-        <div class="loading-placeholder">{{t .Lang "payments.loading_payment_methods"}}</div>
-    </div>
+        <div id="betalingsmaatar-plass"
+             hx-get="/api/payment-methods" hx-trigger="load, kortendra from:body" hx-swap="innerHTML">
+            <div class="loading-placeholder">{{t .Lang "payments.loading_payment_methods"}}</div>
+        </div>
 
-    {{/* Å fjerna eit kort er noko ein ikkje kann gjera um att, og det
-         stend her — ein gong, under lista — og ikkje som ein `confirm()`
-         etter kvart trykk (§7). Ein merknad per kort hadde sagt det same
-         tri gonger på rad.
+        {{/* Å fjerna eit kort er noko ein ikkje kann gjera um att, og det
+             stend her — ein gong, under lista — og ikkje som ein `confirm()`
+             etter kvart trykk (§7). Ein merknad per kort hadde sagt det same
+             tri gonger på rad.
 
-         «Legg til kort» stod her under fyrr, med si eigi grunngjeving
-         hengande under seg att. Det er ei eigi handling, og ho hev si
-         eigi fana no.
+             «Legg til kort» stod her under fyrr, med si eigi grunngjeving
+             hengande under seg att. Det er ei eigi handling, og ho hev si
+             eigi fana no.
 
-         Han stend i `.notat` med lista, og her høyrer han *uppyver*:
-         knappane han handlar um sit i korti yver honom, ikkje i noko
-         under. Det er `.notat` som segjer det, og ingen ting anna kann
-         (ARKET §6). */}}
-    <p class="merknad">{{t .Lang "payments.remove_note"}}</p>
+             Han stend i `.notat` med lista og gjeld det *yver* seg:
+             knappane sit i korti (ARKET §6). */}}
+        <p class="merknad">{{t .Lang "payments.remove_note"}}</p>
     </div>
 
     <p class="svar" id="betalingssvar" role="status"></p>

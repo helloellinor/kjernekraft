@@ -19,15 +19,15 @@
          `.notat` med lista under: merknaden handlar um knappen i kvar
          rad, og det er innpakkingi som segjer det (ARKET §6). */}}
     <div class="notat">
-    <p class="merknad opplysing">{{t .Lang "admin.messages_note"}}</p>
+        <p class="merknad opplysing">{{t .Lang "admin.messages_note"}}</p>
 
-    <ul class="folk-liste" id="meldingar">
-        {{range .Meldingar}}
-        <li class="folk-rad">
-            {{template "meldingsrad" (meldingsrad . $.Lang)}}
-        </li>
-        {{end}}
-    </ul>
+        <ul class="folk-liste" id="meldingar">
+            {{range .Meldingar}}
+            <li class="folk-rad">
+                {{template "meldingsrad" (meldingsrad . $.Lang)}}
+            </li>
+            {{end}}
+        </ul>
     </div>
     {{else}}
     {{/* Ei tom fana tyder «ingen ting ventar», ikkje «ingen ting hev
