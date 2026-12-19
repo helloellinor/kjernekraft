@@ -301,14 +301,15 @@
 .medlemskort .detail-row:first-of-type { border-top: 1px solid var(--haarlina); }
 
 /* §6: foreldret set lufti, komponenten ber henne ikkje sjølv.
-   `.medlemsknappar`, `.merknad` og `.svar` kjem alle med sin eigen
-   margin, og han legg seg *oppaa* gapet i kortet: 36 px fyre knappane
-   og 52 px fyre svaret, der stigen seier 12. Kortet vart ei laus
-   stabling med hòl i.
-   Dei tri klassane stend paa andre sidor med, so dette er skrudd av
-   her og ikkje der dei er skrivne. */
+   `.medlemsknappar` og `.svar` kjem med sin eigen margin, og han legg
+   seg *oppå* gapet i kortet: 36 px fyre knappane og 52 px fyre svaret,
+   der stigen seier 12. Kortet vart ei laus stabling med hòl i.
+   Båe klassane stend på andre sidor med, so dette er skrudd av her og
+   ikkje der dei er skrivne.
+
+   `.merknad` stod i same lista fyrr. Han treng ikkje nemnast lenger:
+   han ber ingen margin sjølv (10-kortet.css). */
 .medlemskort .medlemsknappar { margin-top: 0; }
-.medlemskort .merknad { margin: 0; }
 .medlemskort .svar { margin-top: 0; }
 
 /* An empty line reserves height elsewhere, so the page does not move when

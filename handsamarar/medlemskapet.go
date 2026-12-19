@@ -162,6 +162,9 @@ func switchOptions(lang string, alle []models.Membership, noverande *models.Memb
 		if noverande != nil && m.ID == noverande.ID {
 			continue // det du alt har, er ikkje eit byte
 		}
+		if m.Skjult {
+			continue // Black fylgjer eit løyve og kann ikkje veljast (svartmedlem.go)
+		}
 
 		v := SwitchOption{
 			ID:    m.ID,

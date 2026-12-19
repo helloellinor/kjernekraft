@@ -94,7 +94,7 @@
   font-stretch: var(--vidd-yver); font-weight: 500;
   margin: 0 0 var(--rom-2);
 }
-.package-description, .charge-date { color: var(--blekk-lys); font-size: .92rem; }
+.package-description { color: var(--blekk-lys); font-size: .92rem; }
 
 .package-price, .price {
   font-family: var(--skrift-tal);
@@ -181,15 +181,25 @@
       carries both kinds side by side, and if they share a colour, red stops
       meaning anything. What is merely true you should know; what is
       irreversible should stop your hand, and only the second is red. */
+/* `.notat` er merknaden og emnet hans — knappen, feltet, lista — som éin
+   ting: `--rom-2` inni, og gapet foreldret set fell utanfor paret. Kva
+   veg merknaden peikar, er kva du pakkar inn saman med honom.
+
+   Korkje gruppa eller merknaden ber margin sjølv: i ei fleksispalte legg
+   ein margin seg attåt gapet i staden for å falla saman med det. Difor
+   òg `margin: 0` på gruppa — utan han tek ho med seg lufti
+   `:where(h2, h3, h4) + *` (00-token.css) gjev. Målingane stend i
+   ARKET §6. */
+.notat {
+  display: flex; flex-direction: column; gap: var(--rom-2);
+  margin: 0;
+}
+
 .merknad {
   --merknadsfarge: var(--aatvaring);
   font-size: .9rem; color: var(--blekk-lys);
   border-left: 3px solid var(--merknadsfarge); padding-left: var(--rom-4);
-  /* Air on both sides. It carried only a bottom margin, and then it lay
-          stuck to whatever stood above it. The note belongs to both — it
-          explains what is above it and warns about what is below — so it needs
-          room at both edges. */
-  margin: var(--rom-4) 0 var(--rom-5); max-width: 44ch;
+  margin: 0; max-width: 44ch;
 }
 .merknad.opplysing { --merknadsfarge: var(--merke); }
 
@@ -207,6 +217,9 @@
 /* ---- detaljrader ---- */
 .detail-row {
   display: flex; justify-content: space-between; gap: var(--rom-4);
+  /* Grunnlina, ikkje toppen: merkelappen og verdet hev kvar si skrift og
+     kvar sin storleik, og toppstilte stod dei tri pikslar skeivt. */
+  align-items: baseline;
   padding: var(--rom-2) 0;
   border-bottom: 1px solid var(--haarlina);
 }

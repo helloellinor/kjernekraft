@@ -182,6 +182,13 @@
   /* The surface of a closed tab. It is computed from the ink and the sheet,
           so it follows the theme by itself and must not be rewritten. */
   --faneflate: color-mix(in srgb, var(--blekk) 6%, var(--ark));
+
+  /* Det veike blekket på prislappen. Skrive éin gong: oppskrifti er den
+     same i båe temai — blekket på lappen, dradd mot papiret på lappen
+     — og då fylgjer han temaet av seg sjølv (§1). Ikkje --blekk-lys:
+     det er huset sitt grå, målt mot huset sitt ark, og det er ein
+     annan lapp med eit anna papir. */
+  --lapp-blekk-lys: color-mix(in srgb, var(--lapp-blekk) 58%, var(--lapp-papir));
   --aatvaring-svak: var(--l-aatvaring-svak);
 
   /* skriftene */
@@ -444,6 +451,9 @@
           and the card is glued down. */
   --skugge-flytande: var(--l-skugge-flytande);
   --skugge-kort: var(--l-skugge-kort);
+  --lapp-papir: var(--l-lapp-papir);
+  --lapp-blekk: var(--l-lapp-blekk);
+  --skugge-lapp: var(--l-skugge-lapp);
 
   /* --breidd stend i 01-maalestokken.css. */
 
@@ -494,6 +504,9 @@
     --lippe-ljos: var(--m-lippe-ljos);
     --skugge-flytande: var(--m-skugge-flytande);
     --skugge-kort: var(--m-skugge-kort);
+    --lapp-papir: var(--m-lapp-papir);
+    --lapp-blekk: var(--m-lapp-blekk);
+    --skugge-lapp: var(--m-skugge-lapp);
     --merke:      var(--klas);
     --merke-svak: color-mix(in srgb, var(--klas) 18%, var(--ark));
     --togu-svak:   color-mix(in srgb, var(--togu) 18%, var(--ark));
@@ -532,6 +545,9 @@
   --lippe-ljos: var(--l-lippe-ljos);
   --skugge-flytande: var(--l-skugge-flytande);
   --skugge-kort: var(--l-skugge-kort);
+  --lapp-papir: var(--l-lapp-papir);
+  --lapp-blekk: var(--l-lapp-blekk);
+  --skugge-lapp: var(--l-skugge-lapp);
   --merke:      var(--klas);
   --merke-svak: color-mix(in srgb, var(--klas) 12%, var(--ark));
   --togu-svak:   color-mix(in srgb, var(--togu) 12%, var(--ark));
@@ -569,6 +585,9 @@
   --lippe-ljos: var(--m-lippe-ljos);
   --skugge-flytande: var(--m-skugge-flytande);
   --skugge-kort: var(--m-skugge-kort);
+  --lapp-papir: var(--m-lapp-papir);
+  --lapp-blekk: var(--m-lapp-blekk);
+  --skugge-lapp: var(--m-skugge-lapp);
   --merke:      var(--klas);
   --merke-svak: color-mix(in srgb, var(--klas) 18%, var(--ark));
   --togu-svak:   color-mix(in srgb, var(--togu) 18%, var(--ark));

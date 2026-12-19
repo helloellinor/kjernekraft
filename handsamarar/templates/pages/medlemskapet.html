@@ -71,24 +71,29 @@
            er, kven det høyrer til, um det gjeld, og kva det kostar.
            Vengen og ljoset seier stoda i tvo kanalar (§1) — forma i
            vengen, gløden i lampa — so rada les seg ogso i graatt. */}}
-      {{template "medlemskort" (dict
-        "Medlemskap" .Noverande "Namn" .NoverandeNamn "UserName" .UserName
-        "Lang" .Lang "MedlemSidan" .MedlemSidan
-        "Handlingar" true "KannSeiaUpp" .KannSeiaUpp)}}
+      {{/* Kortet og merknadene um knappane på det stend i ein `.notat`.
+           Knappane sit inni kortet, so merknadene gjeld det *yver* seg
+           (ARKET §6). */}}
+      <div class="notat">
+        {{template "medlemskort" (dict
+          "Medlemskap" .Noverande "Namn" .NoverandeNamn "UserName" .UserName
+          "Lang" .Lang "MedlemSidan" .MedlemSidan
+          "Handlingar" true "KannSeiaUpp" .KannSeiaUpp)}}
 
-      {{/* Kva som hender, sagt fyre du trykkjer. Det stod i ein
-             `confirm()` fyrr — ei rute som spring upp *etter* trykket og
-             spør «Sei opp?», som er knappen sitt eige ord med eit
-             spursmaalsteikn attaat. Ho fortalde deg ingen ting du ikkje
-             alt visste, og det ho *skulde* sagt — at frysing er ei bøn
-             studioet lyt godkjenna, og at ei uppseiing gjeld med ein
-             gong — stod ingen stad (§7). */}}
+        {{/* Kva som hender, sagt fyre du trykkjer. Det stod i ein
+               `confirm()` fyrr — ei rute som spring upp *etter* trykket og
+               spør «Sei opp?», som er knappen sitt eige ord med eit
+               spursmålsteikn attåt. Ho fortalde deg ingen ting du ikkje
+               alt visste, og det ho *skulde* sagt — at frysing er ei bøn
+               studioet lyt godkjenna, og at ei uppseiing gjeld med ein
+               gong — stod ingen stad (§7). */}}
         {{if and (eq .Noverande.Status "active") (not .Tildelt)}}
         <p class="merknad">{{t .Lang "medlemskapet.freeze_note"}}</p>
         {{end}}
         {{if .KannSeiaUpp}}
         <p class="merknad">{{tf .Lang "medlemskapet.cancel_note" (norskDatoÅr .Noverande.RenewalDate)}}</p>
         {{end}}
+      </div>
 
         <p class="svar" id="medlemssvar" role="status"></p>
       {{else}}
@@ -139,6 +144,7 @@
            medlemskapsfana, som er der det nye medlemskapet stend. */}}
       <p class="svar" id="bytesvar" role="status"></p>
 
+      <div class="byteliste">
       {{range .SwitchOptions}}
       <div class="byterad{{if .Disabled}} stengd{{end}}">
         <span class="bytenamn">{{.Name}}</span>
@@ -172,6 +178,7 @@
         {{end}}
       </div>
       {{end}}
+      </div>
 
     </div>
     {{end}}

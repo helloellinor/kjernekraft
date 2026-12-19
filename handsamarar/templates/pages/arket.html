@@ -263,6 +263,28 @@
         </div>
     </section>
 
+    <section class="verkstad-bolk" id="merknaden">
+        <h2 class="section-title">Merknaden</h2>
+        <p class="verkstad-regel">
+            Tvo slag, og skilnaden er fargen åleine: raud strek der du
+            ikkje kann gjera det um att, husfarge der det berre er sant.
+            Eit tridje slag byter <code>--merknadsfarge</code> og ingen
+            ting anna.
+        </p>
+        <p class="verkstad-regel">
+            Romet segjer kven merknaden høyrer til. Han stend i ein
+            <code>.notat</code> med emnet sitt — <code>--rom-2</code>
+            inni, foreldret sitt gap utanfor — og då les auga festet
+            utan at noko er skrive. Tri bolkar under: hjelp yver det ho
+            forklårar, åtvaring yver knappen ho gjeld, og eit par som
+            gjeld det yver seg.
+        </p>
+        <div class="verkstad-par">
+            <div class="verkstad-prova" data-tema="ljos" data-theme="light">{{template "prov_merknaden" .}}</div>
+            <div class="verkstad-prova" data-tema="myrk" data-theme="dark">{{template "prov_merknaden" .}}</div>
+        </div>
+    </section>
+
     <section class="verkstad-bolk" id="merket">
         <h2 class="section-title">Merket</h2>
         <p class="verkstad-regel">
@@ -566,6 +588,30 @@
     <div class="kort no-klippekort">
         <p>Du hev ingen klippekort.</p>
         <a href="#tomrommet" class="btn-primary">Kjøp klippekort</a>
+    </div>
+</div>
+{{end}}
+
+{{/* Tri bolkar, av di det er tri tilfelle: hjelp som peikar ned,
+     åtvaring som peikar ned, og eit par som peikar upp. Emni er
+     `.setning`-ar, som ikkje ber margin sjølve — ein komponent med eigen
+     margin i ein `.notat` legg han attåt gapet (ARKET §6). */}}
+{{define "prov_merknaden"}}
+<div class="verkstad-stabel">
+    <div class="notat">
+        <p class="merknad opplysing">Skriv eit viketal, eller fleire med komma millom.</p>
+        <p class="setning"><input type="text" class="felt" value="37" aria-label="Vike"></p>
+    </div>
+
+    <div class="notat">
+        <p class="merknad">Ingi betaling skjer no. Du fær kortet med ein gong.</p>
+        <p class="setning"><button type="button" class="btn">Kjøp</button></p>
+    </div>
+
+    <div class="notat">
+        <p class="setning"><button type="button" class="btn-danger">Sei opp</button></p>
+        <p class="merknad">Å segja upp gjeld med ein gong, og kann ikkje gjerast um att.</p>
+        <p class="merknad opplysing">Ei frysing er ei bøn studioet lyt godkjenna.</p>
     </div>
 </div>
 {{end}}

@@ -147,6 +147,12 @@
       the word survived in a comment in the template: the script sees a
       class name in an HTML comment as a name somebody writes. */
 
+/* Den eine merknaden i huset utan `.notat` kring seg: emnet hans er
+   heile steget under, og han stend i ei mal-grein som sluttar fyre det
+   steget tek til. Difor ber han romet sjølv — mykje yver, lite under,
+   so han peikar nedyver (ARKET §6). */
+.utanseriehint { margin: var(--rom-6) 0 var(--rom-2); }
+
 .seriebolk .serieskildring {
   width: 100%; max-width: 54ch;
   font-size: .92rem;

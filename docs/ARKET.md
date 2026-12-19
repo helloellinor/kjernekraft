@@ -109,6 +109,7 @@ colour of its own, so it inherited `buttontext` from the row's `<button>`, and
 | `--student` yellow | the student/senior rate — not a product, a *rate*. Only the membership card wears it. |
 | `--svartkort` | Black — the membership that follows a role. Not a product, so it wears no product colour. Black ink on light paper, foil on dark; it must differ per theme, because true black on a dark sheet has no edge at all. |
 | `--aatvaring` | went wrong, or cannot be undone. **Never** a product colour. |
+| `--lapp-papir` | the price tag's paper — warm cream, the label roll. Deliberately *no* meaning: a tag wearing a product colour would say something it does not mean. Only `.kortprislapp` reads it, with `--lapp-blekk` for the print. |
 
 **Colour says *what*; form says *how*.** Filled mark = active, open ring =
 waiting, rule = frozen, dotted = expired. Two channels, so they never collide,
@@ -212,7 +213,32 @@ Anything that is an *object* catches light, always from above:
 | empty day, punched clip, pegboard hole | falls into a hole | `--skraakant-djup` |
 | the light band | is the source | `--glodkjerne` |
 | card | flat paper, lying one leaf up | `--skugge-kort` |
+| price tag | paper stuck on paper, one leaf up | `--skugge-lapp` |
 | dropdown, dialog | floats above the page | `--skugge-flytande` |
+
+`--skugge-lapp` is the same two-layer recipe as `--skugge-kort` — a tight
+layer and a soft one — written as two `drop-shadow()` filters instead of two
+box-shadows. The values are its own (a `drop-shadow` takes no spread), and it
+exists for one reason: the price tag is cut
+to shape with a mask, CSS applies `filter` *before* clipping and masking, and a
+box-shadow is drawn on the uncut box. So a shadow on the tag itself is cut away
+with the corners and never appears. The filter goes on a wrapper
+(`.lappefeste`), where it follows the silhouette. Measured, not read: two
+identical tags, filter on the tag and filter on the parent, and only the second
+had a shadow. If you cut a new shape out of paper, this is the row you need.
+
+**A shape in px on a box in rem is a bug waiting for a wide screen.**
+`html` scales with `--maalestokk` — 1.284 above 48em, 1 below — so `6.5rem` is
+104px on a phone and 133.5px on a laptop. The tag was cut by
+`clip-path: path()`, which counts in absolute pixels and knows nothing about
+that: on a wide screen the box grew to 133.5 and the shape stayed at 104, the
+text centred itself in the box, and the right end of it was cut off by a
+silhouette that had stopped 30px earlier. It shipped, and it was invisible in
+every probe rendered below 48em, where the two numbers agree. The fix is not a
+better number — it is a shape that cannot hold a number of its own: an SVG
+`viewBox` mask (`--lapp-form`), which is fractions of the box at any size.
+`path()` and `polygon()` with px are the same trap; percentages and `viewBox`
+are not.
 
 ### The wet look is the rim, not the sheen
 
@@ -497,6 +523,90 @@ space inside it.** That is how the eye sees grouping without walls.
 
 Layout uses flex/grid with `gap`. Never space siblings with source whitespace or
 per-element margins.
+
+### Ein merknad høyrer til éin ting, og romet segjer kven (added 2026-09-02)
+
+Ein merknad — hjelp, åtvaring, eller kva tridje slag som kjem — er ikkje eit
+avsnitt millom tvo ting. Han er festa til **éin** ting: feltet han forklårar,
+knappen han åtvarar mot, lista han tek atterhald um. Og auga les det festet av
+romet åleine, av di lova yver seier at romet utanfor ein ting er større enn
+romet inni honom.
+
+**Difor stend merknaden og emnet hans i ein `.notat`** — ei fleksispalte med
+`gap: var(--rom-2)` og ingen margin. Paret er tingen; gapet foreldret set fell
+utanfor det. Då er romet utanfor alltid større enn romet inni, og merknaden
+treng ikkje vita kvar han stend. Retningi er ikkje ei klassa, ho er kva du
+pakkar inn saman med honom:
+
+```html
+<div class="notat">                     <div class="notat">
+  <p class="merknad">…</p>                 <ul class="folk-liste">…</ul>
+  <button>Kjøp</button>                    <p class="merknad">…</p>
+</div>                                  </div>
+   han gjeld knappen under                  han gjeld lista yver
+```
+
+Det gjekk gale her, og det gjekk gale i tri lag på ein gong (målt 2026-09-02,
+rot-skrift 20,5 px):
+
+| Kva | Yver | Under | Tilhøve |
+|---|---|---|---|
+| `.merknad.opplysing` under `h2.section-title` i `.bolk` | 61,6 px | 71,9 px | 1 : 1,17 |
+| `.merknad` millom brytarane og kortet i `.bolk` | 41,1 px | 46,2 px | 1 : 1,12 |
+| `.merknad` i `.content-section` (flyt) | 20,5 px | 25,7 px | 1 : 1,25 |
+| `.medlemskort .merknad` (`margin: 0`) | kortgapet | kortgapet | 1 : 1 |
+
+1. **Merknaden bar sin eigen margin** — `--rom-4` yver og `--rom-5` under. Eitt
+   einaste stig skil dei, og eitt stig les ingen som ei retning. Verre: han bar
+   honom på alle sidor, og komponenten veit ikkje kvar han stend (lova yver).
+2. **Foreldret la sitt eige rom oppå.** `.bolk` er ei fleksispalte med
+   `gap: var(--rom-4)`, og **eit `gap` fell ikkje saman med ein margin — det
+   legg seg attåt.** So dei 20,5 pikslane kom på båe sidor og tynte det eine
+   stiget ned til tolv prosent. Tvo romsystem på same staden er nettupp det
+   §6 er skriven for å stogga.
+3. **Grunngjevingi i stilarket var sjølve feilen.** Det stod: «The note belongs
+   to both — it explains what is above it and warns about what is below — so it
+   needs room at both edges.» Ein merknad som høyrer til båe høyrer til ingen.
+   Han skal svara på spursmålet, ikkje sleppa det.
+
+Verst stod tvo merknader etter kvarandre: målt **66,7 px** millom dei tvo, meir
+enn kvar av dei hadde til emnet sitt. Ei åtvaring og ei upplysing um det same
+las som tri lause ting. No stend dei `--rom-2` = 10,3 px frå kvarandre, av di
+tvo merknader um det same er inni den same `.notat`-en.
+
+Målt etter (same sida, same rot-skrift):
+
+| Kvar | Utanfor | Inni | Tilhøve |
+|---|---|---|---|
+| `h2` → `.notat` → `.klippval` (`.bolk`, fleks) | 41,1 px | 10,3 px | 4 : 1 |
+| `.klippbrytar` → `.notat` → kortet (`.klippval`, fleks) | 20,5 px | 10,3 px | 2 : 1 |
+| `h2` → `.notat` → `.svar` (`.content-section`, flyt) | 20,5 px | 10,3 px | 2 : 1 |
+| verkstaden (`.verkstad-stabel`) | 20,5 px | 10,3 px | 2 : 1 |
+
+**Tvo ting fylgde med, og båe var det same feilen.** `.klippval` bar ein
+`margin-block: var(--rom-5)` som la seg attåt `.bolk` sitt gap og skuva kortet
+frå merknaden um kjøpsknappen på det. Og `.notat` måtte sjølv setjast til
+`margin: 0`, av di `:where(h2, h3, h4) + *` gjev yverskrifti si eigi luft — som
+i flyt forsvinn i samanfallet, men i ei fleksispalte kjem attåt gapet: 56,5 px
+der bolken seier 41,1. Det er den same regelen tri gonger: **i ei fleksispalte
+er kvar margin additiv, so ingen komponent kann segja noko um romet kring seg.**
+
+**Merknaden ber ingen margin, korkje i ein `.notat` eller utanfor.** Éin stad
+i huset stend han utan innpakking: `.utanseriehint` i
+`admin-class-management.html`, der emnet er heile steget under og merknaden
+stend i ei `{{if}}`-grein som sluttar fyre det steget tek til. Den klassa ber
+romet sitt sjølv (`74-timeseriar.css`) — `--rom-6` yver og `--rom-2` under, so
+ho peikar nedyver. Unnataket bur hjå unnataket og ikkje i komponenten.
+
+**Eit tridje slag arvar alt dette.** Eit nytt slag merknad byter
+`--merknadsfarge` og ingen ting anna. Det tek ikkje med seg eigne margar, det
+stend i ein `.notat` som dei tvo hine, og fargen er den einaste skilnaden.
+Sjå `docs/KOMPONENTAR.md`.
+
+**Og han er teikna i `/arket` no.** `.merknad` hadde aldri stade i verkstaden,
+og det er difor ingen såg dette: dei tvo utgåvone ved sida av kvarandre, og
+tvo merknader stabla, er den einaste måten det syner seg på. Same lærdomen
+som `.sok` (§9).
 
 ### A box cannot query its own width (added 2026-08-28)
 
