@@ -4,7 +4,7 @@
 
 ---
 
-Me skal lesa `handsamarar/slag.go`. Ho er 51 liner, ho rører korkje HTTP eller
+Me skal lesa `handlers/view/slag.go`. Ho er 51 liner, ho rører korkje HTTP eller
 basen, og ho inneheld nett dei umgrepi dette kapittelet treng. Ved slutten kann
 du lesa dei fyrste tvo tridjepartane av henne heilt; resten ventar til
 kapittel 7.
@@ -12,7 +12,7 @@ kapittel 7.
 Her er det me skal fram til:
 
 ```go
-package handsamarar
+package handlers
 
 import "strings"
 
@@ -40,7 +40,7 @@ det stilarket nyttar, og ein gong utan, som er det basen ber.
 ## 2.1 Pakken
 
 ```go
-package handsamarar
+package handlers
 ```
 
 Fyrste lina i kvar Go-fil segjer kva **pakke** ho høyrer til.
@@ -49,9 +49,9 @@ Det er `namespace`, men strengare på tvo måtar:
 
 - **Éin pakke per mappe.** Du kann ikkje ha tvo pakkar i same mappa.
 - **Ein pakke kann ikkje spreiast yver tvo mapper.** Alle filone i
-  `handsamarar/` er den same pakken, og dei ser kvarandre utan `import`.
+  `handlers/` er den same pakken, og dei ser kvarandre utan `import`.
 
-Difor tyder det noko at `handsamarar` er éin flat pakke med 81 filer: alt der
+Difor tyder det noko at `handlers` er éin flat pakke med 81 filer: alt der
 inne når alt anna. Me kjem attende til kva det kostar.
 
 **Pakken er innkapslingseininga**, ikkje typen. Det finst ingen `private:`.
@@ -78,12 +78,12 @@ Fleire vert skrivne i ei blokk, og `gofmt` sorterer dei:
 import (
 	"time"
 
-	"kjernekraft/handsamarar/config"
+	"kjernekraft/handlers/config"
 )
 ```
 
 Standardbiblioteket øvst, ei tom line, so det som høyrer til denne modulen.
-`kjernekraft/handsamarar/config` er full sti frå modulrota — namnet `kjernekraft`
+`kjernekraft/handlers/config` er full sti frå modulrota — namnet `kjernekraft`
 stend i `go.mod`.
 
 Ein ting som kjem til å irritera deg fyrste dagen: **ein `import` du ikkje
@@ -225,7 +225,7 @@ var dagKort = map[time.Weekday]string{
 }
 ```
 
-`map[NØKKELTYPE]VERDTYPE`. Du finn det i `handsamarar/timeplanbolk.go`.
+`map[NØKKELTYPE]VERDTYPE`. Du finn det i `handlers/view/timeplanbolk.go`.
 
 Oppslag hev **tvo** former:
 
@@ -308,7 +308,7 @@ rekkjefylgdi millom umsetjingseiningar udefinert. Go definerer henne.
 
 ## 2.8 Les fila
 
-No kann du lesa dei fyrste 28 linone av `handsamarar/slag.go` heilt. Opna
+No kann du lesa dei fyrste 28 linone av `handlers/view/slag.go` heilt. Opna
 henne.
 
 Kommentaren yver `slagKlassane` fortel deg noko koden ikkje kann:
@@ -339,7 +339,7 @@ kapittel 7. Lat henne liggja.
 - laga og fylla eit snitt med `make`, `len`, `append` og `range`
 - slå upp i eit kart, og nytta tvo-verd-forma når fråver tyder noko
 - nytta `_` og vita kvifor han finst
-- lesa `handsamarar/slag.go` line 1–28
+- lesa `handlers/view/slag.go` line 1–28
 
 **Neste:** kapittel 3 gjev verdane eit namn og ei form — strukturar — og syner
 korleis ein funksjon vert festa til ein type.

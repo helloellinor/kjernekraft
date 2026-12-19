@@ -33,7 +33,7 @@ det «slik *er* det, og her er kvifor».
 | 4 | [Nullverdet](04-nullverdet.md) | kva som stend i eit felt du ikkje sette, og kvifor `*int` finst |
 | 5 | Grensesnitt *(kjem)* | implisitt stetting; `error` er det fyrste dømet |
 | 6 | Feil er verdar *(kjem)* | fleire returverd, `defer`, `panic` |
-| 7 | Lukkingar og funksjonar som verdar *(kjem)* | endar på `handsamarar/app.go` |
+| 7 | Lukkingar og funksjonar som verdar *(kjem)* | endar på `handlers/app.go` |
 
 ### Del II — Huset *(kjem)*
 

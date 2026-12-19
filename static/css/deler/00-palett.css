@@ -155,7 +155,7 @@
 /* ---- kind to colour ----
    Here because these are this studio's kinds: another studio runs other
    classes, and then this block and the values above are what differ, not
-   the system. The names must match `Slagi` in handlers/slag.go, and
+   the system. The names must match `Slagi` in handlers/view/slag.go, and
    TestSlagfargarKjennerDeiSameSlagi fails if they drift.
 
    The fallback lives inside var(--slagfarge, …) at the reader, never as

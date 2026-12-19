@@ -67,7 +67,7 @@ func TestTvoLikeNamnSamstundesErTvoTimar(t *testing.T) {
 	ein := time_(31, "17:30", "Pilates Apparatus", "Kolbjørn Vårdal", "Salen", 50)
 	tvo := time_(31, "17:30", "Pilates Apparatus", "Anne Bull Enger", "Salen", 50)
 
-	if UtslagNykel(ein) == UtslagNykel(tvo) {
+	if OccurrenceKey(ein) == OccurrenceKey(tvo) {
 		t.Fatal("dei tvo fekk den same nykelen; den eine hadde vorte burte i importen")
 	}
 	if seriar := GrupperISeriar([]models.Event{ein, tvo}); len(seriar) != 2 {
@@ -81,7 +81,7 @@ func TestTvoLikeNamnSamstundesErTvoTimar(t *testing.T) {
 func TestSerieNykelenErDenSameSomListaBrukar(t *testing.T) {
 	e := time_(31, "17:30", "Classical Pilates", "Cyrena", "Salen", 50)
 	vil := "Classical Pilates|Cyrena|Salen|1|17:30|50"
-	if got := SerieNykel(e); got != vil {
+	if got := SeriesKey(e); got != vil {
 		t.Errorf("nykel = %q, venta %q", got, vil)
 	}
 }
@@ -104,7 +104,7 @@ func TestSlagtabellenDekkjerDenTimeplanenSomGjeng(t *testing.T) {
 		"Fascia Movement ":             SlagFascia,
 		"Fascia Flyt Pilates":          SlagFascia, // fascia, ikkje pilates
 	} {
-		if got := Slag(namn); got != vil {
+		if got := ClassType(namn); got != vil {
 			t.Errorf("Slag(%q) = %q, venta %q", namn, got, vil)
 		}
 	}
@@ -113,10 +113,10 @@ func TestSlagtabellenDekkjerDenTimeplanenSomGjeng(t *testing.T) {
 // «Online Yin Yoga» er den same treningi som «Yin Yoga». Ordet segjer
 // kvar timen gjeng, ikkje kva han er.
 func TestOnlineErDetSameSlaget(t *testing.T) {
-	if got := Slag("Online Yin Yoga"); got != SlagYoga {
+	if got := ClassType("Online Yin Yoga"); got != SlagYoga {
 		t.Errorf("Slag(«Online Yin Yoga») = %q, venta %q", got, SlagYoga)
 	}
-	if got := Slag("Pilates Online"); got != SlagPilates {
+	if got := ClassType("Pilates Online"); got != SlagPilates {
 		t.Errorf("Slag(«Pilates Online») = %q, venta %q", got, SlagPilates)
 	}
 }
@@ -125,10 +125,10 @@ func TestOnlineErDetSameSlaget(t *testing.T) {
 // Ein graa venge er sann; ein turkis er ei gjeting som ser ut som eit
 // svar (ARKET §1).
 func TestUkjendtSlagVertGraattOgVertSagtIfråUm(t *testing.T) {
-	if got := Slag("Power Plate"); got != "" {
+	if got := ClassType("Power Plate"); got != "" {
 		t.Errorf("Slag(«Power Plate») = %q, venta tom streng", got)
 	}
-	ukjende := UkjendeSlag([]string{
+	ukjende := UnknownClassTypes([]string{
 		"Vinyasa Flow", "Power Plate", "Vinyasa Flow", "Shake the dust", "",
 	})
 	if len(ukjende) != 2 {

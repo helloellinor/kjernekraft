@@ -578,7 +578,7 @@ func kopleTimarTilSeriar(tx *sql.Tx) error {
 // after the other began. That is the whole test; written as four cases,
 // one of them gets forgotten.
 //
-// veggtekst writes a timestamp the way times stand in the events table:
+// formatSQLiteDateTime writes a timestamp the way times stand in the events table:
 // the clock on the wall, without a zone.
 //
 // The driver writes a time.Time as "2026-08-27 17:00:00+00:00" while
@@ -587,7 +587,7 @@ func kopleTimarTilSeriar(tx *sql.Tx) error {
 // time. One time written with a Norwegian zone would have broken it:
 // date('2026-08-27 00:30:00+02:00') is 26 August, and the class would
 // have landed on the wrong day.
-func veggtekst(t time.Time) string { return t.Format("2006-01-02 15:04:05") }
+func formatSQLiteDateTime(t time.Time) string { return t.Format("2006-01-02 15:04:05") }
 
 func (db *Database) KrevLedigRom(romID int64, start, slutt time.Time) (*Romkollisjon, error) {
 	var k Romkollisjon
@@ -596,7 +596,7 @@ func (db *Database) KrevLedigRom(romID int64, start, slutt time.Time) (*Romkolli
 		FROM events
 		WHERE room_id = ? AND start_time < ? AND end_time > ?
 		ORDER BY start_time, id LIMIT 1`,
-		romID, veggtekst(slutt), veggtekst(start)).
+		romID, formatSQLiteDateTime(slutt), formatSQLiteDateTime(start)).
 		Scan(&k.Tittel, &k.Lærar, &k.Start, &k.Slutt)
 	if err == sql.ErrNoRows {
 		return nil, nil
@@ -621,7 +621,7 @@ func (db *Database) KrevLedigRomUtanSerie(romID, serieID int64, start, slutt tim
 		WHERE room_id = ? AND COALESCE(serie_id, 0) <> ?
 		  AND start_time < ? AND end_time > ?
 		ORDER BY start_time, id LIMIT 1`,
-		romID, serieID, veggtekst(slutt), veggtekst(start)).
+		romID, serieID, formatSQLiteDateTime(slutt), formatSQLiteDateTime(start)).
 		Scan(&k.Tittel, &k.Lærar, &k.Start, &k.Slutt)
 	if err == sql.ErrNoRows {
 		return nil, nil
@@ -793,7 +793,7 @@ func (db *Database) SimulateBilling(userID int64, amount int, description, charg
 	// veggtekst, like everyone else writing timestamps: a raw time.Time from
 	// the driver carries a zone suffix, and then the column holds two
 	// formats.
-	now := veggtekst(time.Now())
+	now := formatSQLiteDateTime(time.Now())
 
 	_, err = db.Conn.Exec(chargeQuery, userID, paymentMethodID, amount, description, chargeType, now, now)
 	return err
@@ -862,7 +862,7 @@ func (db *Database) CreateEvent(event models.Event) (int64, error) {
 		`INSERT INTO events (title, description, start_time, end_time, location, room_id,
 			organizer, class_type, teacher_name, capacity, current_enrolment, color, serie_id)
 		 VALUES (?, ?, ?, ?, ?, NULLIF(?, 0), ?, ?, ?, ?, ?, ?, NULLIF(?, 0))`,
-		event.Title, event.Description, veggtekst(event.StartTime), veggtekst(event.EndTime), event.Location, event.RoomID,
+		event.Title, event.Description, formatSQLiteDateTime(event.StartTime), formatSQLiteDateTime(event.EndTime), event.Location, event.RoomID,
 		event.Organizer, event.ClassType, event.TeacherName, event.Capacity, event.CurrentEnrolment, event.Color,
 		event.SerieID,
 	)
@@ -902,7 +902,7 @@ func (db *Database) LagSerie(timar []models.Event) (serieID int64, ider []int64,
 			`INSERT INTO events (title, description, start_time, end_time, location, room_id,
 				organizer, class_type, teacher_name, capacity, current_enrolment, color, serie_id)
 			 VALUES (?, ?, ?, ?, ?, NULLIF(?, 0), ?, ?, ?, ?, ?, ?, ?)`,
-			e.Title, e.Description, veggtekst(e.StartTime), veggtekst(e.EndTime), e.Location, e.RoomID,
+			e.Title, e.Description, formatSQLiteDateTime(e.StartTime), formatSQLiteDateTime(e.EndTime), e.Location, e.RoomID,
 			e.Organizer, e.ClassType, e.TeacherName, e.Capacity, e.CurrentEnrolment, e.Color, serieID,
 		)
 		if err != nil {
@@ -925,7 +925,7 @@ func (db *Database) LagSerie(timar []models.Event) (serieID int64, ider []int64,
 func (db *Database) UpdateSerieTeacher(serieID int64, lærar string, frå time.Time) error {
 	_, err := db.Conn.Exec(
 		"UPDATE events SET teacher_name = ? WHERE serie_id = ? AND end_time > ?",
-		lærar, serieID, veggtekst(frå),
+		lærar, serieID, formatSQLiteDateTime(frå),
 	)
 	return err
 }
@@ -951,12 +951,12 @@ func (db *Database) UpdateEventTeacher(eventID int64, lærar string) error {
 func (db *Database) UpdateSerieClassType(serieID int64, slag string, frå time.Time) error {
 	_, err := db.Conn.Exec(
 		"UPDATE events SET class_type = ? WHERE serie_id = ? AND end_time > ?",
-		slag, serieID, veggtekst(frå),
+		slag, serieID, formatSQLiteDateTime(frå),
 	)
 	return err
 }
 
-// Slagsortar gives the kinds already in use, once each.
+// ClassTypes gives the kinds already in use, once each.
 //
 // The field is free text — SlagKlasse washes it to a CSS hook, and an
 // unknown kind gets no colour rather than the wrong one — but free text
@@ -967,7 +967,7 @@ func (db *Database) UpdateSerieClassType(serieID int64, slag string, frå time.T
 // All classes, not only future ones: a kind that ran in spring is still a
 // kind the studio does, and that is exactly when you need to find it
 // again.
-func (db *Database) Slagsortar() ([]string, error) {
+func (db *Database) ClassTypes() ([]string, error) {
 	rows, err := db.Conn.Query(`
 		SELECT DISTINCT TRIM(class_type) FROM events
 		WHERE TRIM(COALESCE(class_type, '')) <> ''
@@ -993,7 +993,7 @@ func (db *Database) Slagsortar() ([]string, error) {
 func (db *Database) UpdateSerieDescription(serieID int64, tekst string, frå time.Time) error {
 	_, err := db.Conn.Exec(
 		"UPDATE events SET description = ? WHERE serie_id = ? AND end_time > ?",
-		tekst, serieID, veggtekst(frå),
+		tekst, serieID, formatSQLiteDateTime(frå),
 	)
 	return err
 }
@@ -1006,7 +1006,7 @@ func (db *Database) UpdateSerieDescription(serieID int64, tekst string, frå tim
 func (db *Database) UpdateSerieTitle(serieID int64, tittel string, frå time.Time) error {
 	_, err := db.Conn.Exec(
 		"UPDATE events SET title = ? WHERE serie_id = ? AND end_time > ?",
-		tittel, serieID, veggtekst(frå),
+		tittel, serieID, formatSQLiteDateTime(frå),
 	)
 	return err
 }
@@ -1019,7 +1019,7 @@ func (db *Database) UpdateSerieTitle(serieID int64, tittel string, frå time.Tim
 func (db *Database) UpdateSerieRoom(serieID, romID int64, namn string, frå time.Time) error {
 	_, err := db.Conn.Exec(
 		"UPDATE events SET room_id = NULLIF(?, 0), location = ? WHERE serie_id = ? AND end_time > ?",
-		romID, namn, serieID, veggtekst(frå),
+		romID, namn, serieID, formatSQLiteDateTime(frå),
 	)
 	return err
 }
@@ -1045,7 +1045,7 @@ func (db *Database) UtvidSerie(serieID int64, timar []models.Event) ([]int64, er
 			`INSERT INTO events (title, description, start_time, end_time, location, room_id,
 				organizer, class_type, teacher_name, capacity, current_enrolment, color, serie_id)
 			 VALUES (?, ?, ?, ?, ?, NULLIF(?, 0), ?, ?, ?, ?, ?, ?, ?)`,
-			e.Title, e.Description, veggtekst(e.StartTime), veggtekst(e.EndTime), e.Location, e.RoomID,
+			e.Title, e.Description, formatSQLiteDateTime(e.StartTime), formatSQLiteDateTime(e.EndTime), e.Location, e.RoomID,
 			e.Organizer, e.ClassType, e.TeacherName, e.Capacity, 0, e.Color, serieID,
 		)
 		if err != nil {
@@ -1072,8 +1072,8 @@ func (db *Database) SisteITimeserie(serieID int64, frå time.Time) (*models.Even
 	var e models.Event
 	rad := db.Conn.QueryRow(`SELECT `+eventKolonnar+eventFrå+`
 		WHERE e.serie_id = ? AND e.end_time > ?
-		ORDER BY e.start_time DESC, e.id DESC LIMIT 1`, serieID, veggtekst(frå))
-	err := skannTime(rad, &e)
+		ORDER BY e.start_time DESC, e.id DESC LIMIT 1`, serieID, formatSQLiteDateTime(frå))
+	err := scanEvent(rad, &e)
 	if err == sql.ErrNoRows {
 		return nil, nil
 	}
@@ -1091,7 +1091,7 @@ func (db *Database) SisteITimeserie(serieID int64, frå time.Time) (*models.Even
 func (db *Database) UpdateSerieCapacity(serieID int64, plassar int, frå time.Time) error {
 	_, err := db.Conn.Exec(
 		"UPDATE events SET capacity = NULLIF(?, 0) WHERE serie_id = ? AND end_time > ?",
-		plassar, serieID, veggtekst(frå),
+		plassar, serieID, formatSQLiteDateTime(frå),
 	)
 	return err
 }
@@ -1108,7 +1108,7 @@ func (db *Database) KrevLedigPlass(serieID int64, plassar int, frå time.Time) (
 		SELECT start_time, current_enrolment
 		FROM events
 		WHERE serie_id = ? AND end_time > ? AND current_enrolment > ?
-		ORDER BY start_time, id LIMIT 1`, serieID, veggtekst(frå), plassar).
+		ORDER BY start_time, id LIMIT 1`, serieID, formatSQLiteDateTime(frå), plassar).
 		Scan(&o.Start, &o.Paamelde)
 	if err == sql.ErrNoRows {
 		return nil, nil
@@ -1147,7 +1147,7 @@ func (db *Database) GetFutureEventsBySerie(serieID int64, frå time.Time) ([]Ser
 	rows, err := db.Conn.Query(
 		`SELECT id, start_time FROM events
 		 WHERE serie_id = ? AND end_time > ? ORDER BY start_time, id`,
-		serieID, veggtekst(frå),
+		serieID, formatSQLiteDateTime(frå),
 	)
 	if err != nil {
 		return nil, err
@@ -1190,7 +1190,7 @@ func (db *Database) FlyttFleire(flyttingar []Flytting) error {
 	for _, f := range flyttingar {
 		if _, err := tx.Exec(
 			"UPDATE events SET start_time = ?, end_time = ? WHERE id = ?",
-			veggtekst(f.Start), veggtekst(f.Slutt), f.EventID,
+			formatSQLiteDateTime(f.Start), formatSQLiteDateTime(f.Slutt), f.EventID,
 		); err != nil {
 			return err
 		}
@@ -1221,7 +1221,7 @@ func (db *Database) GetEventsForWeek(mondayDate time.Time, sjaårID int64) ([]mo
 		AND e.start_time < ?
 		AND `+synlegFor+`
 		ORDER BY e.start_time ASC, e.id ASC`,
-		veggtekst(mondayDate), veggtekst(nesteMåndag), sjaårID, sjaårID)
+		formatSQLiteDateTime(mondayDate), formatSQLiteDateTime(nesteMåndag), sjaårID, sjaårID)
 	if err != nil {
 		return nil, err
 	}
@@ -1815,7 +1815,7 @@ func (db *Database) KannByteMedlemskap(userID int64, newMembershipID int64, nå 
 	// cannot show you something you may not buy.
 	if newMembership.IsStudentSenior && !currentMembership.IsStudentSenior {
 		brukar, err := db.GetUserByID(userID)
-		if err != nil || !brukar.KvalifisertFor(nå) {
+		if err != nil || !brukar.IsEligibleAt(nå) {
 			return false, "Studentprisen krev at studioet hev sett beviset"
 		}
 	}
@@ -1923,7 +1923,7 @@ func (db *Database) PurchaseKlippekort(userID int64, packageID int64) error {
 func (db *Database) GetEventByID(eventID int64) (*models.Event, error) {
 	var event models.Event
 	rad := db.Conn.QueryRow(`SELECT `+eventKolonnar+eventFrå+` WHERE e.id = ?`, eventID)
-	if err := skannTime(rad, &event); err != nil {
+	if err := scanEvent(rad, &event); err != nil {
 		return nil, err
 	}
 	return &event, nil

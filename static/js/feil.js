@@ -1,5 +1,6 @@
-// Ein feil fraa tenaren ber ei melding i kroppen (handlers/berging.go
-// for panikk, svarFeil i handlers/feilsvar.go elles), men htmx byter
+// Ein feil fraa tenaren ber ei melding i kroppen
+// (handlers/web/recover.go for panikk, WriteError i
+// handlers/web/feilsvar.go elles), men htmx byter
 // ikkje inn feilsvar av seg sjølv. Utan dette stod lasteplassen og
 // snurra i all æva og innsendingsknappen gjorde berre ingen ting —
 // feilen fanst einast i nettverksfana. Meldingi skal standa der svaret

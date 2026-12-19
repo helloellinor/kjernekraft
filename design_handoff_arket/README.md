@@ -59,7 +59,7 @@ the *Klippet* page, which is a proposal and labelled as such; the shipped light
 band remains documented on the *Komponentar* page.
 
 The day-mark in `Dagmerke.dc.html` is rebuilt from the constants in
-`handlers/merkeform.go` (case 58×73, dial at 29,34, index track r=17.6, pie
+`handlers/view/merkeform.go` (case 58×73, dial at 29,34, index track r=17.6, pie
 r=14.7, hands 10.1 and 14.7). It is faithful to those numbers, but
 `merkeform.go` is the authority — the marks in `/arket` are drawn by the code
 itself.

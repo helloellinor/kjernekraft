@@ -57,7 +57,7 @@ type Event struct {
 }
 ```
 
-Alle felti i `Event` er store, av di både `handsamarar` og malane les dei.
+Alle felti i `Event` er store, av di både `handlers` og malane les dei.
 
 ### Merkelappar
 
@@ -233,7 +233,7 @@ for _, e := range hendingar {
 `e` er ein kopi av strukturen. Du endrar kopien, lykkja gjeng vidare, og
 kopien er burte.
 
-Slik gjer huset det i staden — `handsamarar/dashboard_components.go`:
+Slik gjer huset det i staden — `handlers/dashboard_components.go`:
 
 ```go
 for i := range klippekort {

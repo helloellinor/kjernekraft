@@ -42,7 +42,7 @@ curl -s http://localhost:18108/static/css/kjernekraft.css | head -30
 ```
 
 Det er 35 filer under `static/css/deler/`, sette saman i talrekkjefylgd av
-`handsamarar/stilark.go`, medan soknaden gjeng. Endra ei av dei, last sida på
+`handlers/stilark.go`, medan soknaden gjeng. Endra ei av dei, last sida på
 nytt, og endringi er der.
 
 ## 1.3 Tri kommandoar, og so er det ikkje meir
@@ -116,10 +116,10 @@ Opna `server.go` og les kommentaren yver `standardPort`:
 > The number is 108, the beads on a mala and the sun salutations in a full
 > round. A port you remember is a port you do not guess at.
 
-Engelsk. Men i `handsamarar/vike.go`, som du opnar i kapittel 6, stend det
+Engelsk. Men i `handlers/view/vike.go`, som du opnar i kapittel 6, stend det
 nynorsk.
 
-**Kommentarane stend midt i eit skifte.** I `handsamarar` blandar 22 filer dei
+**Kommentarane stend midt i eit skifte.** I `handlers` blandar 22 filer dei
 tvo måli, 29 er reint nynorske og 17 reint engelske. Det er ikkje ein tilstand
 nokon valde — det er ei umsetjing som stogga på halvvegen. `ARCHITECTURE.md`
 §9.4 og R1 handlar um kva ein skal gjera med henne.
@@ -152,4 +152,4 @@ kodebasen hev.
 - vita kvifor du møter tvo mål i kommentarane
 
 **Neste:** kapittel 2 tek dei minste delane — verdar, funksjonar og pakkar — og
-endar med at du kann lesa halve `handsamarar/slag.go` utan hjelp.
+endar med at du kann lesa halve `handlers/view/slag.go` utan hjelp.

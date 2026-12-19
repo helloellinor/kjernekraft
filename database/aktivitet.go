@@ -28,7 +28,7 @@ func (db *Database) AktivitetPerDagType(userID int64, frå, til time.Time) (map[
 		JOIN events e ON e.id = es.event_id
 		WHERE es.user_id = ?
 		  AND e.start_time >= ? AND e.start_time < ?
-		GROUP BY dag, slag`, userID, veggtekst(frå), veggtekst(til))
+		GROUP BY dag, slag`, userID, formatSQLiteDateTime(frå), formatSQLiteDateTime(til))
 	if err != nil {
 		return nil, err
 	}

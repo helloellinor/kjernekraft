@@ -19,7 +19,7 @@ func(next http.Handler) http.Handler
 Tak ein kloss, gjev ein kloss attende. Det er alt. Det finst ingen type som
 heiter `Middleware`, ingi lista å melda seg inn i, og ingi klasse å arva.
 
-Den einfelte i huset stend i `handsamarar/middleware.go`:
+Den einfelte i huset stend i `handlers/middleware.go`:
 
 ```go
 func RequireAuth(next http.Handler) http.Handler {
@@ -147,7 +147,7 @@ sjekk inni handsamaren, av di det ikkje finst nokon brukar å kjenna att.
 
 ## 3.5 Brukaren vert lesen éin gong
 
-Opna `WithUser` i `handsamarar/middleware.go`. Han er meld inn på
+Opna `WithUser` i `handlers/middleware.go`. Han er meld inn på
 `server.go:94`, **fyre kvar einaste rute**, so han gjeng alltid.
 
 Tri ting han gjer, og alle tri er verdt grunnen:
@@ -206,7 +206,7 @@ ikkje ein optimalisering; det var å fjerna ei avhengnad som ikkje trongst.
 
 ## 3.6 `Recoverer` er meir enn ein `recover()`
 
-Opna `handsamarar/berging.go`. Han gjer det du ventar — tek panikk, loggar
+Opna `handlers/web/recover.go`. Han gjer det du ventar — tek panikk, loggar
 stakken, svarar 500 — men han gjer noko meir, og det knyter seg beint til
 regelen i §2.3.
 
@@ -261,7 +261,7 @@ Skilnaden er kva blokk lina hans stend i.
 - finna ut kva løyve ein handsamar krev — med å slå upp innmeldingslina hans
 - skjøna korleis brukaren kjem frå økti til handsamaren utan eit basesøk per
   kall
-- opna `handsamarar/middleware.go` og lesa heile fila
+- opna `handlers/middleware.go` og lesa heile fila
 
 **Neste:** kapittel 4 spør kvifor handsamarane er *metodar* i det heile — og
 byrjar med å lata deg kjenna problemet dei løyser.

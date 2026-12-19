@@ -48,7 +48,7 @@ var p *User             // C++: User* p;
 Inside a function you almost always use `:=` instead, which declares and infers:
 
 ```go
-user := brukaren(r)              // handsamarar/dashboard_components.go
+user := brukaren(r)              // handlers/dashboard_components.go
 lang := GetLanguageFromRequest(r)
 ```
 
@@ -71,7 +71,7 @@ Named parameters of the same type collapse: `func f(a, b int)`.
 A struct is a plain aggregate, like a C++ `struct` with no access control:
 
 ```go
-// handsamarar/app.go
+// handlers/app.go
 type App struct {
     DB *database.Database
     Nå func() time.Time
@@ -82,7 +82,7 @@ A "method" is a free function with an extra parameter written *before* the name.
 That parameter is called the receiver:
 
 ```go
-// handsamarar/dashboard.go
+// handlers/dashboard.go
 func (a *App) ElevDashboard(w http.ResponseWriter, r *http.Request) {
     // `a` is just a parameter. There is no implicit `this`.
 }
@@ -107,7 +107,7 @@ composition — embed a struct and its methods are promoted.
 zeroed (§7). The convention is a package-level function returning one:
 
 ```go
-// handsamarar/app.go
+// handlers/app.go
 func NyApp(db *database.Database) *App {
     return &App{
         DB: db,
@@ -200,7 +200,7 @@ A **slice** is a view onto an array: pointer, length, capacity. It is the
 `std::vector` of Go, but it's a *view*, so slicing shares memory.
 
 ```go
-// handsamarar/slag.go
+// handlers/view/slag.go
 func slagUtanKrok() []string {
     ut := make([]string, len(slagKlassane))   // length 4, all ""
     for i, k := range slagKlassane {
@@ -301,7 +301,7 @@ Functions that can fail return it as the last value, and you check it
 immediately:
 
 ```go
-// handsamarar/dashboard_components.go — a whole real handler
+// handlers/dashboard_components.go — a whole real handler
 func (a *App) UserSignups(w http.ResponseWriter, r *http.Request) {
     user := brukaren(r)
     lang := GetLanguageFromRequest(r)
@@ -332,11 +332,11 @@ Adding that is a separate, worthwhile pass.
 
 **`panic` exists** and is *not* an exception. It's for "this should be
 impossible" — it unwinds and crashes the process. `recover()` inside a `defer`
-catches it, which is exactly what `berging.go` does so a bug in one handler
+catches it, which is exactly what `recover.go` does so a bug in one handler
 returns a 500 instead of killing the server. You will see one deliberate panic:
 
 ```go
-// handsamarar/session.go
+// handlers/web/session.go
 func brukaren(r *http.Request) *models.User {
     user := GetUserFromSession(r)
     if user == nil {
@@ -390,7 +390,7 @@ provides.
 
 **Visibility is capitalisation.** `func AdminPage` is exported from the package;
 `func sidedata` is not. There is no `private`. The package is the unit of
-encapsulation — which is exactly why `handsamarar` being one flat package of 81
+encapsulation — which is exactly why `handlers` being one flat package of 81
 files matters (`ARCHITECTURE.md` §4.1).
 
 **Struct tags** are metadata strings read by reflection, mostly for JSON:
@@ -406,7 +406,7 @@ type Event struct {
 **`iota`** is an auto-incrementing constant generator:
 
 ```go
-// handsamarar/session.go
+// handlers/web/session.go
 type ctxKey int
 const (
     userCtxKey ctxKey = iota   // 0
@@ -516,10 +516,10 @@ Two syntax details worth naming:
 
 ## Where to read next
 
-1. `handsamarar/app.go` — 37 lines, and it's the type everything hangs off.
+1. `handlers/app.go` — 37 lines, and it's the type everything hangs off.
 2. `database/timekolonnar.go` — §11 above, in full.
-3. `handsamarar/sidedata.go` — a typed constant, a map, and a merge. Short.
-4. `handsamarar/middleware.go` — every middleware in one file; read it after
+3. `handlers/web/sidedata.go` — a typed constant, a map, and a merge. Short.
+4. `handlers/middleware.go` — every middleware in one file; read it after
    `ARCHITECTURE.md` §2.3.
 5. `models/event.go` — structs, tags, and value receivers.
 

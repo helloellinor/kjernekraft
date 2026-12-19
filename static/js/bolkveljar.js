@@ -4,7 +4,7 @@
 // ting: dei gøymde bolkar, dei skreiv ein hash i adressa, og dei batt
 // seg upp att for kvart sidebyte. Dei tvo siste er tenaren sitt arbeid
 // no — `?fane=` i adressa, éin bolk teikna — og fanone i huset er
-// vanlege lenkjor. Sjaa handsamarar/faner.go og common/faner.html.
+// vanlege lenkjor. Sjaa handlers/view/faner.go og common/faner.html.
 //
 // Att stend éin bruk som ikkje kann vera ei lenkja: brytaren i
 // timestyringi som segjer um du held paa heile rekkja eller den eine

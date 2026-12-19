@@ -48,12 +48,12 @@ so lesaren ser kvar han skal, og so byggjer me upp dit.
 | | Kapittel | Endar på fila | Innfører |
 |---|---|---|---|
 | 1 | Orientering | `go run .` | pakke, dei tri kommandoane, kvar me skal |
-| 2 | Verdar, funksjonar og pakkar | `handsamarar/slag.go` | `:=`/`var`, typar etter namn, funksjonssignatur, snitt, `append`, **kart**, `range`, `_`, streng |
+| 2 | Verdar, funksjonar og pakkar | `handlers/view/slag.go` | `:=`/`var`, typar etter namn, funksjonssignatur, snitt, `append`, **kart**, `range`, `_`, streng |
 | 3 | Strukturar, felt og metodar | `models/event.go` | struktur, felt, verdmottakar, peikar, peikarmottakar, stor/liten fyrstebokstav |
 | 4 | Nullverdet | `models/event.go` att | nullverd, `nil`, ingen konstruktørar, fyrste smaken av sentinel-problemet |
 | 5 | Grensesnitt | `database/timekolonnar.go` | grensesnitt, implisitt stetting, `error` som det fyrste dømet, `radskannar` |
-| 6 | Feil er verdar | `handsamarar/vike.go` + ein liten basefunksjon | fleire returverd, `if err != nil`, `defer`, `panic` kort |
-| 7 | Lukkingar og funksjonar som verdar | `handsamarar/app.go` + resten av `slag.go` | funksjonstypar, lukkingar, `App.Nå` |
+| 6 | Feil er verdar | `handlers/view/vike.go` + ein liten basefunksjon | fleire returverd, `if err != nil`, `defer`, `panic` kort |
+| 7 | Lukkingar og funksjonar som verdar | `handlers/app.go` + resten av `slag.go` | funksjonstypar, lukkingar, `App.Nå` |
 
 **Andre rettingi:** kart høyrde heime i kapittel 2 attmed snitt — dei er baae
 grunnleggjande samlingar, og kapittel 4 treng kartet for å syna at eit

@@ -45,7 +45,7 @@ these, and this section becomes the rulebook (the ARKET of the machinery):
 | load a fragment into a div | `hx-get` + `hx-trigger="load"` | both hand-written `hent()`s are gone (2026-08-31) |
 | confirm a destructive press | `data-stadfest` (`stadfest.js`) | also `confirm()` ×2 and ad-hoc disable-on-click |
 | show a server error to the user | one channel: `.svar[role=status]` + `.gale`, fed by `svarFeil` + `feil.js` | **nine** distinct client-side mechanisms, incl. `alert()` and an unstyled `.message` block |
-| tabs | `faner` partial + `?fane=` read in Go (`handsamarar/faner.go`) | *was* 3 hand-written tab strips, 16 hand-written panels, 3 controllers; `faner.js` is gone as of 2026-08-31, `dagfokus.js` and `folk.js` still filter with `.fane` buttons of their own |
+| tabs | `faner` partial + `?fane=` read in Go (`handlers/view/faner.go`) | *was* 3 hand-written tab strips, 16 hand-written panels, 3 controllers; `faner.js` is gone as of 2026-08-31, `dagfokus.js` and `folk.js` still filter with `.fane` buttons of their own |
 | a small popover | `veljar(knapp, meny)` (to write) | 4 copies of the same open/outside-click/aria dance |
 | a translated string in JS | `data-t-*` on the target element | 4 incompatible conventions (`toJS`, `data-t-*`, `ADMIN_TEXTS`, inline `'{{t}}'`) |
 | load templates in a test | `lastMalane` (`loyvemerke_test.go:12`) | 3 competing idioms across 12 sites, one of which mutates cwd and the singleton |
@@ -184,7 +184,7 @@ the specimen sheet). The problems are structural.
 - **F26 — the func map carries 42 helpers**: 7 dead (`translate` is a
   byte-for-byte duplicate of `t` with 0 uses vs 539), 13 used once, five
   time-formatters where one would do, and 7 date-name helpers split between
-  hardcoded-Norwegian tables and the key-based `vekedagnykel`/`maanadnykel`
+  hardcoded-Norwegian tables and the key-based `weekdayKey`/`monthKey`
   regime — `norskDatoAar` emits Norwegian month names on pages rendered in
   three languages. `toJS` is a hand-rolled escaper that misses `<`, `&`,
   U+2028/9.
@@ -235,8 +235,8 @@ the specimen sheet). The problems are structural.
 
 - ~~**B1 — every 4xx error is invisible to the user.**~~ **Fixed
   2026-08-29.** `feil.js` swaps on ≥ 400 now, and `svarFeil`
-  (`handlers/feilsvar.go`) is the one door an error leaves through:
-  localized, htmx gets `berging.go`'s div, everyone else plain text. The
+  (`handlers/web/feilsvar.go`) is the one door an error leaves through:
+  localized, htmx gets `recover.go`'s div, everyone else plain text. The
   middleware denials (401/403/CSRF) and the whole registration flow go
   through it, with `ErrEpostIBruk`/`ErrTelefonIBruk` sentinels so the two
   conflicts the user can act on get their own words. The remaining ~240
@@ -337,7 +337,7 @@ In order. Each step ships alone and the tests stay green after it. Steps
    `MinProfilHandler`, `InnsjekkLaasHandler`) keep their method
    branches — those are reachable.
 2. **One error channel, end to end.** Write `svarFeil` (localized,
-   htmx-aware, `berging.go`'s div shape); migrate the 248 `http.Error`
+   htmx-aware, `recover.go`'s div shape); migrate the 248 `http.Error`
    sites file by file; widen `feil.js` to ≥ 400; collapse the nine client
    mechanisms onto `.svar`/`.gale`; delete the `alert()`s. Fixes B1 and the
    three-language error soup in one motion.
@@ -345,7 +345,7 @@ In order. Each step ships alone and the tests stay green after it. Steps
    side)`; migrate the 6+2 hand-rolled renders onto
    `renderPage`/`teiknFragmentFraa`; make `CurrentPage` a typed constant so
    `base.html`'s script matching can't miss. Then the partials:
-   `endringsdokk`, `fanerom`, the loading shell, one empty-state class.
+   `unsavedChangesBar`, `fanerom`, the loading shell, one empty-state class.
 4. **One DB idiom set.** `db.tx(fn)` (fixes B3); `eventKolonner` +
    `scanEvent` (fixes B4); `veggtekst` at the 4 bypasses + `lesTid` (fixes
    B6); `svarJSON`/`heiltal` on the handler side; `ErrIkkjeFunne` + `%w`.

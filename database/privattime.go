@@ -131,7 +131,7 @@ func (db *Database) BokPrivatTime(eventID, userID int64, nå time.Time) error {
 	// itself whether it is already taken.
 	if _, err := tx.Exec(`
 		INSERT OR IGNORE INTO event_signups (event_id, user_id, signup_date)
-		VALUES (?, ?, ?)`, eventID, userID, veggtekst(nå)); err != nil {
+		VALUES (?, ?, ?)`, eventID, userID, formatSQLiteDateTime(nå)); err != nil {
 		return err
 	}
 	if _, err := tx.Exec(`
@@ -162,7 +162,7 @@ func (db *Database) BokPrivatTime(eventID, userID int64, nå time.Time) error {
 		  AND uk.is_active = TRUE AND uk.remaining_klipp > 0
 		  AND uk.expiry_date > ?
 		ORDER BY uk.expiry_date ASC
-		LIMIT 1`, userID, PTKategori, veggtekst(nå)).Scan(&kortID)
+		LIMIT 1`, userID, PTKategori, formatSQLiteDateTime(nå)).Scan(&kortID)
 	if err == sql.ErrNoRows {
 		// Ingen klipp. Økta stend; ingi skuld vert skrivi.
 		return tx.Commit()

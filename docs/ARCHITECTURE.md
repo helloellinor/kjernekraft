@@ -303,7 +303,7 @@ func (a *App) ElevDashboard(w http.ResponseWriter, r *http.Request) { ... }
 `a` is an ordinary parameter that happens to be written before the name. The
 `*` makes it a pointer, so all 80 methods share one `App` rather than 80 copies.
 
-`App` itself is four lines (`handsamarar/app.go`):
+`App` itself is four lines (`handlers/app.go`):
 
 ```go
 type App struct {
@@ -418,7 +418,7 @@ The parts this project uses:
   `template_manager.go` assembles a set per page: base layout, then every
   component and module, then the page file.
 - **`FuncMap`** — a map of names to Go functions callable from templates.
-  `getTemplateFuncs()` registers about a dozen: `slagklasse` (turn a raw
+  `getTemplateFuncs()` registers about a dozen: `classTypeClass` (turn a raw
   `class_type` into a CSS hook), the mark geometry (`markViewBox`, `markWidth`,
   `markHeight`), `asset` for cache-busting URLs, and øre→kroner money
   formatting. Anything needing arithmetic or lookup belongs here, not in the
@@ -479,7 +479,7 @@ If you already know Go, these are the things worth flagging:
 2. **Templates are parsed per request in development and cached in production**,
    rather than embedded with `//go:embed`. This is what makes the no-build-step
    property real, at the cost of the binary not being self-contained — it needs
-   `templates/`, `static/` and `mål/` on disk beside it.
+   `templates/`, `static/` and `locales/` on disk beside it.
 3. **No `context` propagation into the database layer.** No `QueryContext`, no
    cancellation. A client that disconnects mid-request leaves the query running
    to completion.
@@ -513,7 +513,7 @@ document, because almost every naming decision below sits somewhere on it.
     ├─ RequireAdmin           ├─ route groups; being in the group IS the permission
     ├─ RequireDevelopment     ┘
     ▼
-  handsamarar ─── *App methods, one per route
+  handlers ─── *App methods, one per route
     │              reads the user from the context, never from the database
     │
     ├──▶ database ─── *Database methods; every query in the program lives here
@@ -575,21 +575,21 @@ The mechanism is §2.5. The consequences:
 | Package | Size | Holds |
 |---|---:|---|
 | `server.go` | ~300 lines | the router, and therefore the access model |
-| `handsamarar/` | ~12,300 lines | 68 HTTP handlers as `*App` methods, plus view-model building |
-| `handsamarar/templates/` | 53 files | the HTML |
-| `handsamarar/modules/` | 2 files | view-model structs for two reusable blocks |
-| `handsamarar/config/` | — | settings, notably the injectable clock and the timezone |
+| `handlers/` | ~12,300 lines | 68 HTTP handlers as `*App` methods, plus view-model building |
+| `handlers/templates/` | 53 files | the HTML |
+| `handlers/modules/` | 2 files | view-model structs for two reusable blocks |
+| `handlers/config/` | — | settings, notably the injectable clock and the timezone |
 | `database/` | ~6,200 lines | 109 `*Database` methods, the schema, and the migrations |
 | `models/` | ~470 lines | the shapes that cross the database↔template boundary |
 | `yogo/` | ~1,030 lines | the Yogo API client |
-| `mål/` | 3 × 708 keys | translations: `nn` (default), `nb`, `en` |
+| `locales/` | 3 × 708 keys | translations: `nn` (default), `nb`, `en` |
 | `static/css/deler/` | 35 files | the stylesheet, served as one file |
 | `static/js/` | 17 files | small behaviours; htmx plus one script per concern |
 | `cmd/hent-timeplan` | — | imports the schedule from Yogo |
 | `cmd/tryggjing` | — | takes a safe backup while the server runs |
 | `test/`, `scripts/` | — | test-data seeding, property tests, one-off scripts |
 
-### 4.1 `handsamarar` is one flat package
+### 4.1 `handlers` is one flat package
 
 81 files (54 source, 27 test) in a single namespace. Three consequences:
 
@@ -608,13 +608,13 @@ The files divide into three unlabelled kinds, which would be the natural seams:
    These have no HTTP in them at all, and they are where nearly all the existing
    tests are, precisely *because* they were the only testable part.
 3. **Infrastructure** — `middleware.go`, `session.go`, `template_manager.go`,
-   `localization.go`, `stilark.go`, `berging.go`, `fragment.go`.
+   `localization.go`, `stilark.go`, `recover.go`, `fragment.go`.
 
 ### 4.2 `database` is a god object with a good habit
 
 - 109 methods on one `*Database` type wrapping a single `*sql.DB`.
 - **The good habit:** every query in the program lives in this package. There is
-  no SQL in `handsamarar`. That boundary is real and unbroken, and it is the
+  no SQL in `handlers`. That boundary is real and unbroken, and it is the
   best structural property the codebase has.
 - **The bad habit:** the type knows about memberships, klippekort, events,
   groups, permissions, discounts, private classes, attendance and messages.
@@ -736,7 +736,8 @@ buying anything and without appearing in the price list where members choose.
 
 - Values are stored as `"2026-08-27 16:30:00"` — the clock on the studio wall,
   no offset.
-- `handsamarar/tid.go` owns the conversion; `veggtekst()` formats a `time.Time`
+- `handlers/web/tid.go` owns the conversion; `formatSQLiteDateTime()`
+  (`database/database.go`) formats a `time.Time`
   for storage.
 - Do not do zone arithmetic across this boundary without reading that file. A
   query comparing a stored value against a zone-aware `time.Time` will be wrong
@@ -787,7 +788,7 @@ codebase. With it, the signup response could tell the page to refresh those two
 elements, and this endpoint would be unnecessary.
 
 More broadly, htmx is spoken thinly here. The request header `HX-Request` is
-read in three production sites — `berging.go:50`, `middleware.go:92`,
+read in three production sites — `recover.go:50`, `middleware.go:92`,
 `feilsvar.go:24`, all of them answering "is this a fragment request, so should
 the error be a fragment too?" The response headers `HX-Redirect`, `HX-Trigger`
 and `HX-Refresh` appear **nowhere**. htmx is used as a fetch-and-swap library
@@ -800,7 +801,7 @@ and little more, and `Heimehovud` is the cost of that.
 ### 7.1 One stylesheet, many files
 
 `static/css/deler/*.css` are numbered by layer and concatenated by
-`handsamarar/stilark.go` into a single response at
+`handlers/stilark.go` into a single response at
 `/static/css/kjernekraft.css`.
 
 - One `<link>`, one fetch, no `@import` chain loading in rounds, no build step.
@@ -845,7 +846,7 @@ too, for highlighting the active nav item.
 
 ### 7.5 Every visible string is a translation key
 
-- `{{t .Lang "bolk.nykel"}}`, present in all three files under `mål/`, 708 keys
+- `{{t .Lang "bolk.nykel"}}`, present in all three files under `locales/`, 708 keys
   in each.
 - `TestMalaneBedBerreUmNyklarSomFinst` fails if a template asks for a key that
   does not exist. `TestIngenUmsetjingErTom` fails if a key exists but is empty.
@@ -882,7 +883,7 @@ This is the part an outside reader needs and cannot currently get.
 | **privattime** | a class reserved for one person | `events.private_user_id`, `privattime.go` |
 | **svart medlemskap** | the invisible "Black" membership, derived from a permission | `svartmedlem.go`, `--svartkort` |
 | **vike** | week | `vike.go`, `veketal.js`, `VikorIAaret` |
-| **mål** | language | the `mål/` directory, `localization.go` |
+| **mål** | language | the `locales/` directory, `localization.go` |
 | **produktnamn** | a product's display name, per language | `produktnamn` table |
 | **ledig** | available (a free seat) | `ledige.go`, `LedigPlass`, `Event.Ledige()` |
 
@@ -924,14 +925,14 @@ Eight problems, worst first.
 
 ### 9.1 `Session` means two different things in one package
 
-- `handsamarar/timeplanbolk.go:27` — `type Session struct` is **a class as it
+- `handlers/view/timeplanbolk.go:28` — `type Session struct` is **a class as it
   runs on one particular day**: `Event`, `Day`, `Date`, `DayName`, `IsToday`,
   `IsPast`.
-- `handsamarar/session.go` — `sessionStore`, `sessionName`, `sessionUserID`,
+- `handlers/web/session.go` — `sessionStore`, `sessionName`, `sessionUserID`,
   `GetUserFromSession`, `SetUserInSession`, and the user-visible error string
   `"Session error"` are **the HTTP login session**.
 
-Both live in package `handsamarar`, so both are in scope everywhere. This is the
+Both live in package `handlers`, so both are in scope everywhere. This is the
 most dangerous name in the codebase: both readings are plausible at every site,
 and Go will not warn you. `AvailableSessions` returns the first kind;
 `"Session error"` refers to the second; they sit forty lines apart in
@@ -980,14 +981,14 @@ Of the 70 exported `*App` methods: **40 English-only**, **20 Norwegian-only**,
 `PurchaseKlippekort`, `AdminPrisar`, `AdminReglar`, `AdminKlippeprisar`,
 `UserKlippekort`, `ShuffleUserKlippekort`, `Heimehovud`, `Gruppemedlem`.
 
-The same split runs through the comments — 22 files in `handsamarar` mix Nynorsk
+The same split runs through the comments — 22 files in `handlers` mix Nynorsk
 and English prose, 29 are Nynorsk-only, 17 English-only — and through the
 database, where `database.go` is an older English layer and the per-feature files
 are the newer Nynorsk one.
 
-### 9.5 `mål` means two things
+### 9.5 `locales` means two things
 
-`mål` is the translations directory and the Nynorsk word for *language*. It is
+`locales` is the translations directory and the Nynorsk word for *language*. It is
 also the ordinary word for *target*, used that way as a parameter:
 `vekedagssteg(frå time.Weekday, mål int)` in `admin_classes.go:285`.
 
@@ -1126,7 +1127,7 @@ distinction becomes visible at the call site and in `server.go`. Resolves §9.6.
 `GetMembershipRules`/`SaveMembershipRules` keeps the prefix; the pair is the
 point. `GetAllEvents` becomes `AlleTimar`. Resolves §9.7.
 
-### R7 — `mål` is only ever the language
+### R7 — `locales` is only ever the language
 
 Rename the parameter in `vekedagssteg` to `til`. Resolves §9.5.
 
@@ -1194,7 +1195,7 @@ applied before the `Event`/`Time` decision lands.
    `private_user_id` are three concepts sharing a row (§5.2). Splitting them is
    a design question, not a rename — and the only item here that changes the
    schema.
-4. **Does `handsamarar` stay one package?** 81 files in one namespace (§4.1).
+4. **Does `handlers` stay one package?** 81 files in one namespace (§4.1).
    Splitting by audience — `elev`, `admin`, `innsjekk`, plus a shared `vising`
    for the view-model builders — would give it boundaries, and would have made
    §9.1 impossible.
@@ -1216,13 +1217,13 @@ applied before the `Event`/`Time` decision lands.
 ## Appendix A — where to start reading
 
 1. `server.go` — the whole surface and the whole access model, in one file.
-2. `handsamarar/app.go` and `handsamarar/sidedata.go` — the seam and the page
+2. `handlers/app.go` and `handlers/web/sidedata.go` — the seam and the page
    contract. Both are short.
 3. `database/timekolonnar.go` — the canonical class query, and the comment
    explaining what drifted before it existed.
-4. `handsamarar/middleware.go` — every middleware in the program, in one file,
+4. `handlers/middleware.go` — every middleware in the program, in one file,
    in the order they wrap.
-5. `handsamarar/timeplanbolk.go` — the densest domain logic and the best example
+5. `handlers/view/timeplanbolk.go` — the densest domain logic and the best example
    of the house comment style.
 6. `docs/ARKET.md` — binding for anything visual.
 

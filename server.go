@@ -2,7 +2,7 @@ package main
 
 import (
 	"cmp"
-	"kjernekraft/handsamarar/kjerne"
+	"kjernekraft/handlers/web"
 	"log"
 	"net"
 	"net/http"
@@ -14,8 +14,8 @@ import (
 	"github.com/go-chi/chi/v5/middleware"
 
 	"kjernekraft/database"
-	"kjernekraft/handsamarar"
-	"kjernekraft/handsamarar/config"
+	"kjernekraft/handlers"
+	"kjernekraft/handlers/config"
 )
 
 // standardPort is 18108 and not 8080.
@@ -38,14 +38,14 @@ func main() {
 	settings := config.GetInstance()
 	log.Printf("Application started with timezone: %s", settings.GetTimezone())
 
-	// Keep backward compatibility with kjerne.OsloLoc
-	kjerne.OsloLoc = settings.GetLocation()
+	// Keep backward compatibility with web.OsloLoc
+	web.OsloLoc = settings.GetLocation()
 
 	// Økti fyrst: manglar nykelen, skal me ikkje starta i det heile.
-	if err := handsamarar.InitializeSessionStore(); err != nil {
+	if err := handlers.InitializeSessionStore(); err != nil {
 		log.Fatalf("økt: %v", err)
 	}
-	if handsamarar.IsDevelopment() {
+	if handlers.IsDevelopment() {
 		log.Println("KJERNEKRAFT_ENV=development — testdata-rutor er opne og kakone gjeng utan Secure")
 	}
 
@@ -67,7 +67,7 @@ func main() {
 	if err := db.MigrerProduktnamn(); err != nil {
 		log.Fatal(err)
 	}
-	app := handsamarar.NyApp(db)
+	app := handlers.NyApp(db)
 
 	r := chi.NewRouter()
 	r.Use(middleware.Logger)
@@ -91,14 +91,14 @@ func main() {
 	//
 	// Ours rather than chi's: chi wrote 500 without a body, and only when the
 	// panic came before the first byte — handlers stream templates straight
-	// out, so it rarely did. See handlers/berging.go.
-	r.Use(handsamarar.Recoverer)
+	// out, so it rarely did. See handlers/web/recover.go.
+	r.Use(handlers.Recoverer)
 
 	// In development nothing should be cached — not the pages, not the
 	// fragments htmx fetches. Static files got no-store, but the HTML did not,
 	// so you could sit looking at a page drawn while a template was broken
 	// long after it was fixed. The page *looks* right; it is just old.
-	if handsamarar.IsDevelopment() {
+	if handlers.IsDevelopment() {
 		r.Use(func(next http.Handler) http.Handler {
 			return http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
 				w.Header().Set("Cache-Control", "no-store, must-revalidate")
@@ -107,7 +107,7 @@ func main() {
 		})
 	}
 	r.Use(app.WithUser)
-	r.Use(handsamarar.CSRF)
+	r.Use(handlers.CSRF)
 
 	// Serve static files.
 	//
@@ -128,16 +128,16 @@ func main() {
 	// Stilarket kjem fyre filtenaren: han er sett saman av mange filer
 	// under static/css/deler/, men hev framleis éi adresse. Sjå
 	// handlers/stilark.go.
-	r.Get("/static/css/kjernekraft.css", app.Stilark)
+	r.Get("/static/css/kjernekraft.css", app.ServeCSSBundle)
 	// Og skripti like eins: nitten filer under static/js/, éi adressa.
 	// Sjå handlers/skriptet.go.
-	r.Get("/static/js/kjernekraft.js", app.Skriptet)
+	r.Get("/static/js/kjernekraft.js", app.ServeJSBundle)
 
 	statiske := http.StripPrefix("/static/", http.FileServer(http.Dir("./static/")))
 	r.Handle("/static/*", http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
 		if strings.HasPrefix(req.URL.Path, "/static/fonts/") {
 			w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
-		} else if !handsamarar.IsDevelopment() && req.URL.Query().Get("v") != "" &&
+		} else if !handlers.IsDevelopment() && req.URL.Query().Get("v") != "" &&
 			(strings.HasPrefix(req.URL.Path, "/static/css/") || strings.HasPrefix(req.URL.Path, "/static/js/")) {
 			// Malane legg eit innhaldsavtrykk på CSS- og JS-adressene. Ein
 			// ny utgåve får ny adresse, så denne kan trygt bufrast hardt.
@@ -148,12 +148,12 @@ func main() {
 			// kvar sida heller. Eit minutt: endringar syner seg medan du
 			// framleis hugsar kva du gjorde, og ingen navigasjon kostar
 			// ei ny henting.
-			if handsamarar.IsDevelopment() {
+			if handlers.IsDevelopment() {
 				w.Header().Set("Cache-Control", "public, max-age=60")
 			} else {
 				w.Header().Set("Cache-Control", "public, max-age=604800")
 			}
-		} else if handsamarar.IsDevelopment() {
+		} else if handlers.IsDevelopment() {
 			w.Header().Set("Cache-Control", "no-store, must-revalidate")
 		}
 		statiske.ServeHTTP(w, req)
@@ -188,7 +188,7 @@ func main() {
 
 	// ---- innlogga rutor ----
 	r.Group(func(r chi.Router) {
-		r.Use(handsamarar.RequireAuth)
+		r.Use(handlers.RequireAuth)
 
 		r.Get("/users/payment-methods", app.GetUserPaymentMethods)
 
@@ -245,7 +245,7 @@ func main() {
 	// ---- administrasjon ----
 	// Løyvet vert lesi or basen for kvar soknad, ikkje or kaka.
 	r.Group(func(r chi.Router) {
-		r.Use(handsamarar.RequireAdmin)
+		r.Use(handlers.RequireAdmin)
 
 		r.Get("/admin", app.AdminPage)
 		r.Post("/api/admin/loyve", app.SettLøyve)
@@ -283,7 +283,7 @@ func main() {
 	// KJERNEKRAFT_ENV=development, so they cannot be reached in production
 	// even if someone calls them.
 	r.Group(func(r chi.Router) {
-		r.Use(handsamarar.RequireDevelopment)
+		r.Use(handlers.RequireDevelopment)
 
 		r.Post("/api/shuffle-test-data", app.ShuffleTestData)
 		r.Post("/api/shuffle-memberships", app.ShuffleMemberships)
@@ -295,11 +295,11 @@ func main() {
 		// Verkstaden. Han skriv ingen ting, men han syner heile
 		// stilarket på ei sida, og det er ikkje noko ein brukar
 		// treng koma til.
-		r.Get("/arket", app.Arket)
+		r.Get("/arket", app.StyleGuide)
 	})
 
 	// The port comes from the environment. It was ":8080" written in here
-	// while ./køyr set PORT as though that did something — the script used the
+	// while ./dev.sh set PORT as though that did something — the script used the
 	// number to look up who held the port while the server bound 8080 whatever
 	// you said. The two agreed until the day somebody tried something else.
 	port := cmp.Or(os.Getenv("PORT"), standardPort)

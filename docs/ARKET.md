@@ -37,7 +37,7 @@ the button's radius.)
 A hex value in a component works in one theme and lies in the other.
 
 ```sh
-grep -rn 'style="[^"]*#' handsamarar/templates/    # must print nothing
+grep -rn 'style="[^"]*#' handlers/templates/    # must print nothing
 ```
 
 Three theme states, and every token must be written in all three:
@@ -58,7 +58,7 @@ inside an expression nobody can grep for.
 
 Every flat colour is written **once**, as `--l-*` for light and `--m-*` for dark
 in `00-palett.css`; the four blocks in `00-token.css` only assign meaning to
-them. `handlers/prover/palett_test.go` holds the line both ways: a `--l-*`/`--m-*`
+them. `handlers/prove_palett_test.go` holds the line both ways: a `--l-*`/`--m-*`
 *declaration* in the token file fails, and so does a `var(--l-noko)` the palette
 never declares — an unset custom property is not an error, it is an invisible
 one. The
@@ -145,9 +145,9 @@ class, and the map lives in `00-palett.css` beside the values it points at:
 .slag-reformer { --slagfarge: var(--slag-reformer); }
 ```
 
-**The kinds are one list, in `handlers/slag.go`, and nowhere else.** They were
+**The kinds are one list, in `handlers/view/slag.go`, and nowhere else.** They were
 four: an allow-list in `aktivitet.go`, the stack order beside it, the map above,
-and — worst — `slagklasse` in `template_manager.go`, which had no list at all
+and — worst — `classTypeClass` in `template_manager.go`, which had no list at all
 and returned `"slag-" + washed(anything)`. So the board and the home page did not
 agree: an unknown type got no class on the board, and `class="… slag-hotyoga"` on
 the home page — a class nobody has drawn, which `scripts/daude-klassar.sh` cannot
@@ -471,8 +471,8 @@ Never choose the two separately.
 Need `h5`? The page carries too much and should be split.
 
 ```sh
-grep -rnE '<h[1-6]( [^>]*)?>' handsamarar/templates/ | grep -v 'class='   # nothing
-for f in handsamarar/templates/pages/*.html; do echo "$(grep -c '<h1' $f) $f"; done  # max 1
+grep -rnE '<h[1-6]( [^>]*)?>' handlers/templates/ | grep -v 'class='   # nothing
+for f in handlers/templates/pages/*.html; do echo "$(grep -c '<h1' $f) $f"; done  # max 1
 ```
 
 ---
@@ -637,7 +637,7 @@ cannot ask.
 ## 7. Words
 
 Every string is a translation key: `{{t .Lang "bolk.nykel"}}`, and the key exists
-in all three files under `mål/`. A hardcoded string exists in one language and
+in all three files under `locales/`. A hardcoded string exists in one language and
 nobody notices until someone switches.
 
 - A button is a **verb in sentence case**: «Lag timen», not «LAG TIMEN».
@@ -717,9 +717,9 @@ grows nowhere else: a mark standing large on every page is a background.
 | `.bolkhovud` + `.sikt` | **a compartment that filters puts the controls on the heading line, right-justified against its `<h2>`** (added 2026-08-28). Not a row of their own underneath: a filter is a setting on something you are already looking at, not a question to answer before you get to it — a row underneath makes three lines to read (title, question, answer) before the content. `.bolkhovud` is the line; it takes the hairline off `.section-title` and carries it itself, because a rule that stops at the width of the word is not a section rule. Right-justify with `justify-content: space-between`, never `margin-left: auto` — the difference only shows when the line wraps on a narrow screen, where an auto margin keeps the control pinned right while it sits alone on its own line, floating in space. **Two things will silently push the heading off the baseline of the section beside it, and both must be handled:** (1) `:where(h2,h3,h4) + *` in the token block gives 12px of top margin to whatever follows a heading — correct in normal flow, wrong here, where the control sits *beside* the heading and `gap` already owns the spacing; `.bolkhovud > * { margin: 0 }` clears it. (2) Align the row `center`, not `baseline` — Chrome takes a `<select>`'s baseline from the **bottom edge of its box**, not its text, so a baseline row drags the heading down to meet a baseline that is not where the type is. Either one alone leaves two equally-sized `<h2>`s in adjacent columns sitting at different heights, reading as two different ranks. Measure it: both headings' `getBoundingClientRect().top` must match, and so must the bottoms of their two hairlines. **A third thing breaks it, and it is the one that actually shipped:** two `.bolkhovud` side by side whose controls are *different kinds*. One column's heading carried naked `<select>`s and the other only a `<span>`, and a select's box is taller than a span's — so the two hairlines landed at different heights and every row beneath them in the two columns was out of register, which reads to the eye as one column having been nudged down. Give whatever sits opposite the same box metrics (font-size and vertical padding) as `.sikt select`, so the two heads are the same height by construction instead of by a measured constant someone has to maintain. The selects are naked (no border, no fill) and carry **no visible label**: the first option is the label — «Alle typar», «Alle klassar» — so a label beside it says the same thing twice; the name lives in `aria-label`. An active filter shows as *light* (`--merke-svak` fill, ink up from `--blekk-lys` to `--blekk`), never as a frame. The schedule and the charges list are the same component — `.timesikt` was a second copy of it under another name and was folded in. **A search field may stand in the row, and it keeps its groove** (added 2026-08-28, admin › Timeplan). The selects are naked because a select always shows what it stands on — it needs no frame to say it is there. An empty text field says nothing at all, and §9 gives depth exactly one meaning, on every field in the house, at rest and not only on focus: *you can write here*. Stripping it to match the selects would be matching the wrong thing. Give it a fixed width, though — a field that grows with its content pushes the selects beside it while you type (§3). |
 | a list you act on | **One mechanism for one row and for many.** Do not build a per-row editor *and* a bulk bar: that is two ways to do one thing, stacked on the same screen, and it forces a third element — a hint line explaining which one you are standing in. A flat surface that has to explain itself is not finished. Put a checkbox on each row, keep the row itself as text, and put one action sentence below the list that acts on whatever is selected: «[3] valde: … [Avlys]». One selected or five, same controls. Fields that only make sense for a single row (a date — five classes moved to one date is a collision, not a move) stay in the sentence and go inactive unless exactly one is selected; the *words* never change, only the depth, so nothing shifts (§3). The sentence stands at rest, disabled, rather than appearing on first selection — a row that appears when you act is a row nobody knows exists, and it shoves everything below it when it arrives. (admin › Timeplan, 2026-08-28: the day list carried 7 controls per row plus a 5-control bulk bar — 60 controls for an eight-week class, and two hint lines whose only job was to say which of the three editors you were in. It is 22 now, and nothing needs explaining.) |
 | a selected row in a list | **Light, never a wing.** A list you pick from — the rule list in admin › Timeplan — marks the selected row with `--merke-svak` in the surface and the ink up to `--blekk`, which is what an active select in `.sikt` already does. It must not take the `border-left: 3px` wing: that line is the channel that says *what kind* a thing is — the product on a card, the training on a class (§1) — and a page where the same 3px line means "membership" in one column and "this is the one you clicked" in the other is one channel carrying two meanings, which §1 forbids. Light is unclaimed, and light is already what the house uses for "this one is on". |
-| a count beside a name | **Say the word, never `×`.** «8 ×» was meant as "eight times" and read as a close button — a × in the corner of a row is what the whole web uses for *remove this*. It is also, three files away in the same admin page, literally the delete control (`.slettmerke`). One glyph, two meanings, one screen: §1 forbids that for colour and the reason does not change for a glyph. It was not even inert — it sat inside the button that selects the row, so it promised "delete" and performed "select". Write «8 gonger», and pick singular or plural with the `gonger` func map helper: the number and the word were written separately, so the word never saw the number and «1 gonger» shipped. Anything that rewrites the count after load must make the same choice — the JS helper beside it exists for that. |
+| a count beside a name | **Say the word, never `×`.** «8 ×» was meant as "eight times" and read as a close button — a × in the corner of a row is what the whole web uses for *remove this*. It is also, three files away in the same admin page, literally the delete control (`.slettmerke`). One glyph, two meanings, one screen: §1 forbids that for colour and the reason does not change for a glyph. It was not even inert — it sat inside the button that selects the row, so it promised "delete" and performed "select". Write «8 gonger», and pick singular or plural with the `timesPhrase` func map helper: the number and the word were written separately, so the word never saw the number and «1 gonger» shipped. Anything that rewrites the count after load must make the same choice — the JS helper beside it exists for that. |
 | `.status-*` | class names are the values the database uses (`active`, `paused`, `cancelled`, `freeze_requested`). No translation table. |
-| `.faneark` / `.faner` / `.fane` / `.fanerom` | **a slider with positions, not a folder** (changed 2026-08-27). The track is a groove (`--skraakant`, the light of a field); the selected position is a dome sitting in it (`--knappedjup`, the light of a button). Same two-layer form as `.btn`, because it is the same thing — something raised out of the surface. The label is the reading font in sentence case: §5 reserves uppercase + tracking + 68 % for what *names a category* — «never a button». `.fanerom` paints nothing: §6 allows one box between sheet and content, and the folder's room made it two. `.faneark` carries no rule at all and must stay — it is the boundary: htmx swaps exactly that element (its id is both `hx-target` and `hx-select`), and `bolkveljar.js` uses `closest('.faneark')` so two rows don't steal each other's tabs. **A tab is a link** (changed 2026-08-31). The choice is `?fane=` in the URL, the *server* reads it and renders the one panel, and `aria-current="page"` says where you stand — the same word the header nav uses. There is no `role="tablist"` and no arrow-key handling, because nothing here is a tablist any more: the address changes, so Tab is the right key between links. All five admin panels used to be built and sent on every load with four of them `hidden`. **Two places keep buttons and `aria-selected="true"`**: the scope switch inside each class-series form, and the group slider above the people list. Both change something *inside* the page — a form you have typed in, a list you are filtering — and a link would have taken it to the server and come back with it gone. Same form, because it is the same thing; every rule in `60-fanone.css` answers to both attributes. **The `faner` partial takes a `Fanerekkje`** (`handsamarar/faner.go`), not a `dict`: the struct is the contract, and a wrong field name is a compile error you see. A template that built the list with `dict` got no such error — a missed lookup is the empty string — and *Prising* shipped a row of three blank buttons that way (fixed 2026-08-28). |
+| `.faneark` / `.faner` / `.fane` / `.fanerom` | **a slider with positions, not a folder** (changed 2026-08-27). The track is a groove (`--skraakant`, the light of a field); the selected position is a dome sitting in it (`--knappedjup`, the light of a button). Same two-layer form as `.btn`, because it is the same thing — something raised out of the surface. The label is the reading font in sentence case: §5 reserves uppercase + tracking + 68 % for what *names a category* — «never a button». `.fanerom` paints nothing: §6 allows one box between sheet and content, and the folder's room made it two. `.faneark` carries no rule at all and must stay — it is the boundary: htmx swaps exactly that element (its id is both `hx-target` and `hx-select`), and `bolkveljar.js` uses `closest('.faneark')` so two rows don't steal each other's tabs. **A tab is a link** (changed 2026-08-31). The choice is `?fane=` in the URL, the *server* reads it and renders the one panel, and `aria-current="page"` says where you stand — the same word the header nav uses. There is no `role="tablist"` and no arrow-key handling, because nothing here is a tablist any more: the address changes, so Tab is the right key between links. All five admin panels used to be built and sent on every load with four of them `hidden`. **Two places keep buttons and `aria-selected="true"`**: the scope switch inside each class-series form, and the group slider above the people list. Both change something *inside* the page — a form you have typed in, a list you are filtering — and a link would have taken it to the server and come back with it gone. Same form, because it is the same thing; every rule in `60-fanone.css` answers to both attributes. **The `faner` partial takes a `TabBar`** (`handlers/view/faner.go`), not a `dict`: the struct is the contract, and a wrong field name is a compile error you see. A template that built the list with `dict` got no such error — a missed lookup is the empty string — and *Prising* shipped a row of three blank buttons that way (fixed 2026-08-28). |
 | `.setning` (a sentence of controls) | **The line must make room for the tallest thing in it, and the sentence carries no reading measure.** Two failures, both recurring. (1) A sentence sets `line-height` for *text*, but a button is taller than text — it carries its own vertical padding and a border — so when the sentence wrapped, the button scraped the underside of the field on the line above. That is neither a button bug nor a field bug: the line was never asked to clear the tallest control it holds. Give controls in a sentence `margin-block: var(--rom-1)` off the space ladder rather than nudging one offender. (2) `max-width: 54ch` is the measure for *prose* — how far the eye tracks without losing the line — and a row of controls written as a sentence is not prose. The cap made the admin form wrap halfway across a wide screen with the other half standing empty. The column sets the width; the sentence breaks when the column makes it break and not before. |
 | fields | `:where(input…, textarea)` with no border, `--skraakant`, and `--rund`. Depth means "you can write here", so it is on every field at rest, not only on focus. A `select` **has the field's form, and the arrow is the difference** (settled 2026-08-30, reversing the change of two days earlier). It briefly wore the button's capsule, dome and gloss, on the reasoning that it *is* a button with a list behind it. That is true of what it does and turned out to be wrong about what it is on a page, for three reasons, all of which were visible before anyone argued about them:
 
@@ -732,7 +732,7 @@ So: 3 % ink fill, `--rund`, `--skraakant` — the same box as every field — an
 | empty states | three different things: what does not exist, what has not arrived yet, and what is empty because you have not bought anything. Only the last one gets a way out of it. |
 | `.klippemaalar` / `.progress-segments` | see §10. |
 | `.plassmaalar` | the same light, other meaning: a lit cell is a **taken** seat, so a full class is fully lit. Correct as is. |
-| `.dagmerke` | a clock in a tall case. Geometry is computed in `handlers/merkeform.go`; `kroppH` is the one number you tune, everything else derives from it. Size is one scale and nothing else. The gradient and filters live **inside each figure**, never in a shared `<defs>` — a `stop-color: var(--glans)` resolves where the gradient is written, so a shared set gives every mark the root theme's colours. The seat count is a **number**, not a pie: a fraction cannot be told apart (2 of 10 looks like 4 of 20). **Selected colours the face, not only the edge** (added 2026-08-28). A mark can be selected two ways — click the mark, or click anywhere in its row — and the two used to look different: clicking the mark left the pointer *on* it, so you got `:hover` as well and the face went teal; clicking the row left the pointer elsewhere, so you got the ring and the edge and nothing else — a teal box around an otherwise unchanged mark. One state must not have two pictures, and it must not depend on where the hand is resting. `aria-pressed` now tints `.form-flate` at `--merke` 12 % against `--flate`, one step above the 7 % hover puts there: selected reads heavier than hovered, and a mark you already picked does not fade when you sweep over it. The rule carries `:not(:disabled)` to match the hover rule's weight, and wins on file order. |
+| `.dagmerke` | a clock in a tall case. Geometry is computed in `handlers/view/merkeform.go`; `kroppH` is the one number you tune, everything else derives from it. Size is one scale and nothing else. The gradient and filters live **inside each figure**, never in a shared `<defs>` — a `stop-color: var(--glans)` resolves where the gradient is written, so a shared set gives every mark the root theme's colours. The seat count is a **number**, not a pie: a fraction cannot be told apart (2 of 10 looks like 4 of 20). **Selected colours the face, not only the edge** (added 2026-08-28). A mark can be selected two ways — click the mark, or click anywhere in its row — and the two used to look different: clicking the mark left the pointer *on* it, so you got `:hover` as well and the face went teal; clicking the row left the pointer elsewhere, so you got the ring and the edge and nothing else — a teal box around an otherwise unchanged mark. One state must not have two pictures, and it must not depend on where the hand is resting. `aria-pressed` now tints `.form-flate` at `--merke` 12 % against `--flate`, one step above the 7 % hover puts there: selected reads heavier than hovered, and a mark you already picked does not fade when you sweep over it. The rule carries `:not(:disabled)` to match the hover rule's weight, and wins on file order. |
 | the week grid | seven columns that divide the width; `--merkestorleik` (5.4rem) computes the ladder for both head and rows. The dead cell keeps the row at seven places, so you can see what does *not* run. Day names are buttons that **dim** the others; they do not filter — filtering removes the one thing a grid can do that a list cannot. Below 62rem each day becomes a section under the previous one, with the day as its heading. |
 | `.dokk` | the thing that actually floats: hairline top edge with the light *above* it, `--skugge-flytande`, and the page adds `--dokkhogd` of padding under itself so nothing hides behind it. |
 
@@ -845,17 +845,17 @@ one is noisy, the check is broken and gets fixed — a block where two of six ar
 always red is a block nobody reads.
 
 ```sh
-grep -rn 'style="[^"]*#' handsamarar/templates/         # no colour in attributes
-grep -rn 'http\.Error(' handsamarar/ --include='*.go' \
+grep -rn 'style="[^"]*#' handlers/templates/         # no colour in attributes
+grep -rn 'http\.Error(' handlers/ --include='*.go' \
   | grep -v '_test.go' | grep -v 'feilsvar.go\|fragment.go\|stilark.go\|skriptet.go'
                                                      # errors go out one way
-grep -rn 'json\.NewEncoder(w)' handsamarar/ --include='*.go' | grep -v svarjson.go
+grep -rn 'json\.NewEncoder(w)' handlers/ --include='*.go' | grep -v svarjson.go
                                                      # and so does JSON
 
 # Eit kort lyt standa i ein .kortplass. Utan container-type fell `cqi`
 # attende paa glaset, og kortet veks ut or forma si utan at noko seier
 # ifraa — sjaa docs/KOMPONENTAR.md.
-for f in $(grep -rl 'klippekort-card\|medlemskort\|charge-item' handsamarar/templates/); do
+for f in $(grep -rl 'klippekort-card\|medlemskort\|charge-item' handlers/templates/); do
   grep -q 'kortplass\|kortstabel' "$f" || echo "$f: kort utan kortplass"
 done
 
@@ -872,7 +872,7 @@ for k in $(git diff -U0 -- static/css/deler/ | grep -E '^\+\s*\.' | grep -oE '^\
 done
 
 # The bundle has to parse. Nineteen files are concatenated into one
-# response (handsamarar/skriptet.go); a syntax error in any of them takes
+# response (handlers/skriptet.go); a syntax error in any of them takes
 # every script on every page with it, silently.
 for f in static/js/*.js; do
   deno eval --no-lock \
@@ -886,10 +886,10 @@ grep -rn 'font-stretch:[^;]*%' static/css/ | grep -v 00-token.css   # the ladder
 # a Norwegian comment that mentions <h1> is not a heading, and both of these
 # used to trip on the same one in min-profil.html.
 naken() { perl -0777 -pe 's/\{\{\/\*.*?\*\/\}\}//gs; s/<!--.*?-->//gs' "$1"; }
-for f in $(find handsamarar/templates -name '*.html'); do
+for f in $(find handlers/templates -name '*.html'); do
   naken $f | grep -nE '<h[1-6]( [^>]*)?>' | grep -v 'class=' | sed "s|^|$f:|"
 done
-for f in handsamarar/templates/pages/*.html; do echo "$(naken $f | grep -c '<h1') $f"; done
+for f in handlers/templates/pages/*.html; do echo "$(naken $f | grep -c '<h1') $f"; done
 ```
 
 The two Go checks were added on 2. September 2026, with the migration that

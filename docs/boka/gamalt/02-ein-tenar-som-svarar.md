@@ -91,7 +91,7 @@ honom inn.
 
 ## 2.5 Ein handsamar du alt hev
 
-Opna `handsamarar/dashboard_components.go` og finn `UserSignups`. Han er kort
+Opna `handlers/dashboard_components.go` og finn `UserSignups`. Han er kort
 nok til å lesast heilt, og han er heilt vanleg:
 
 ```go
@@ -163,13 +163,13 @@ honom til standardbiblioteket.
 ## 2.7 Ein handsamar som ikkje rører basen
 
 Vil du sjå den minste heile handsamaren i huset, opna
-`handsamarar/stilark.go`. Han les 35 filer frå disken, set dei saman og skriv
+`handlers/stilark.go`. Han les 35 filer frå disken, set dei saman og skriv
 dei ut. Han spør ikkje basen um noko.
 
-Difor kann prøva i `handsamarar/prover/palett_test.go` skriva:
+Difor kann prøva i `handlers/prove_palett_test.go` skriva:
 
 ```go
-handsamarar.NyApp(nil).Stilark(w, httptest.NewRequest(http.MethodGet, "/static/css/kjernekraft.css", nil))
+handlers.NyApp(nil).ServeCSSBundle(w, httptest.NewRequest(http.MethodGet, "/static/css/kjernekraft.css", nil))
 ```
 
 `nil` som base. Handsamaren rører henne aldri, so det gjeng. `httptest.NewRecorder()`
@@ -189,7 +189,7 @@ teiknsettet:
 w.Header().Set("Content-Type", "text/html")   // ikkje "; charset=utf-8"
 ```
 
-No gjeng dei alle gjenom `renderPage` i `handsamarar/middleware.go`, som set
+No gjeng dei alle gjenom `renderPage` i `handlers/middleware.go`, som set
 det rett. Prøv sjølv:
 
 ```
@@ -211,7 +211,7 @@ Det er eit betre argument for éin veg ut enn noko eg kunde skrive.
 - lesa ein handsamarsignatur og vita kva dei tvo argumenti ber
 - hugsa at hovudliner lyt setjast fyre fyrste `Write`
 - skjøna kvifor ein metode kann gjevast beint til `r.Get(...)`
-- opna `handsamarar/dashboard_components.go` og lesa `UserSignups` heilt
+- opna `handlers/dashboard_components.go` og lesa `UserSignups` heilt
 
 **Neste:** kapittel 3 tek klossen som *slukar* ein annan kloss, og syner at
 heile løyvemodellen i Kjernekraft er fire liner chi.

@@ -1,0 +1,17 @@
+{{/* Eit gruppemedlemskap som eit merke.
+
+     Knappen ber si eigi adressa, og adressa ber det motsette av stoda
+     han hev no. Trykkjer du, svarar tenaren med merket i den nye stoda —
+     og då ber det den motsette adressa att. Ingen teljar, ingen lyttar,
+     ingen kopi av stoda i nettlesaren.
+
+     Kontrakten er view.GroupChip. Bygg han med `groupChip`. */}}
+{{define "gruppemerke"}}
+<button type="button" class="gruppemerke{{if .Feil}} gale{{end}}"
+        data-gruppe="{{.GruppeID}}"
+        aria-pressed="{{if .Paa}}true{{else}}false{{end}}"
+        hx-post="/api/admin/gruppemedlem?gruppe={{.GruppeID}}&brukar={{.BrukarID}}&paa={{.Neste}}"
+        hx-target="this" hx-swap="outerHTML">
+    {{.GruppeNamn}}
+</button>
+{{end}}

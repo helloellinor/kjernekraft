@@ -66,8 +66,8 @@ func skrivUtviklarfil(t *testing.T, innhald string) {
 		t.Fatalf("skriva utviklarfila: %v", err)
 	}
 	t.Setenv(UtviklarfilEnv, stig)
-	nullstillUtviklarbuffer()
-	t.Cleanup(nullstillUtviklarbuffer)
+	resetDeveloperCache()
+	t.Cleanup(resetDeveloperCache)
 }
 
 // Utviklarlista skal ikkje kunna skrivast gjenom flata. LøyveFinst er

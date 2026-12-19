@@ -53,7 +53,7 @@ func (db *Database) SettLøyve(userID int64, løyvet string, på bool) error {
 
 	// Forfremjingi skal gjelda med ein gong, og ho skal gjelda pengane
 	// med. Sjå SynkFriMedlemskap i svartmedlem.go.
-	_, err = db.SynkFriMedlemskap(userID)
+	_, err = db.SyncComplimentaryMembership(userID)
 	return err
 }
 

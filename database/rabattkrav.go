@@ -89,7 +89,7 @@ func (db *Database) LagRabattkrav(userID int64, nå time.Time) error {
 	}
 	_, err := db.Conn.Exec(
 		"INSERT INTO rabattkrav (user_id, stoda, bede_um) VALUES (?, ?, ?)",
-		userID, RabattVentar, veggtekst(nå))
+		userID, RabattVentar, formatSQLiteDateTime(nå))
 	return err
 }
 
@@ -198,7 +198,7 @@ func (db *Database) AvgjerRabattkrav(kravID int64, godkjend bool, nå time.Time)
 		stoda = RabattGodkjend
 	}
 	if _, err := tx.Exec("UPDATE rabattkrav SET stoda = ?, avgjord = ? WHERE id = ?",
-		stoda, veggtekst(nå), kravID); err != nil {
+		stoda, formatSQLiteDateTime(nå), kravID); err != nil {
 		return err
 	}
 
@@ -206,7 +206,7 @@ func (db *Database) AvgjerRabattkrav(kravID int64, godkjend bool, nå time.Time)
 		ut := nå.AddDate(RabattÅr, 0, 0)
 		if _, err := tx.Exec(
 			"UPDATE users SET student_senior = 1, student_senior_gjeng_ut = ? WHERE id = ?",
-			veggtekst(ut), userID); err != nil {
+			formatSQLiteDateTime(ut), userID); err != nil {
 			return err
 		}
 	}

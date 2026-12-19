@@ -40,13 +40,13 @@ func (s Serie) Fyrste() models.Event {
 	return s.Timar[0]
 }
 
-// SerieNykel kjenner ei rekkje att på det som er likt kvar gong ho
+// SeriesKey kjenner ei rekkje att på det som er likt kvar gong ho
 // gjeng: namn, lærar, rom, vekedag, klokkeslett og lengd.
 //
 // Klokka vert lesi raatt (`Format`, aldri `In`). Heile huset gjer det
 // slik — den lagra tidi *er* veggklokka — og ei umrekning her hadde
 // gjort tvo rekkjor av éi kvar gong sumartidi skifte.
-func SerieNykel(e models.Event) string {
+func SeriesKey(e models.Event) string {
 	return fmt.Sprintf("%s|%s|%s|%d|%s|%d",
 		e.Title, e.TeacherName, e.RoomName, e.StartTime.Weekday(),
 		e.StartTime.Format("15:04"),
@@ -63,7 +63,7 @@ func GrupperISeriar(timar []models.Event) []Serie {
 	var rekkje []string
 
 	for _, t := range timar {
-		n := SerieNykel(t)
+		n := SeriesKey(t)
 		s, finst := under[n]
 		if !finst {
 			s = &Serie{Nykel: n}
@@ -87,7 +87,7 @@ func GrupperISeriar(timar []models.Event) []Serie {
 	return ut
 }
 
-// UtslagNykel kjenner eit einskilt utslag att.
+// OccurrenceKey kjenner eit einskilt utslag att.
 //
 // Det er han importen nyttar til aa sjå kva som alt stend i basen, so
 // ei ny køyring ikkje legg inn det same ein gong til.
@@ -100,7 +100,7 @@ func GrupperISeriar(timar []models.Event) []Serie {
 // var dei éin time: den andre vart lesi som ein han alt hadde, og ho
 // hadde vorte burte for godt i ein import der berre den eine stod her
 // frå fyrr.
-func UtslagNykel(e models.Event) string {
+func OccurrenceKey(e models.Event) string {
 	return strings.Join([]string{
 		e.Title, e.TeacherName, e.RoomName,
 		e.StartTime.Format("2006-01-02 15:04"),

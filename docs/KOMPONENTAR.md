@@ -52,7 +52,7 @@ han saman til ingen ting, og kortet med honom.
 
 ---
 
-## Lagringsdokka — `vising.Endringsdokk`
+## Lagringsdokka — `view.Endringsdokk`
 
 Teljaren og dei tvo knappane som kjem fram naar noko er endra.
 
@@ -93,7 +93,7 @@ feil i komponenten. Det er det ikkje.
 | **Merke** | `aria-current="page"` | `aria-selected="true"` |
 | **Adressa** | `?fane=` — tenaren les han og teiknar éin bolk | ingi adressa; ei lenkja hadde teke deg til tenaren og kome att med det du skreiv burte |
 | **Rolla** | inga `role="tablist"` — det er lenkjor | `role="tablist"` + `role="tab"` + `aria-controls` |
-| **Bygg** | `vising.LagFanerekkje(r, id, nykel, merkelapp, faner)` | for hand, eller som hx-get-brytarar (sjå klippeval.html) |
+| **Bygg** | `view.LagFanerekkje(r, id, nykel, merkelapp, faner)` | for hand, eller som hx-get-brytarar (sjå klippeval.html) |
 
 **Ikkje** bygg rekkja med `dict`. Structen *er* kontrakten, og eit feil
 feltnamn skal vera ein byggjefeil — ein `dict` gjev deg den tome

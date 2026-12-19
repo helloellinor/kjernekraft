@@ -115,7 +115,7 @@ func (k *Klient) Timar(ctx context.Context, frå, til time.Time, val Val) ([]mod
 		spurnad.Set("excludeCancelledClasses", "true")
 	}
 
-	svar, err := k.hent(ctx, "/classes?"+spurnad.Encode())
+	svar, err := k.get(ctx, "/classes?"+spurnad.Encode())
 	if err != nil {
 		return nil, err
 	}
@@ -160,8 +160,8 @@ func (k *Klient) NesteVeker(ctx context.Context, no time.Time, veker int, val Va
 	return k.Timar(ctx, frå, frå.AddDate(0, 0, 7*veker-1), val)
 }
 
-// hent gjer sjølve kallet.
-func (k *Klient) hent(ctx context.Context, veg string) ([]byte, error) {
+// get gjer sjølve kallet.
+func (k *Klient) get(ctx context.Context, veg string) ([]byte, error) {
 	sp, err := http.NewRequestWithContext(ctx, http.MethodGet, k.Base+veg, nil)
 	if err != nil {
 		return nil, err
@@ -243,7 +243,7 @@ func (k klasse) tilEvent(sone *time.Location) (models.Event, error) {
 		slutt = slutt.AddDate(0, 0, 1)
 	}
 
-	namn := reint(k.slagnamn())
+	namn := reint(k.classTypeName())
 	sete := k.Sete
 	e := models.Event{
 		Title: namn,
@@ -251,7 +251,7 @@ func (k klasse) tilEvent(sone *time.Location) (models.Event, error) {
 		// has only the first — "Vinyasa Flow" — so the kind is looked up (see
 		// slag.go). A name the table does not know gives an empty string, and
 		// then the wing goes grey rather than lying (§1).
-		ClassType:   Slag(namn),
+		ClassType:   ClassType(namn),
 		Description: reint(k.Emne),
 		StartTime:   start,
 		EndTime:     slutt,
@@ -271,7 +271,7 @@ func (k klasse) tilEvent(sone *time.Location) (models.Event, error) {
 	return e, nil
 }
 
-func (k klasse) slagnamn() string {
+func (k klasse) classTypeName() string {
 	if k.Slag == nil {
 		return ""
 	}

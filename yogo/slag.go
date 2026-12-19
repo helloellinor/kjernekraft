@@ -76,7 +76,7 @@ var slagtabellen = map[string]string{
 	"yoga styrke 45":                      SlagYoga,
 }
 
-// Slag gives the kind a Yogo name belongs to, or the empty string.
+// ClassType gives the kind a Yogo name belongs to, or the empty string.
 //
 // The empty string is an answer, not an error: some of Yogo's class types
 // are neither yoga, pilates, reformer nor fascia — "Power Plate",
@@ -86,7 +86,7 @@ var slagtabellen = map[string]string{
 // What *is* computed are the online variants and the one-offs: "Online
 // Vinyasa Flow" is the same training as "Vinyasa Flow". Hence one attempt
 // on the whole name and one on the name without the "online" prefix.
-func Slag(namn string) string {
+func ClassType(namn string) string {
 	reint := strings.ToLower(strings.TrimSpace(namn))
 	if s, ok := slagtabellen[reint]; ok {
 		return s
@@ -106,18 +106,18 @@ func Slag(namn string) string {
 	return ""
 }
 
-// UkjendeSlag gives the names in the list the table does not know, once
+// UnknownClassTypes gives the names in the list the table does not know, once
 // each.
 //
 // The import prints them. An import that quietly gives grey wings to a
 // whole week is an import that looks like it went fine; a list of what it
 // did not know is the difference between a correction and a riddle.
-func UkjendeSlag(namn []string) []string {
+func UnknownClassTypes(namn []string) []string {
 	sett := map[string]bool{}
 	var ut []string
 	for _, n := range namn {
 		n = strings.TrimSpace(n)
-		if n == "" || Slag(n) != "" || sett[strings.ToLower(n)] {
+		if n == "" || ClassType(n) != "" || sett[strings.ToLower(n)] {
 			continue
 		}
 		sett[strings.ToLower(n)] = true

@@ -24,7 +24,7 @@ som drift: `Secure` på kakene, og testdata-rutene svarar 404. Sjå
 Basen blir laga og migrert ved oppstart, så det trengst ikkje noko
 oppsett før første køyring.
 
-Til dagleg arbeid er `./køyr` betre enn `go run .` — sjå
+Til dagleg arbeid er `./dev.sh` betre enn `go run .` — sjå
 [Utviklingstenaren](#utviklingstenaren) nedanfor.
 
 ## Det som held påstandane sanne
@@ -98,7 +98,7 @@ handlers/              ei fil per område; malane under templates/
       └── modules/     funksjonsbolkar etter område (dashboard, admin, membership)
 database/              spurningar og migrering; ei fil per område
 models/                dei formene som går mellom base og mal
-mål/               nn, nb, en
+locales/            nn, nb, en
 static/css|js|img|fonts
 scripts/               eingongsskript: seed (medlemskap og prisar), testbrukar
 cmd/, test/            prøvedata og prøvene som treng ei eiga base
@@ -118,13 +118,14 @@ Nokre delar det er verd å vite om:
 - **`handlers/timeregel.go`** — timeplanen er reglar, ikkje enkelttimar.
   «Yoga med Leon, måndag 18:00» er regelen; timane er utslaga hans og ber
   regel-id-en sin. Administrasjonen endrar regelen.
-- **`handlers/tid.go`** — tidene i basen er veggklokka i Oslo, lagra utan
-  sone, og drivaren les dei som UTC. `veggklokka` byggjer tida opp att av
+- **`handlers/web/tid.go`** — tidene i basen er veggklokka i Oslo, lagra
+  utan sone, og drivaren les dei som UTC. `WallClock` byggjer tida opp att av
   tala som faktisk står der. Rekn ikkje om ei tid frå basen utan han.
-- **`handlers/vike.go`** — vikerekninga, teken ut av timeplanhandsamaren
+- **`handlers/view/vike.go`** — vikerekninga, teken ut av timeplanhandsamaren
   så ho kan prøvast. Ho har eit motstykke i `static/js/timeplan-veke.js`
   som går andre vegen; dei to må vere samde.
-- **`handlers/merkeform.go`** og **`handlers/aktivitet.go`** — figurar blir
+- **`handlers/view/merkeform.go`** og **`handlers/view/aktivitet.go`** —
+  figurar blir
   rekna ut i Go og ikkje i malen. Ein mal syner kva som er i figuren; kvar
   kvart punkt ligg er ein annan slags kunnskap.
 - **`handlers/klippekjop.go`** — pakkene kjem frå basen. Dei stod i HTML-en
@@ -137,7 +138,7 @@ kake med eitt års levetid og verkar òg før innlogging; `?lang=en` på kva
 adresse som helst byter.
 
 All synleg tekst går gjennom `{{t .Lang "nykel.namn"}}`. Filene ligg i
-`mål/`. Sjå `docs/LOCALIZATION.md` for korleis ein legg til eit språk.
+`locales/`. Sjå `docs/LOCALIZATION.md` for korleis ein legg til eit språk.
 
 Legg du til ein nykel, legg han i alle tre filene. Prøvene i
 `./handlers` er det som seier frå.
@@ -157,12 +158,12 @@ svarar berre i utvikling, og han teiknar seg sjølv i prøvene.
 ## Utviklingstenaren
 
 ```sh
-./køyr              # startar, og byggjer på nytt når Go-filer endrar seg
-./køyr --ein-gong   # startar utan vaktar
-./køyr --stogg      # stoggar
+./dev.sh              # startar, og byggjer på nytt når Go-filer endrar seg
+./dev.sh --ein-gong   # startar utan vaktar
+./dev.sh --stogg      # stoggar
 ```
 
-Han lyder på <http://localhost:18108> og skriv til `.køyr.logg`. Porten
+Han lyder på <http://localhost:18108> og skriv til `.dev.logg`. Porten
 stend i `standardPort` i `server.go`, og `PORT` byter honom: 8080 er den
 porten flest ting tek fyrst, og ein tenar som svarar utan å vera din er
 verre enn ein som ikkje svarar.
@@ -179,7 +180,7 @@ telefon på same nett. Står tenaren bak ein https-tunnel, skal han stå på
 | malar i `handlers/templates/` | ingenting — dei blir lesne per soknad. Oppdater sida. |
 | `static/css`, `static/js` | ingenting. Oppdater sida. |
 
-Dei to siste gjeld berre når `KJERNEKRAFT_ENV=development`, som `./køyr`
+Dei to siste gjeld berre når `KJERNEKRAFT_ENV=development`, som `./dev.sh`
 set. I utvikling går både sidene og dei statiske filene ut med
 `Cache-Control: no-store` — elles sit ein og ser på si eiga gamle CSS og
 lurer på kvifor endringa ikkje slo inn. Skriftene er unntekne og blir
