@@ -9,8 +9,9 @@ import (
 	"kjernekraft/models"
 )
 
-// Washing and the vocabulary are tested in handlers/prover, which
-// reaches Slagi and SlagKlasse from outside. This one stays because it
+// Washing and the vocabulary are tested in
+// handlers/prove_slagfargar_test.go, which reaches Slagi and
+// ClassTypeCSSClass from outside. This one stays because it
 // renders a template through the package's own TemplateManager.
 
 // Kvar rad i timelista er eit kort med ein venge i slagfargen. Testen
@@ -23,7 +24,9 @@ func TestTimekortetBerSlaget(t *testing.T) {
 		t.Fatal("malen modules/dashboard/timeliste vart ikkje lasta")
 	}
 
-	nå := time.Date(2026, 8, 28, 7, 0, 0, 0, time.Local)
+	// Klokka i Oslo, ikkje i maskina: IsPast les tidene som veggklokka
+	// i Oslo, so på ei maskin vest for Oslo var alle timane alt «umme».
+	nå := time.Date(2026, 8, 28, 7, 0, 0, 0, oslo())
 	var rader []Session
 	for i, slag := range []string{"yoga", "Pilates", ""} {
 		rader = append(rader, NewSession("nn", models.Event{
