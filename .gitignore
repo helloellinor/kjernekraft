@@ -49,9 +49,9 @@ kjernekraft
 static/fonts/UnionGothic-Variable.woff2
 
 # Utviklingstenaren
-.køyr.pid
-.køyr.vakt
-.køyr.logg
+.dev.pid
+.dev.vakt
+.dev.logg
 .kjernekraft-bin
 build.feil
 

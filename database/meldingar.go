@@ -78,7 +78,7 @@ func (db *Database) LagMelding(q utfoerar, slag string, eventID, frå int64, til
 	_, err := q.Exec(`
 		INSERT INTO meldingar (slag, event_id, fraa_user_id, til_user_id, tittel, timestart, laga)
 		VALUES (?, ?, ?, ?, ?, ?, ?)`,
-		slag, eventID, frå, til, tittel, veggtekst(timestart), veggtekst(nå))
+		slag, eventID, frå, til, tittel, formatSQLiteDateTime(timestart), formatSQLiteDateTime(nå))
 	return err
 }
 
@@ -140,6 +140,6 @@ func (db *Database) MeldingMedID(id int64) (*Melding, error) {
 func (db *Database) HandsamaMelding(id int64, nå time.Time) error {
 	_, err := db.Conn.Exec(
 		`UPDATE meldingar SET handsama = ? WHERE id = ? AND handsama IS NULL`,
-		veggtekst(nå), id)
+		formatSQLiteDateTime(nå), id)
 	return err
 }

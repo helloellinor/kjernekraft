@@ -33,7 +33,7 @@
 
    Ei fana er **ei lenkja** dei fleste stader: `?fane=` stend i adressa,
    tenaren teiknar den eine bolken, og `aria-current="page"` segjer kvar
-   ein stend. Sjaa handsamarar/faner.go.
+   ein stend. Sjaa handlers/view/faner.go.
 
    Tvo stader er ho ein knapp, og daa er `aria-selected="true"` svaret:
    brytaren i timestyringi (heile rekkja eller den eine timen) og

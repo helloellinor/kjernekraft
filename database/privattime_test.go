@@ -10,7 +10,7 @@ func lagTime(t *testing.T, db *Database, tittel string, når time.Time, plassar 
 	res, err := db.Conn.Exec(`
 		INSERT INTO events (title, start_time, end_time, class_type, capacity)
 		VALUES (?, ?, ?, 'reformer', ?)`,
-		tittel, veggtekst(når), veggtekst(når.Add(time.Hour)), plassar)
+		tittel, formatSQLiteDateTime(når), formatSQLiteDateTime(når.Add(time.Hour)), plassar)
 	if err != nil {
 		t.Fatalf("timen %s: %v", tittel, err)
 	}
@@ -57,7 +57,7 @@ func TestPrivatTimeErUteAvVikaTilAndre(t *testing.T) {
 	anna := lagBrukar(t, db, "Anna")
 	bjørn := lagBrukar(t, db, "Bjørn")
 
-	// Maandagen i denne vika. handsamarar.VikeMåndag kann ikkje nyttast
+	// Maandagen i denne vika. handlers.VikeMåndag kann ikkje nyttast
 	// her — det hadde vorte ein importring.
 	nå := time.Now()
 	måndag := time.Date(nå.Year(), nå.Month(), nå.Day(), 0, 0, 0, 0, nå.Location())

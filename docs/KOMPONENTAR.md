@@ -52,7 +52,7 @@ han saman til ingen ting, og kortet med honom.
 
 ---
 
-## Lagringsdokka — `vising.Endringsdokk`
+## Lagringsdokka — `view.Endringsdokk`
 
 Teljaren og dei tvo knappane som kjem fram naar noko er endra.
 
@@ -93,7 +93,7 @@ feil i komponenten. Det er det ikkje.
 | **Merke** | `aria-current="page"` | `aria-selected="true"` |
 | **Adressa** | `?fane=` — tenaren les han og teiknar éin bolk | ingi adressa; ei lenkja hadde teke deg til tenaren og kome att med det du skreiv burte |
 | **Rolla** | inga `role="tablist"` — det er lenkjor | `role="tablist"` + `role="tab"` + `aria-controls` |
-| **Bygg** | `vising.LagFanerekkje(r, id, nykel, merkelapp, faner)` | for hand, eller som hx-get-brytarar (sjå klippeval.html) |
+| **Bygg** | `view.LagFanerekkje(r, id, nykel, merkelapp, faner)` | for hand, eller som hx-get-brytarar (sjå klippeval.html) |
 
 **Ikkje** bygg rekkja med `dict`. Structen *er* kontrakten, og eit feil
 feltnamn skal vera ein byggjefeil — ein `dict` gjev deg den tome
@@ -158,17 +158,124 @@ Prisen paa ei vara, forma som ein norsk prislapp.
 
 | | |
 |---|---|
-| **Storleik** | fast, 140 × 48 px. `clip-path: path()` reknar i piksel, ikkje prosent |
-| **Kvifor fast** | lappen er den same for 2 000 og for 10 000, so ingen ting flyttar seg naar valet skifter (§3) |
-| **Forma** | kropp fraa x=16 til x=124; buken bular ut til x=0 og x=140 |
-| **Buken** | tek **ikkje** heile den stutte sida: ein aattandepart flat ovanfor, ein nedanfor (6 px av 48) |
-| **Papir** | `--ark-djup` — eit anna stykke papir enn kortet han heng paa |
-| **Innhald** | prisen, og prisen per klipp under |
+| **Storleik** | 6,5 × 3 rem — 26 : 12, maalet paa ein røyneleg lapp. 104 × 48 px under 48em, 134 × 62 yver, av di huset skalerer rotskrifti med `--maalestokk` |
+| **Forma fylgjer boksen** | `mask` med `--lapp-form` (SVG med `viewBox`), ikkje `clip-path: path()`. Sjaa feil 4 |
+| **Kvifor fast breidd** | lappen er den same for 2 000 og for 10 000, so ingen ting flyttar seg naar valet skifter (§3) |
+| **Forma** | kropp fraa x=7,7 til x=96,3; buken bular ut til x=0 og x=104 |
+| **Buken** | grunn: 7,7 px av 48 i hogd, knapt ein sjettepart — same tilhøvet som paa forbiletet (26 av 161) |
+| **Bogen** | tvo speglvende `C`-ar med kontrollpunkti loddrett i baae endane. Ikkje `A` — sjaa feil 3 |
+| **Papir** | `--lapp-papir` — varm krem, etikettrullen. Ikkje huset sitt ark og ingen produktfarge: krem tyder papir og ikkje anna |
+| **Blekk** | `--lapp-blekk` og `--lapp-blekk-lys` — lappen sitt eige. Prispistolen slær mest svart same kva rom lappen stend i |
+| **Klistra paa** | `rotate(-1.5deg)` paa lappen, `--skugge-lapp` paa `.lappefeste` utanpaa |
+| **Innhald** | prisen, og prisen per klipp under. Breidast i huset: «500/klipp» paa 52 px, i ein kropp paa 89 |
 
-**Tvo feil eg gjorde fyrst, so ingen gjer deim att:**
+### `.lappefeste` — den som kastar skuggen
+
+Lappen ligg inni eit `<span class="lappefeste">` som ikkje gjer anna enn
+aa bera `filter: var(--skugge-lapp)`.
+
+**Det maa vera slik.** CSS legg `filter` fyre `clip-path`, so eit
+`drop-shadow` paa same elementet som klippet vert klipt vekk saman med
+hyrna — skuggen syner seg ikkje i det heile. Maalt: tvo like lappar,
+filteret paa lappen og filteret paa forelderen, og berre den andre hadde
+skugge. Og det maa vera `drop-shadow` og ikkje `box-shadow`, av di
+box-shadow er teikna paa den uklipte boksen.
+
+Vridingi stend paa lappen og skuggen utanpaa, i den rekkjefylgja: daa
+vert skuggen rekna etter vridingi, og ljoset kjem endaa rett ovanfraa
+(§2 — éi sol).
+
+**Fire feil eg gjorde fyrst, so ingen gjer deim att:**
 
 1. **Tvo pseudo-sirklar attmed eit rektangel.** Det gjev fire hyrne der
    sirkel møter kant. Utlina skal vera *ei* lina.
 2. **Radien lik halve høgdi.** Daa er det ein pille, ikkje ein lapp.
-   Buken lyt vera mindre enn halve høgdi *og* stogga fyre hyrni — det er
-   den flate aattandeparten som gjer at forma les som ein prislapp.
+3. **Ein veg i piksel paa ein boks i rem.** `clip-path: path()` reknar i
+   absolutte piksel; boksen stod i `rem`, og rotskrifti veks 1,284 gonger
+   yver 48em. Paa ein brei skjerm var boksen 133,5 px og forma 104: teksti
+   midtstilte seg i boksen og vart skori av forma. Det stod i huset i tvo
+   utgaavor og var usynleg i kvar einaste prøve under 48em, der dei tvo
+   tali er like. Retta med ei SVG-maske med `viewBox` — brøkar av boksen,
+   ikkje piksel. **Prøv alltid ein brei skjerm òg.**
+4. **Buken gjeten i staden for maalt.** Fyrst 24 px av 48 — helvti av
+   høgdi — og det var ei snelle. Og bogen var ein sirkelboge, som er ei
+   onnor form: i kvartshøgdi stend utlina 54 % ute paa eit ekte
+   forbilete, 50 % med `C`-ane vaare og 23 % med ein sirkel. Ein
+   prislapp er flat ved hyrna, bratt paa midten og flat i det ytste
+   punktet — ein S. Maal han paa eit bilete av ein lapp fyrr du
+   endrar tali.
+
+---
+
+## Hjelpetekst — `.merknad.opplysing`, ikkje `.page-description`
+
+Ein tekst som seier kva noko *gjer*, rett yver det, er hjelp og ikkje
+brødtekst. Huset hev nesten ingi brødtekst: kvar tekst hev ei rolle, og
+rolla er klassa.
+
+| Klasse | Rolle |
+|---|---|
+| `.page-description` | leidingi **under sidetittelen**. 62ch, luft ned til det fyrste du kan gjera |
+| `.merknad` | staar fyre eit trykk du ikkje kann gjera um att. Raud strek i margen |
+| `.merknad.opplysing` | det same, men det er berre sant og ikkje faarlegt: strek i husfargen. **Dette er hjelpeteksti** |
+
+Tvo stader hev teke same valet no: hjelpi til vekefeltet i timeseriane
+(sjaa 74-timeseriar.css, som skreiv av seg ein `.serievink` for dette),
+og leidingi yver klippekjøpet. Den siste stod som `.page-description`
+under ei `h2` — leidingi til sida, laant til ein bolk — og daa las ho som
+brødtekst av di ho *var* brødtekst med ein annan farge.
+
+### Kvar merknad lyt segja kven han høyrer til — `.notat`
+
+Ein merknad er festa til éin ting, og romet er det einaste som segjer kven.
+Difor stend han aldri aaleine: han og emnet hans stend i ein `.notat`.
+
+```html
+<div class="notat">
+  <p class="merknad">Ingi betaling skjer no.</p>
+  <button class="btn">Kjøp</button>
+</div>
+```
+
+`.notat` er ei fleksispalte med `gap: var(--rom-2)` og ingen margin
+(`10-kortet.css`). Ho ber ingi maaling, ingen farge og ingi ramma — ho er ei
+gruppering og ingen ting anna. Foreldret sitt gap fell utanfor paret, so romet
+utanfor er alltid større enn romet inni, og det er heile §6.
+
+**Retningi er ikkje ei klassa.** Ho er kva du pakkar inn saman med merknaden:
+
+| Kva du pakkar inn | Kva det tyder | Døme |
+|---|---|---|
+| merknaden **fyrst**, so emnet | han gjeld det under: knappen, feltet, lista | kjøpsknappen (`klippeval.html`), avlysingi (`admin-class-management.html`) |
+| emnet **fyrst**, so merknaden | han gjeld det yver | kortlista (`payment-methods-container.html`), vekefeltet, medlemskortet |
+
+Tvo merknader um det same er **éin** ting: dei stend i den same `.notat`-en og
+difor `--rom-2` fraa kvarandre. Fyrr stod dei 66,7 px fraa kvarandre — meir enn
+kvar av dei hadde til emnet sitt — og las som tri lause ting.
+
+Merknaden ber **ingen** margin naar han er pakka inn. Utan `.notat` fell han
+attende paa `--rom-6` yver og `--rom-2` under, som peikar nedyver. Det er ein
+floor og ikkje ei løysing: retningi skal skrivast, ikkje gjetast. Éin stad
+lever paa floret — `.utanseriehint`, der emnet er heile steget under og
+innpakkingi laut ha straddla ei mal-grein.
+
+Og hugs kva `.notat` finst for: i ei fleksispalte legg **kvar** margin seg
+attaat gapet i staden for aa falla saman med det. Difor ber korkje gruppa eller
+merknaden noko sjølv. Tali og maalingane stend i ARKET §6.
+
+### Kva ein merknad ikkje er
+
+`.merknad` er sagt **fyre** handlingi. Svaret **etter** handlingi er `.svar`
+(og `.svar.gale` naar det gjekk gale). `#gruppefeil` i `admin-users-table.html`
+tok `.merknad` med `role="alert"` for ei feilmelding etter eit trykk — han fekk
+raud strek i margen og eit romsystem laga for noko heilt anna. Han er `.svar
+gale` no. Tek du klassa, tek du regelen med.
+
+### Eit tridje slag
+
+Treng du ein tredje variant: sjaa etter um `.merknad` med ein annan
+`--merknadsfarge` gjer det fyrst. Gjer han det, so er det **alt** det nye
+slaget hev lov til aa endra. Det ber ikkje eigne margar, det stend i ein
+`.notat` med emnet sitt som dei tvo hine, og det stend i `/arket` ved sida av
+deim fyre det gjeng ut paa ei sida. Fargen er den einaste skilnaden
+millom tvo slag merknad; alt anna er den same tingen.

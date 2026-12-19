@@ -57,7 +57,7 @@ func (db *Database) TimarIVindauget(nå time.Time, fyre, etter time.Duration) ([
 		LEFT JOIN rooms r ON r.id = e.room_id
 		WHERE e.start_time <= ? AND e.end_time > ?
 		ORDER BY e.start_time ASC, e.id ASC`,
-		veggtekst(nå.Add(fyre)), veggtekst(nå.Add(-etter)))
+		formatSQLiteDateTime(nå.Add(fyre)), formatSQLiteDateTime(nå.Add(-etter)))
 	if err != nil {
 		return nil, err
 	}
@@ -140,7 +140,7 @@ func (db *Database) MerkFrammote(eventID, userID int64, nå time.Time) error {
 	res, err := tx.Exec(`
 		UPDATE event_signups SET attended_at = ?
 		WHERE event_id = ? AND user_id = ? AND attended_at IS NULL`,
-		veggtekst(nå), eventID, userID)
+		formatSQLiteDateTime(nå), eventID, userID)
 	if err != nil {
 		return err
 	}
@@ -179,7 +179,7 @@ func (db *Database) NettFrammott(userID int64, nå time.Time, innan time.Duratio
 		WHERE es.user_id = ? AND es.attended_at IS NOT NULL
 		  AND e.end_time <= ? AND e.end_time > ?
 		LIMIT 1`,
-		userID, veggtekst(nå), veggtekst(nå.Add(-innan))).Scan(&eitt)
+		userID, formatSQLiteDateTime(nå), formatSQLiteDateTime(nå.Add(-innan))).Scan(&eitt)
 	if err == sql.ErrNoRows {
 		return false, nil
 	}

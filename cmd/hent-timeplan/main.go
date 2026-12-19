@@ -156,7 +156,7 @@ func køyr(attende, veker int, skriv, medAvlyste bool) error {
 			merke = "  ← ingen time fylte rommet; talet stend"
 		}
 		fmt.Printf("%-12s %4d  %17d  %-24s%s\n",
-			r.Name, r.Capacity, maks[r.ID], fordelingstekst(fordeling[r.ID]), merke)
+			r.Name, r.Capacity, maks[r.ID], histogramText(fordeling[r.ID]), merke)
 	}
 	fmt.Println()
 
@@ -177,10 +177,10 @@ func køyr(attende, veker int, skriv, medAvlyste bool) error {
 	finst := map[string]bool{}    // utslag som alt er lagde inn
 	serieAv := map[string]int64{} // rekkje -> serie-id i basen
 	for _, e := range gamle {
-		finst[yogo.UtslagNykel(e)] = true
+		finst[yogo.OccurrenceKey(e)] = true
 		if e.SerieID != 0 {
-			if _, teke := serieAv[yogo.SerieNykel(e)]; !teke {
-				serieAv[yogo.SerieNykel(e)] = e.SerieID
+			if _, teke := serieAv[yogo.SeriesKey(e)]; !teke {
+				serieAv[yogo.SeriesKey(e)] = e.SerieID
 			}
 		}
 	}
@@ -206,7 +206,7 @@ func køyr(attende, veker int, skriv, medAvlyste bool) error {
 		var friske []models.Event
 		var kjende int
 		for _, t := range s.Timar {
-			if finst[yogo.UtslagNykel(t)] {
+			if finst[yogo.OccurrenceKey(t)] {
 				kjende++
 				continue
 			}
@@ -251,7 +251,7 @@ func køyr(attende, veker int, skriv, medAvlyste bool) error {
 	for _, e := range komande {
 		namn = append(namn, e.Title)
 	}
-	if ukjende := yogo.UkjendeSlag(namn); len(ukjende) > 0 {
+	if ukjende := yogo.UnknownClassTypes(namn); len(ukjende) > 0 {
 		sort.Strings(ukjende)
 		fmt.Printf("\nUtan slag (vengen vert graa) — legg deim i `slagtabellen` i yogo/slag.go:\n")
 		for _, n := range ukjende {
@@ -341,9 +341,9 @@ func ulike(inn []string) []string {
 	return ut
 }
 
-// fordelingstekst syner kor mange timar som gjekk med kvart tal, so ein
+// histogramText syner kor mange timar som gjekk med kvart tal, so ein
 // ser kva som er rommet og kva som er eit val: «18×252  10×12  5×24».
-func fordelingstekst(m map[int]int) string {
+func histogramText(m map[int]int) string {
 	if len(m) == 0 {
 		return "—"
 	}

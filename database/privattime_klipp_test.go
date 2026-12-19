@@ -12,7 +12,7 @@ func ptOppsett(t *testing.T, db *Database, namn string, klipp int) (int64, int64
 	res, err := db.Conn.Exec(`
 		INSERT INTO events (title, start_time, end_time, class_type, capacity)
 		VALUES ('PT', ?, ?, ?, 1)`,
-		veggtekst(nå.Add(48*time.Hour)), veggtekst(nå.Add(49*time.Hour)), PTKategori)
+		formatSQLiteDateTime(nå.Add(48*time.Hour)), formatSQLiteDateTime(nå.Add(49*time.Hour)), PTKategori)
 	if err != nil {
 		t.Fatalf("timen: %v", err)
 	}
@@ -24,7 +24,7 @@ func ptOppsett(t *testing.T, db *Database, namn string, klipp int) (int64, int64
 		if _, err := db.Conn.Exec(`INSERT INTO user_klippekort
 			(user_id, package_id, total_klipp, remaining_klipp, expiry_date, purchase_date, is_active)
 			VALUES (?, 7, 5, ?, ?, ?, TRUE)`,
-			userID, klipp, veggtekst(nå.AddDate(0, 6, 0)), veggtekst(nå)); err != nil {
+			userID, klipp, formatSQLiteDateTime(nå.AddDate(0, 6, 0)), formatSQLiteDateTime(nå)); err != nil {
 			t.Fatalf("kortet: %v", err)
 		}
 	}

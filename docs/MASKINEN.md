@@ -45,7 +45,7 @@ these, and this section becomes the rulebook (the ARKET of the machinery):
 | load a fragment into a div | `hx-get` + `hx-trigger="load"` | both hand-written `hent()`s are gone (2026-08-31) |
 | confirm a destructive press | `data-stadfest` (`stadfest.js`) | also `confirm()` ×2 and ad-hoc disable-on-click |
 | show a server error to the user | one channel: `.svar[role=status]` + `.gale`, fed by `svarFeil` + `feil.js` | **nine** distinct client-side mechanisms, incl. `alert()` and an unstyled `.message` block |
-| tabs | `faner` partial + `?fane=` read in Go (`handsamarar/faner.go`) | *was* 3 hand-written tab strips, 16 hand-written panels, 3 controllers; `faner.js` is gone as of 2026-08-31, `dagfokus.js` and `folk.js` still filter with `.fane` buttons of their own |
+| tabs | `faner` partial + `?fane=` read in Go (`handlers/faner.go`) | *was* 3 hand-written tab strips, 16 hand-written panels, 3 controllers; `faner.js` is gone as of 2026-08-31, `dagfokus.js` and `folk.js` still filter with `.fane` buttons of their own |
 | a small popover | `veljar(knapp, meny)` (to write) | 4 copies of the same open/outside-click/aria dance |
 | a translated string in JS | `data-t-*` on the target element | 4 incompatible conventions (`toJS`, `data-t-*`, `ADMIN_TEXTS`, inline `'{{t}}'`) |
 | load templates in a test | `lastMalane` (`loyvemerke_test.go:12`) | 3 competing idioms across 12 sites, one of which mutates cwd and the singleton |
@@ -184,7 +184,7 @@ the specimen sheet). The problems are structural.
 - **F26 — the func map carries 42 helpers**: 7 dead (`translate` is a
   byte-for-byte duplicate of `t` with 0 uses vs 539), 13 used once, five
   time-formatters where one would do, and 7 date-name helpers split between
-  hardcoded-Norwegian tables and the key-based `vekedagnykel`/`maanadnykel`
+  hardcoded-Norwegian tables and the key-based `weekdayKey`/`monthKey`
   regime — `norskDatoAar` emits Norwegian month names on pages rendered in
   three languages. `toJS` is a hand-rolled escaper that misses `<`, `&`,
   U+2028/9.
@@ -345,7 +345,7 @@ In order. Each step ships alone and the tests stay green after it. Steps
    side)`; migrate the 6+2 hand-rolled renders onto
    `renderPage`/`teiknFragmentFraa`; make `CurrentPage` a typed constant so
    `base.html`'s script matching can't miss. Then the partials:
-   `endringsdokk`, `fanerom`, the loading shell, one empty-state class.
+   `unsavedChangesBar`, `fanerom`, the loading shell, one empty-state class.
 4. **One DB idiom set.** `db.tx(fn)` (fixes B3); `eventKolonner` +
    `scanEvent` (fixes B4); `veggtekst` at the 4 bypasses + `lesTid` (fixes
    B6); `svarJSON`/`heiltal` on the handler side; `ErrIkkjeFunne` + `%w`.

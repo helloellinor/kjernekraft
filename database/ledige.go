@@ -21,7 +21,7 @@ func (db *Database) LedigeTimar(sjaårID int64, nå time.Time) ([]models.Event, 
 		WHERE e.start_time >= ? AND e.start_time < ?
 		  AND `+synlegFor+`
 		ORDER BY e.start_time ASC, e.id ASC`,
-		veggtekst(start), veggtekst(slutt), sjaårID, sjaårID)
+		formatSQLiteDateTime(start), formatSQLiteDateTime(slutt), sjaårID, sjaårID)
 	if err != nil {
 		return nil, err
 	}
@@ -30,7 +30,7 @@ func (db *Database) LedigeTimar(sjaårID int64, nå time.Time) ([]models.Event, 
 	var ut []models.Event
 	for rows.Next() {
 		var e models.Event
-		if err := skannTime(rows, &e); err != nil {
+		if err := scanEvent(rows, &e); err != nil {
 			return nil, err
 		}
 		// Kapasiteten kjem frå rommet når timen ikkje set si eiga, so

@@ -102,10 +102,10 @@ func (db *Database) ErUtviklarID(userID int64) (bool, error) {
 	return ErUtviklar(epost), nil
 }
 
-// nullstillUtviklarbuffer tvingar ei ny lesing. Prøvone byter fil under
+// resetDeveloperCache tvingar ei ny lesing. Prøvone byter fil under
 // føtene på bufferet, og tvo filer skrivne i same augneblinken kann
 // hava same tidsmerket.
-func nullstillUtviklarbuffer() {
+func resetDeveloperCache() {
 	utviklarLås.Lock()
 	utviklarSett, utviklarTid, utviklarStig, utviklarLesen = nil, time.Time{}, "", false
 	utviklarLås.Unlock()

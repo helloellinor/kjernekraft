@@ -1,0 +1,61 @@
+{{define "admin_membership_rules"}}
+{{/* Reglane.
+
+     Kvar regel var ei avkryssing med ei overskrift over seg, ei kort
+     merkelapp attmed seg og ei lengre skildring under — tre tekstar om
+     det same. Merkelappen sa «Tillat medlemskapsoppgraderingar» og
+     skildringa sa «Tillèt brukarar å oppgradere til dyrare medlemskap
+     med lengre binding». Ein av dei er nok, og han er ikkje ei merkelapp:
+     han er regelen.
+
+     No er kvar regel ei setning med valet i seg. Ein les henne og veit
+     kva ho gjer — det er ingenting att å tolke. */}}
+<form id="reglar" method="post" action="/api/admin/reglar"
+      data-endringar data-dokk="regeldokk" class="reglar">
+  <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+
+  <p class="regel">
+    {{$v := t .Lang "admin.rule_upgrade"}}{{index (splitAt $v) 0}}
+    <select class="lappfelt" name="oppgradering" aria-label="{{$v}}">
+      <option value="ja" {{if .Rules.AllowUpgrades}}selected{{end}}>{{t .Lang "admin.kan"}}</option>
+      <option value="nei" {{if not .Rules.AllowUpgrades}}selected{{end}}>{{t .Lang "admin.kan_ikkje"}}</option>
+    </select>{{index (splitAt $v) 1}}
+  </p>
+
+  <p class="regel">
+    {{$v := t .Lang "admin.rule_combine"}}{{index (splitAt $v) 0}}
+    <select class="lappfelt" name="kombiner" aria-label="{{$v}}">
+      <option value="ja" {{if .Rules.CombineBindingPeriods}}selected{{end}}>{{t .Lang "admin.lagd_til"}}</option>
+      <option value="nei" {{if not .Rules.CombineBindingPeriods}}selected{{end}}>{{t .Lang "admin.ikkje_lagd_til"}}</option>
+    </select>{{index (splitAt $v) 1}}
+  </p>
+
+  <p class="regel">
+    {{$v := t .Lang "admin.rule_downgrade"}}{{index (splitAt $v) 0}}
+    <select class="lappfelt" name="nedgradering" aria-label="{{$v}}">
+      <option value="ja" {{if .Rules.AllowDowngrades}}selected{{end}}>{{t .Lang "admin.kan"}}</option>
+      <option value="nei" {{if not .Rules.AllowDowngrades}}selected{{end}}>{{t .Lang "admin.kan_ikkje"}}</option>
+    </select>{{index (splitAt $v) 1}}
+  </p>
+
+  <p class="regel">
+    {{$v := t .Lang "admin.rule_binding"}}{{index (splitAt $v) 0}}
+    <select class="lappfelt" name="underbinding" aria-label="{{$v}}">
+      <option value="ja" {{if .Rules.AllowChangeDuringBinding}}selected{{end}}>{{t .Lang "admin.kan"}}</option>
+      <option value="nei" {{if not .Rules.AllowChangeDuringBinding}}selected{{end}}>{{t .Lang "admin.kan_ikkje"}}</option>
+    </select>{{index (splitAt $v) 1}}
+  </p>
+
+  <p class="regel">
+    {{$v := t .Lang "admin.rule_default"}}{{index (splitAt $v) 0}}
+    <select class="lappfelt" name="standard" aria-label="{{$v}}">
+      <option value="">{{t .Lang "admin.ingen_standard"}}</option>
+      {{range .Memberships}}
+      <option value="{{.ID}}" {{if eq .ID $.StandardID}}selected{{end}}>{{.Name}}</option>
+      {{end}}
+    </select>{{index (splitAt $v) 1}}
+  </p>
+
+  {{template "endringsdokk" (unsavedChangesBar "regeldokk" .Lang "")}}
+</form>
+{{end}}

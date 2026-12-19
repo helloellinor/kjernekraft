@@ -106,7 +106,7 @@ func tryggja(base, mappe string) (string, error) {
 		return "", fmt.Errorf("VACUUM INTO: %w", err)
 	}
 
-	if err := prov(mellom); err != nil {
+	if err := verifyFile(mellom); err != nil {
 		_ = os.Remove(mellom)
 		return "", err
 	}
@@ -116,9 +116,9 @@ func tryggja(base, mappe string) (string, error) {
 	return ferdig, nil
 }
 
-// prov opnar kopien og spør honom um han er heil. Ei tryggjing ein ikkje
+// verifyFile opnar kopien og spør honom um han er heil. Ei tryggjing ein ikkje
 // hev opna er ei fil ein trur på, og ikkje ei ein veit noko um.
-func prov(stig string) error {
+func verifyFile(stig string) error {
 	db, err := sql.Open("sqlite3", stig+"?mode=ro")
 	if err != nil {
 		return err

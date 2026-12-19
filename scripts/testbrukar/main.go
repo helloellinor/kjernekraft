@@ -171,7 +171,7 @@ func main() {
 		if *settEpost == "" {
 			log.Fatal("-loyord krev -epost")
 		}
-		if err := settNyttLoyord(db, *settEpost, *settLoyord); err != nil {
+		if err := setPassword(db, *settEpost, *settLoyord); err != nil {
 			log.Fatal(err)
 		}
 		fmt.Printf("%s hev fenge nytt loyord.\n", *settEpost)
@@ -234,14 +234,14 @@ func finnBrukar(conn *sql.DB, epost string) (int64, error) {
 	return id, err
 }
 
-// settNyttLoyord writes a new bcrypt hash on a user.
+// setPassword writes a new bcrypt hash on a user.
 //
 // It goes through bcrypt and not straight into the database with SQL: six
 // of the test users in this database carry the string "x" in the password
 // field because somebody once wrote the value in directly, and so they
 // cannot log in at all. bcrypt.CompareHashAndPassword accepts nothing that
 // is not a hash, and it does not say so out loud — it simply refuses.
-func settNyttLoyord(conn *sql.DB, epost, nytt string) error {
+func setPassword(conn *sql.DB, epost, nytt string) error {
 	hash, err := bcrypt.GenerateFromPassword([]byte(nytt), bcrypt.DefaultCost)
 	if err != nil {
 		return err
@@ -281,7 +281,7 @@ func lagBrukar(conn *sql.DB) (int64, error) {
 		                   terms_accepted, created_at)
 		VALUES (?, '1991-04-17', ?, ?, 'Thorvald Meyers gate 12', '0555',
 		        'Oslo', 'Norge', ?, 1, 1, ?)`,
-		namn, epost, telefon, string(hash), veggtekst(byrjinga().AddDate(0, 0, -9)))
+		namn, epost, telefon, string(hash), formatSQLiteDateTime(byrjinga().AddDate(0, 0, -9)))
 	if err != nil {
 		return 0, err
 	}
@@ -342,7 +342,7 @@ func meldPå(conn *sql.DB, brukar int64, soga []vike, fro int64) (int, error) {
 			påmeld := frå.AddDate(0, 0, -tilf.Intn(4)-1)
 			res, err := conn.Exec(`
 				INSERT OR IGNORE INTO event_signups (user_id, event_id, signup_date)
-				VALUES (?, ?, ?)`, brukar, id, veggtekst(påmeld))
+				VALUES (?, ?, ?)`, brukar, id, formatSQLiteDateTime(påmeld))
 			if err != nil {
 				return sett, err
 			}
@@ -368,7 +368,7 @@ func finnTime(conn *sql.DB, slag string, frå, til time.Time, tilf *rand.Rand, b
 		WHERE class_type = ? AND start_time >= ? AND start_time < ?
 		  AND start_time < ?
 		ORDER BY start_time`,
-		slag, veggtekst(frå), veggtekst(til), veggtekst(time.Now()))
+		slag, formatSQLiteDateTime(frå), formatSQLiteDateTime(til), formatSQLiteDateTime(time.Now()))
 	if err != nil {
 		return 0, err
 	}
@@ -423,9 +423,9 @@ func gjevMedlemskap(conn *sql.DB, brukar int64) error {
 		INSERT OR IGNORE INTO user_memberships
 			(user_id, membership_id, status, start_date, renewal_date, binding_end)
 		VALUES (?, ?, 'active', ?, ?, ?)`,
-		brukar, medlemskap, veggtekst(byrja),
-		veggtekst(fyrsteIMaanad(time.Now().AddDate(0, 1, 0))),
-		veggtekst(byrja.AddDate(1, 0, 0)))
+		brukar, medlemskap, formatSQLiteDateTime(byrja),
+		formatSQLiteDateTime(fyrsteIMaanad(time.Now().AddDate(0, 1, 0))),
+		formatSQLiteDateTime(byrja.AddDate(1, 0, 0)))
 	return err
 }
 
@@ -446,7 +446,7 @@ func gjevKlippekort(conn *sql.DB, brukar int64) error {
 			INSERT OR IGNORE INTO user_klippekort
 				(user_id, package_id, total_klipp, remaining_klipp, expiry_date)
 			VALUES (?, ?, ?, ?, ?)`,
-			brukar, k.pakke, k.ialt, k.att, veggtekst(k.gjengUt)); err != nil {
+			brukar, k.pakke, k.ialt, k.att, formatSQLiteDateTime(k.gjengUt)); err != nil {
 			return err
 		}
 	}
@@ -486,9 +486,9 @@ func fyrsteIMaanad(t time.Time) time.Time {
 	return time.Date(t.Year(), t.Month(), 1, 0, 0, 0, 0, time.UTC)
 }
 
-// veggtekst skriv ei tid slik basen ber henne: veggklokka i Oslo, utan
+// formatSQLiteDateTime skriv ei tid slik basen ber henne: veggklokka i Oslo, utan
 // sone. Sjå handlers/tid.go — drivaren les desse som UTC, so dei lyt
 // skrivast ut med dei tali som faktisk skal stå der.
-func veggtekst(t time.Time) string {
+func formatSQLiteDateTime(t time.Time) string {
 	return t.Format("2006-01-02 15:04:05")
 }

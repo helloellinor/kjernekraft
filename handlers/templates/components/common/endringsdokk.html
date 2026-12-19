@@ -1,0 +1,22 @@
+{{/* Lagringsdokka — teljaren og dei tvo knappane.
+
+     Ho kjem fram når noko er endra; endringar.js finn henne gjenom
+     `data-dokk` på skjemaet og syner henne. Teljaren og angreknappen
+     vert leita etter *inne i* dokka, på klasse og data-attributt — so
+     dei treng ingen id-ar. Min-profil hadde tvo som ingen las.
+
+     Kontrakten er vising.Endringsdokk. Bygg han med `unsavedChangesBar`. */}}
+{{define "endringsdokk"}}
+<aside class="dokk endringsdokk" id="{{.ID}}" hidden
+       data-aatvaring="{{t .Lang "profile.leave_unsaved"}}">
+  <div class="dokkinnhald">
+    <span class="endringstal" aria-live="polite"
+          data-ein="{{t .Lang "profile.changed_one"}}"
+          data-fleire="{{t .Lang "profile.changed_many"}}"></span>
+    <div class="dokkhandling">
+      <button type="button" class="btn" data-angra>{{t .Lang "profile.discard"}}</button>
+      <button type="submit"{{if .Skjema}} form="{{.Skjema}}"{{end}} class="btn-primary">{{t .Lang "profile.save"}}</button>
+    </div>
+  </div>
+</aside>
+{{end}}

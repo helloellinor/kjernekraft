@@ -150,7 +150,7 @@ a.ApproveFreezeRequest(w, httptest.NewRequest("POST", "/...?user_id=1", nil))
 if w.Code != http.StatusOK { ... }
 ```
 
-Opna `handsamarar/frysing_test.go` og sjå det heile. Tri prøvor, og den fyrste
+Opna `handlers/frysing_test.go` og sjå det heile. Tri prøvor, og den fyrste
 av dei ville ha fanga 501-feilen den dagen han vart skriven.
 
 Det er heile poenget med kapittelet: **eit søm er ikkje ein arkitekturregel, det
@@ -176,7 +176,7 @@ I C++ ville du gjort dette med `std::function` eller ein mal-parameter, eller
 laga eit `IClock`-grensesnitt med éin metode og ei falsk implementering. Go
 treng ingen av delane, av di funksjonstypen sjølv er nok.
 
-Bruken ser slik ut, i `handsamarar/events.go`:
+Bruken ser slik ut, i `handlers/events.go`:
 
 ```go
 now := a.Nå()
@@ -208,8 +208,8 @@ signaturen, køyr `go build ./...`, og han listar kvar einaste stad som ikkje
 lenger stemmer:
 
 ```
-handsamarar/dashboard.go:32:17: undefined: AvailableSessions
-handsamarar/innsjekk.go:192:6: undefined: innsjekkOpen
+handlers/dashboard.go:32:17: undefined: AvailableSessions
+handlers/innsjekk.go:192:6: undefined: innsjekkOpen
 ./server.go:149:31: undefined: handsamarar.SignUpPage
 ```
 
@@ -241,7 +241,7 @@ det er eit ope spørsmål, ikkje ei avgjerd.
 - segja kvifor `App` finst, og kva han gjorde mogleg
 - byta ut klokka i ei prøve
 - nytta kompilatoren som søkjeverkty når du endrar ein type
-- opna `handsamarar/app.go` og `handsamarar/frysing_test.go` og lesa baae heilt
+- opna `handlers/app.go` og `handlers/frysing_test.go` og lesa baae heilt
 
 **Neste — del II:** kapittel 5 gjeng ned i basen, der `database/sql` viser seg
 å ikkje innehalda ein einaste database.

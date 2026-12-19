@@ -7,7 +7,7 @@
 // spyrjedelen staa fyre knaggen, av di «#kjop-klipp?fill=» legg
 // spyrjinga inni knaggen og sida ser henne aldri. Den fella er burte:
 // fana er `?fane=` som alle hine no, og tenaren les henne. Sjaa
-// handsamarar/faner.go.
+// handlers/view/faner.go.
 //
 // KVIFOR HAN BUR HER, OG IKKJE I MALEN:
 //

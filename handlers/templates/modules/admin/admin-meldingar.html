@@ -1,0 +1,40 @@
+{{define "admin_meldingar"}}
+{{/* Det som hev hendt og som ingi spurning i huset ville ha funne av seg
+     sjølv: nokon hev sagt frå seg ei PT-økt. Timen stend att tom,
+     læraren hev sett av tidi si, og utan denne lina er det ingen som
+     veit det fyre nokon møter upp.
+
+     Ho stend fyrst i fana. Ei frysing kann venta til i morgon; ein time
+     som gjeng i kveld kann ikkje.
+
+     Same forma som krav-lista under: eit kort med ei rad per hending,
+     og rada stend att med svaret i seg når du hev teke henne — lista
+     hoppar ikkje, og du ser kva du nett gjorde (§3). */}}
+<div class="content-section">
+    <h2 class="section-title">{{t .Lang "admin.messages_title"}}</h2>
+    {{if .Meldingar}}
+    {{/* Klippet er alt lagt attende — det hender i avlysingi og ikkje
+         her. Knappen tek meldingi ut or fana; han rører ikkje timen.
+
+         `.notat` med lista under: merknaden handlar um knappen i kvar
+         rad, og det er innpakkingi som segjer det (ARKET §6). */}}
+    <div class="notat">
+    <p class="merknad opplysing">{{t .Lang "admin.messages_note"}}</p>
+
+    <ul class="folk-liste" id="meldingar">
+        {{range .Meldingar}}
+        <li class="folk-rad">
+            {{template "meldingsrad" (messageRow . $.Lang)}}
+        </li>
+        {{end}}
+    </ul>
+    </div>
+    {{else}}
+    {{/* Ei tom fana tyder «ingen ting ventar», ikkje «ingen ting hev
+         hendt» — difor vert meldingane merkte som handsama og ikkje
+         sletta. */}}
+    <p class="tomt">{{t .Lang "admin.no_messages"}}</p>
+    {{end}}
+</div>
+
+{{end}}

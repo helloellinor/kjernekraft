@@ -142,7 +142,7 @@ func (db *Database) svartMedlemskapFor(userID int64) (*models.MembershipWithDeta
 	return ut, nil
 }
 
-// SynkFriMedlemskap stops the billing when someone is promoted.
+// SyncComplimentaryMembership stops the billing when someone is promoted.
 //
 // Showing Black on screen is not enough. If an active agreement sits in
 // user_memberships, that is what gets billed — the card is only the
@@ -157,7 +157,7 @@ func (db *Database) svartMedlemskapFor(userID int64) (*models.MembershipWithDeta
 // agreement does not return by itself: it was ended, and what is ended has
 // to be bought again. Reviving an agreement and starting to charge for it
 // unasked is worse than letting people choose.
-func (db *Database) SynkFriMedlemskap(userID int64) (bool, error) {
+func (db *Database) SyncComplimentaryMembership(userID int64) (bool, error) {
 	fri, err := db.HarFriMedlemskap(userID)
 	if err != nil || !fri {
 		return false, err

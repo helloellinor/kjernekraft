@@ -26,7 +26,7 @@ type User struct {
 	Løyve []string `json:"loyve"`
 }
 
-// KvalifisertFor says whether the user gets the student or senior rate.
+// IsEligibleAt says whether the user gets the student or senior rate.
 //
 // The rule lives here and not in the handler, because two places ask for
 // it: the surface, which decides which prices you see, and
@@ -37,7 +37,7 @@ type User struct {
 // number the system already has — and never expires. The student card is
 // something someone at the studio has seen, and it expires, because a card
 // does.
-func (u User) KvalifisertFor(nå time.Time) bool {
+func (u User) IsEligibleAt(nå time.Time) bool {
 	if u.StudentSenior {
 		if u.StudentSeniorGjengUt.IsZero() || nå.Before(u.StudentSeniorGjengUt) {
 			return true

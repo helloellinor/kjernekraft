@@ -120,7 +120,7 @@ func brukKlipp(tx *sql.Tx, eventID, userID int64, nå time.Time) error {
 		  AND uk.is_active = TRUE AND uk.remaining_klipp > 0
 		  AND uk.expiry_date > ?
 		ORDER BY uk.expiry_date ASC
-		LIMIT 1`, userID, kat, veggtekst(nå)).Scan(&kortID)
+		LIMIT 1`, userID, kat, formatSQLiteDateTime(nå)).Scan(&kortID)
 
 	if err == sql.ErrNoRows {
 		// No clip to take. She is at the door and the class is starting; we write

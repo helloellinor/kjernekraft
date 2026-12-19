@@ -40,14 +40,14 @@ const eventKolonnar = `e.id, e.title, COALESCE(e.description, ''), e.start_time,
 // eventFrå er koplingi eventKolonnar reknar med.
 const eventFrå = ` FROM events e LEFT JOIN rooms r ON r.id = e.room_id `
 
-// radskannar er det *sql.Row og *sql.Rows hev sams, so ein spurning som
+// rowScanner er det *sql.Row og *sql.Rows hev sams, so ein spurning som
 // gjev éi rad og ein som gjev mange kann lesast av den same koden.
-type radskannar interface {
+type rowScanner interface {
 	Scan(dest ...any) error
 }
 
-// skannTime les ei rad henta med eventKolonnar inn i ein models.Event.
-func skannTime(rad radskannar, e *models.Event) error {
+// scanEvent les ei rad henta med eventKolonnar inn i ein models.Event.
+func scanEvent(rad rowScanner, e *models.Event) error {
 	return rad.Scan(
 		&e.ID, &e.Title, &e.Description, &e.StartTime, &e.EndTime,
 		&e.Location, &e.Organizer, &e.ClassType,
@@ -64,7 +64,7 @@ func timane(rows *sql.Rows) ([]models.Event, error) {
 	var ut []models.Event
 	for rows.Next() {
 		var e models.Event
-		if err := skannTime(rows, &e); err != nil {
+		if err := scanEvent(rows, &e); err != nil {
 			return nil, err
 		}
 		ut = append(ut, e)

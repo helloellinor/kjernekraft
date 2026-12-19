@@ -169,7 +169,7 @@ func (db *Database) SettGruppemedlem(gruppeID, userID int64, på bool) error {
 func (db *Database) SetSerieGruppe(serieID, gruppeID int64, frå time.Time) error {
 	_, err := db.Conn.Exec(
 		"UPDATE events SET gruppe_id = NULLIF(?, 0) WHERE serie_id = ? AND end_time > ?",
-		gruppeID, serieID, veggtekst(frå))
+		gruppeID, serieID, formatSQLiteDateTime(frå))
 	return err
 }
 

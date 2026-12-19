@@ -186,7 +186,7 @@ func NyApp(db *database.Database) *App {
 ```
 
 (Kroppen hans set eit felt som er ein *funksjon*, og det er kapittel 7. Opna
-`handsamarar/app.go` når du kjem dit.)
+`handlers/app.go` når du kjem dit.)
 
 Men det er ein **skikk**, ikkje ein regel. `&App{}` gjeng like godt og gjev deg
 ein App utan base. Kompilatoren segjer ingen ting.

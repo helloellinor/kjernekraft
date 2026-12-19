@@ -15,7 +15,7 @@ func klippoppsett(t *testing.T, db *Database, timetype string, klipp int) (event
 	res, err := db.Conn.Exec(`
 		INSERT INTO events (title, start_time, end_time, class_type, capacity)
 		VALUES ('Time', ?, ?, ?, 4)`,
-		veggtekst(nå), veggtekst(nå.Add(time.Hour)), timetype)
+		formatSQLiteDateTime(nå), formatSQLiteDateTime(nå.Add(time.Hour)), timetype)
 	if err != nil {
 		t.Fatalf("timen: %v", err)
 	}
@@ -30,13 +30,13 @@ func klippoppsett(t *testing.T, db *Database, timetype string, klipp int) (event
 		if _, err := db.Conn.Exec(`
 			INSERT INTO user_klippekort (user_id, package_id, total_klipp, remaining_klipp, expiry_date, purchase_date, is_active)
 			VALUES (?, 1, 10, ?, ?, ?, TRUE)`,
-			userID, klipp, veggtekst(nå.AddDate(0, 6, 0)), veggtekst(nå)); err != nil {
+			userID, klipp, formatSQLiteDateTime(nå.AddDate(0, 6, 0)), formatSQLiteDateTime(nå)); err != nil {
 			t.Fatalf("kortet: %v", err)
 		}
 	}
 	if _, err := db.Conn.Exec(
 		`INSERT INTO event_signups (user_id, event_id, signup_date) VALUES (?, ?, ?)`,
-		userID, eventID, veggtekst(nå)); err != nil {
+		userID, eventID, formatSQLiteDateTime(nå)); err != nil {
 		t.Fatalf("paameldingi: %v", err)
 	}
 	return eventID, userID
