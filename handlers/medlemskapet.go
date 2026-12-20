@@ -200,7 +200,7 @@ func switchOptions(lang string, alle []models.Membership, noverande *models.Memb
 			v.Disabled = true
 			v.Reason = t(lang, "medlemskapet.student_locked")
 			v.LinkText = t(lang, "medlemskapet.set_student_status")
-			v.LinkHref = "/elev/min-profil"
+			v.LinkHref = URL("/elev/min-profil")
 		}
 
 		ut = append(ut, v)

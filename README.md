@@ -174,6 +174,14 @@ det vil du berre bak din eigen brannmur, eller når du testar frå ein
 telefon på same nett. Står tenaren bak ein https-tunnel, skal han stå på
 127.0.0.1, elles svarar han òg beint på porten sin, utan TLS.
 
+`KJERNEKRAFT_BASE` legg heile appen under ein stig, til dømes
+`/kjernekraft` bak ein stigrutar (Tailscale Funnel på heim). Tomt er
+rota, som fyrr. Lenkjer, omdirigeringar og kakestigar fær prefikset;
+tenaren tek imot soknader båe med og utan det, so det er likt om rutaren
+tek det av eller ikkje. I malar: `{{url "/elev/hjem"}}`, aldri ein
+naken `/`-stig. I Go: `web.URL(...)`. I skript under `static/js/`:
+`document.documentElement.dataset.base`. Sjå `handlers/web/basepath.go`.
+
 | Du endrar | Kva som skjer |
 |---|---|
 | `.go` | vaktaren byggjer og startar på nytt, kring eitt sekund |

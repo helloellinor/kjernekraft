@@ -36,7 +36,7 @@
              att med det dei sa då sida kom, laug dei i det augneblinket
              du trykte, og det er den einaste staden på sida der ein
              ser svaret på handlingi si med ein gong. */}}
-        <div id="heimehovud" hx-get="/api/user/helsing"
+        <div id="heimehovud" hx-get="{{url "/api/user/helsing"}}"
              hx-trigger="paamelding from:body" hx-swap="innerHTML">
             {{template "heimehovud_module" .}}
         </div>

@@ -21,11 +21,11 @@
          hadde sagt noko som ikkje er sant (§1). Ordi skil dei tvo. */}}
     <button type="button" class="btn krav-svar"
             {{if .Avgjord}}disabled{{else}}
-            hx-post="/api/admin/rabattkrav?krav_id={{.Krav.ID}}&svar=ja"
+            hx-post="{{url "/api/admin/rabattkrav"}}?krav_id={{.Krav.ID}}&svar=ja"
             hx-target="closest .kravrad" hx-swap="outerHTML"{{end}}>{{t .Lang "admin.approve"}}</button>
     <button type="button" class="btn krav-svar"
             {{if .Avgjord}}disabled{{else}}
-            hx-post="/api/admin/rabattkrav?krav_id={{.Krav.ID}}&svar=nei"
+            hx-post="{{url "/api/admin/rabattkrav"}}?krav_id={{.Krav.ID}}&svar=nei"
             hx-target="closest .kravrad" hx-swap="outerHTML"{{end}}>{{t .Lang "admin.reject"}}</button>
   </span>
   {{/* Svaret stend att i rada i staden for at ho kverv: lista hoppar

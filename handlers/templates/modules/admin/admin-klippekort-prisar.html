@@ -10,7 +10,7 @@
      som varer eit visst tal dagar. Prisen per klipp står attmed og er
      ikkje skrivbar: han er rekna, og eit felt ein kan skrive noko galt i,
      er eit felt som kan lyge. */}}
-<form id="klippeprisar" method="post" action="/api/admin/klippeprisar"
+<form id="klippeprisar" method="post" action="{{url "/api/admin/klippeprisar"}}"
       data-endringar data-dokk="klippedokk">
   <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
 

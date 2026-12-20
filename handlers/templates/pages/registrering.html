@@ -18,7 +18,7 @@
          som er den same regelen innloggingsfeilen ber. */}}
     <div id="message" aria-live="polite"></div>
 
-    <form hx-post="/signup" hx-target="#message" class="skjema">
+    <form hx-post="{{url "/signup"}}" hx-target="#message" class="skjema">
         <div class="form-group">
             <label for="name">{{t .Lang "signup.name"}} <span class="paakravd" aria-hidden="true">*</span></label>
             <input type="text" id="name" name="name" autocomplete="name" required>
@@ -82,7 +82,7 @@
                      `once` gjer at han berre vert henta ein gong — det var
                      det `lasta`-flagget gjorde. */}}
                 <button type="button" class="lenkjeknapp" id="opna-vilkaar"
-                        hx-get="/terms?fragment=1"
+                        hx-get="{{url "/terms"}}?fragment=1"
                         hx-target="#vilkaar-tekst" hx-trigger="click once"
                         hx-on:click="document.getElementById('vilkaar').showModal()">{{t .Lang "signup.terms_link"}}</button>
                 <span class="paakravd" aria-hidden="true">*</span>
@@ -94,7 +94,7 @@
         <button type="submit" class="btn-primary brei">{{t .Lang "signup.submit"}}</button>
     </form>
 
-    <p class="doerfot"><a href="/innlogging">{{t .Lang "signup.have_account"}}</a></p>
+    <p class="doerfot"><a href="{{url "/innlogging"}}">{{t .Lang "signup.have_account"}}</a></p>
 </div>
 
 <!-- Vilkaari ligg i eit <dialog>. Nettlesaren tek fokusfella, Escape og

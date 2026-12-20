@@ -7,7 +7,7 @@
                  lagre-knapp. Tenaren svarar med HX-Refresh, av di
                  klokka stend i heile huset og ikkje berre her. */}}
             <select id="timezone-select" name="timezone"
-                    hx-post="/api/admin/settings" hx-trigger="change"
+                    hx-post="{{url "/api/admin/settings"}}" hx-trigger="change"
                     hx-target="#settings-message" hx-swap="innerHTML">
                 <option value="Europe/Oslo" {{if eq (currentTimezone) "Europe/Oslo"}}selected{{end}}>Oslo (Europe/Oslo)</option>
                 <option value="UTC" {{if eq (currentTimezone) "UTC"}}selected{{end}}>UTC</option>

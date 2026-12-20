@@ -72,7 +72,7 @@ func (a *App) Terms(w http.ResponseWriter, r *http.Request) {
 // og sine eigne fargar og ingi umsetjing. No er ho ein mal som alle hine.
 func (a *App) SignUpPage(w http.ResponseWriter, r *http.Request) {
 	if IsLoggedIn(r) {
-		http.Redirect(w, r, "/elev/hjem", http.StatusSeeOther)
+		http.Redirect(w, r, URL("/elev/hjem"), http.StatusSeeOther)
 		return
 	}
 

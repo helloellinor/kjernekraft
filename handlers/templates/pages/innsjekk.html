@@ -134,7 +134,7 @@ document.addEventListener("click", function (e) {
             clearTimeout(vaapna.klokke);
             vaapna = null;
             rad.disabled = true;
-            kioskPost("/api/innsjekk/angre", lista, rad.dataset.user)
+            kioskPost("{{url "/api/innsjekk/angre"}}", lista, rad.dataset.user)
             .then(function () {
                 rad.classList.remove("her", "angrar");
                 svar.textContent = lista.dataset.tHer;
@@ -163,7 +163,7 @@ document.addEventListener("click", function (e) {
     var fyrrSvar = svar.textContent;
     rad.disabled = true;
     rad.classList.add("her");
-    kioskPost("/api/innsjekk", lista, rad.dataset.user)
+    kioskPost("{{url "/api/innsjekk"}}", lista, rad.dataset.user)
     .then(function (d) {
         svar.innerHTML = '<span class="innsjekkkryss" aria-hidden="true">✓</span> ' + d.klokke;
         talDei(lista.closest(".innsjekktime"), 1, 0);
@@ -205,7 +205,7 @@ document.addEventListener("input", function (e) {
         return;
     }
     sokTimar.set(felt, setTimeout(function () {
-        fetch("/api/innsjekk/sok?event=" + encodeURIComponent(blokk.dataset.event) +
+        fetch("{{url "/api/innsjekk/sok"}}?event=" + encodeURIComponent(blokk.dataset.event) +
               "&q=" + encodeURIComponent(q))
         .then(function (r) {
             if (!r.ok) throw new Error(r.status);
@@ -246,7 +246,7 @@ document.addEventListener("click", function (e) {
     var status = blokk.querySelector(".dropinnstatus");
     val.disabled = true;
 
-    fetch("/api/innsjekk/dropin", {
+    fetch("{{url "/api/innsjekk/dropin"}}", {
         method: "POST",
         headers: {
             "Content-Type": "application/x-www-form-urlencoded",

@@ -44,7 +44,7 @@
     <div class="header-content">
         {{/* Merket er vegen heim. Difor stod «Hjem» ein gong for mykje i
              leidingi — same grunnen som at namnet erstatta «Min profil». */}}
-        <a class="merkeord" href="/elev/hjem"
+        <a class="merkeord" href="{{url "/elev/hjem"}}"
            {{if eq .CurrentPage "hjem"}}aria-current="page"{{end}}>
             <span class="merke" aria-hidden="true"></span>
             <span class="merkenamn">{{t .Lang "site.title"}}</span>
@@ -53,20 +53,20 @@
         <nav class="nav" aria-label="{{t .Lang "navigation.dashboard_title"}}">
             <ul class="nav-list">
                 <li class="nav-item">
-                    <a href="/elev/timeplan" {{if eq .CurrentPage "timeplan"}}aria-current="page"{{end}}>{{t .Lang "navigation.schedule"}}</a>
+                    <a href="{{url "/elev/timeplan"}}" {{if eq .CurrentPage "timeplan"}}aria-current="page"{{end}}>{{t .Lang "navigation.schedule"}}</a>
                 </li>
                 <li class="nav-item">
-                    <a href="/elev/klippekort" {{if eq .CurrentPage "klippekort"}}aria-current="page"{{end}}>{{t .Lang "navigation.punch_cards"}}</a>
+                    <a href="{{url "/elev/klippekort"}}" {{if eq .CurrentPage "klippekort"}}aria-current="page"{{end}}>{{t .Lang "navigation.punch_cards"}}</a>
                 </li>
                 <li class="nav-item">
-                    <a href="/elev/medlemskap" {{if eq .CurrentPage "medlemskap"}}aria-current="page"{{end}}>{{t .Lang "navigation.membership"}}</a>
+                    <a href="{{url "/elev/medlemskap"}}" {{if eq .CurrentPage "medlemskap"}}aria-current="page"{{end}}>{{t .Lang "navigation.membership"}}</a>
                 </li>
                 <li class="nav-item">
-                    <a href="/elev/betaling" {{if eq .CurrentPage "betaling"}}aria-current="page"{{end}}>{{t .Lang "navigation.payments"}}</a>
+                    <a href="{{url "/elev/betaling"}}" {{if eq .CurrentPage "betaling"}}aria-current="page"{{end}}>{{t .Lang "navigation.payments"}}</a>
                 </li>
                 {{if .IsAdmin}}
                 <li class="nav-item nav-admin">
-                    <a href="/admin" {{if eq .CurrentPage "admin"}}aria-current="page"{{end}}>{{t .Lang "navigation.admin"}}</a>
+                    <a href="{{url "/admin"}}" {{if eq .CurrentPage "admin"}}aria-current="page"{{end}}>{{t .Lang "navigation.admin"}}</a>
                 </li>
                 {{end}}
             </ul>
@@ -81,7 +81,7 @@
                     id="namn-knapp" aria-expanded="false" aria-controls="namn-meny">{{.UserName}}</button>
 
             <div class="namnemeny" id="namn-meny" hidden>
-                <a href="/elev/min-profil" class="namneval">{{t .Lang "navigation.my_profile"}}</a>
+                <a href="{{url "/elev/min-profil"}}" class="namneval">{{t .Lang "navigation.my_profile"}}</a>
                 {{/* Utloggingi er det eine som ikkje kann boostast.
 
                      Boosten byter <main> og let resten standa — og resten
@@ -97,7 +97,7 @@
 
                      Ei heil sidelasting er rett her: dokumentet er eit
                      anna dokument etterpaa. */}}
-                <form action="/logout" method="POST" class="auth-form" hx-boost="false">
+                <form action="{{url "/logout"}}" method="POST" class="auth-form" hx-boost="false">
                     <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
                     <button type="submit" class="namneval namneval-ut">{{t .Lang "navigation.logout"}}</button>
                 </form>

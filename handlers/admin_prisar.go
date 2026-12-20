@@ -173,5 +173,5 @@ func (a *App) AdminPrisar(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	http.Redirect(w, r, "/admin#prisar", http.StatusSeeOther)
+	http.Redirect(w, r, URL("/admin#prisar"), http.StatusSeeOther)
 }

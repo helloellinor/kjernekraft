@@ -1,6 +1,9 @@
 {{define "base"}}
 <!DOCTYPE html>
-<html lang="{{if .Lang}}{{.Lang}}{{else}}nn{{end}}">
+{{/* `data-base` er stigprefikset (KJERNEKRAFT_BASE), tomt på rota.
+     Skripti under static/js/ les det når dei byggjer ei adressa sjølve;
+     malane nyttar `url`. */}}
+<html lang="{{if .Lang}}{{.Lang}}{{else}}nn{{end}}" data-base="{{base}}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

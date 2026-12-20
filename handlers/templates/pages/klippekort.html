@@ -61,7 +61,7 @@
     <section class="content-section kortbolk">
         <h2 class="section-title">{{t .Lang "dashboard.my_punch_cards"}}</h2>
         <div id="klippekorta-plass"
-             hx-get="/api/user/klippekort" hx-trigger="load, klippkjopt from:body" hx-swap="innerHTML">
+             hx-get="{{url "/api/user/klippekort"}}" hx-trigger="load, klippkjopt from:body" hx-swap="innerHTML">
             <div class="loading-placeholder">{{t .Lang "dashboard.loading_punch_cards"}}</div>
         </div>
     </section>
@@ -69,7 +69,7 @@
     <section class="content-section kortbolk">
         <h2 class="section-title">{{t .Lang "charges.title"}}</h2>
         <div id="belastningar-plass"
-             hx-get="/api/charges?type=klippekort" hx-trigger="load, klippkjopt from:body" hx-swap="innerHTML">
+             hx-get="{{url "/api/charges"}}?type=klippekort" hx-trigger="load, klippkjopt from:body" hx-swap="innerHTML">
             <div class="loading-placeholder">{{t .Lang "charges.loading"}}</div>
         </div>
     </section>

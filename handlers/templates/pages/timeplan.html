@@ -70,7 +70,7 @@
              `hx-include` tek med seg baae veljarane og vika — so eit val
              ikkje slær det andre av. Fyrr kalla dei `applyFilters()`, som
              sette `location.href` og lasta heile sida. */}}
-        <div class="sikt" hx-get="/elev/timeplan" hx-trigger="change"
+        <div class="sikt" hx-get="{{url "/elev/timeplan"}}" hx-trigger="change"
              hx-include="closest .sikt" hx-target="#vekebolken" hx-select="#vekebolken"
              hx-swap="outerHTML show:none" hx-push-url="true">
             <input type="hidden" name="week" value="{{.WeekOffset}}">

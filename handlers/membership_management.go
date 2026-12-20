@@ -70,7 +70,7 @@ func (a *App) ChangeMembership(w http.ResponseWriter, r *http.Request) {
 	// No er svaret ei adressa. `HX-Redirect` er det htmx ventar; ein
 	// vanleg 303 er det nettlesaren gjer utan skript. Baae fører til
 	// medlemskapsfana, som er der det nye medlemskapet stend.
-	sida := "/elev/medlemskap?fane=medlemskapet"
+	sida := URL("/elev/medlemskap?fane=medlemskapet")
 	if r.Header.Get("HX-Request") == "true" {
 		w.Header().Set("HX-Redirect", sida)
 		w.WriteHeader(http.StatusNoContent)

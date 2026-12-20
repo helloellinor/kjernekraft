@@ -126,7 +126,8 @@ func (a *App) MinProfil(w http.ResponseWriter, r *http.Request) {
 		}
 
 		// Redirect to avoid re-submission on refresh
-		http.Redirect(w, r, "/elev/min-profil?updated=true", http.StatusSeeOther)
+		http.Redirect(w, r, URL("/elev/min-profil?updated=true"),
+			http.StatusSeeOther)
 		return
 	}
 

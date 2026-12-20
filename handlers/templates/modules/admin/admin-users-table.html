@@ -42,7 +42,7 @@
                              not come back; the second press lives in data-stadfest
                              (§7). */}}
             <button type="button" class="btn-danger gruppeslett"
-                    hx-post="/api/admin/gruppe/slett?gruppe={{.ID}}"
+                    hx-post="{{url "/api/admin/gruppe/slett"}}?gruppe={{.ID}}"
                     hx-target="closest .grupperad" hx-swap="beforeend"
                     data-stadfest="{{t $.Lang "admin.delete_group_confirm"}}">{{t $.Lang "admin.delete_group"}}</button>
         </li>
@@ -57,7 +57,7 @@
                placeholder="{{t .Lang "admin.group_name"}}"
                aria-label="{{t .Lang "admin.group_name"}}">
         <button type="button" class="btn" id="lag-gruppe"
-                hx-post="/api/admin/gruppe" hx-include="#ny-gruppe"
+                hx-post="{{url "/api/admin/gruppe"}}" hx-include="#ny-gruppe"
                 hx-target="#gruppefeil" hx-swap="innerHTML">{{t .Lang "admin.new_group"}}</button>
         {{/* Grunnen når han kjem. Gjeng det bra, svarar tenaren med
              HX-Refresh og sida kjem på nytt — gruppa skal standa i kvar

@@ -11,7 +11,7 @@
          det med. */}}
     <div class="notat">
         <div id="betalingsmaatar-plass"
-             hx-get="/api/payment-methods" hx-trigger="load, kortendra from:body" hx-swap="innerHTML">
+             hx-get="{{url "/api/payment-methods"}}" hx-trigger="load, kortendra from:body" hx-swap="innerHTML">
             <div class="loading-placeholder">{{t .Lang "payments.loading_payment_methods"}}</div>
         </div>
 

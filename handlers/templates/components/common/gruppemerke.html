@@ -10,7 +10,7 @@
 <button type="button" class="gruppemerke{{if .Feil}} gale{{end}}"
         data-gruppe="{{.GruppeID}}"
         aria-pressed="{{if .Paa}}true{{else}}false{{end}}"
-        hx-post="/api/admin/gruppemedlem?gruppe={{.GruppeID}}&brukar={{.BrukarID}}&paa={{.Neste}}"
+        hx-post="{{url "/api/admin/gruppemedlem"}}?gruppe={{.GruppeID}}&brukar={{.BrukarID}}&paa={{.Neste}}"
         hx-target="this" hx-swap="outerHTML">
     {{.GruppeNamn}}
 </button>

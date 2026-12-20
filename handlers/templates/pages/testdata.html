@@ -25,28 +25,28 @@
 <section class="content-section">
   <h2 class="section-title">Kalenderdata</h2>
   <p>Timar, seriar og påmeldingar for vikone kring i dag.</p>
-  <button type="button" class="btn" data-endepunkt="/api/shuffle-test-data">Generer kalenderdata</button>
+  <button type="button" class="btn" data-endepunkt="{{url "/api/shuffle-test-data"}}">Generer kalenderdata</button>
   <p class="svarlina" role="status" aria-live="polite">&nbsp;</p>
 </section>
 
 <section class="content-section">
   <h2 class="section-title">Medlemskapsdata</h2>
   <p>Medlemskap, frysingar og avgifter.</p>
-  <button type="button" class="btn" data-endepunkt="/api/shuffle-memberships">Generer medlemskapsdata</button>
+  <button type="button" class="btn" data-endepunkt="{{url "/api/shuffle-memberships"}}">Generer medlemskapsdata</button>
   <p class="svarlina" role="status" aria-live="polite">&nbsp;</p>
 </section>
 
 <section class="content-section">
   <h2 class="section-title">Klippekort</h2>
   <p>Kort, klipp og utløp for brukarane som finst.</p>
-  <button type="button" class="btn" data-endepunkt="/api/shuffle-user-klippekort">Generer klippekort</button>
+  <button type="button" class="btn" data-endepunkt="{{url "/api/shuffle-user-klippekort"}}">Generer klippekort</button>
   <p class="svarlina" role="status" aria-live="polite">&nbsp;</p>
 </section>
 
 <section class="content-section">
   <h2 class="section-title">Alt saman</h2>
   <p>Dei tri ovanfor, i rett rekkjefylgd.</p>
-  <button type="button" class="btn btn-primary" data-endepunkt="/api/shuffle-all-test-data">Generer alt</button>
+  <button type="button" class="btn btn-primary" data-endepunkt="{{url "/api/shuffle-all-test-data"}}">Generer alt</button>
   <p class="svarlina" role="status" aria-live="polite">&nbsp;</p>
 </section>
 {{end}}

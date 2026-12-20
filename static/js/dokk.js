@@ -128,7 +128,10 @@
     // kring i dokumentet: du saag deg sjølv paameld, tenaren visste
     // ingen ting, og neste lasting sa noko anna.
     async function send(handling, eventID) {
-        var url = handling === "meld-av" ? "/api/events/cancel-signup" : "/api/events/signup";
+        // `data-base` på <html> er stigprefikset, tomt på rota.
+        var url = (document.documentElement.dataset.base || "") +
+            (handling === "meld-av" ? "/api/events/cancel-signup"
+                                    : "/api/events/signup");
         var svar = await fetch(url, {
             method: "POST",
             headers: { "Content-Type": "application/x-www-form-urlencoded" },

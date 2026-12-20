@@ -49,7 +49,7 @@ func TestSidebyteKjemInnPaaToppen(t *testing.T) {
 func TestUtloggingiErEiHeilSidelasting(t *testing.T) {
 	nav := lesMal(t, "templates", "components", "navigation", "navigation.html")
 
-	i := strings.Index(nav, `action="/logout"`)
+	i := strings.Index(nav, `action="{{url "/logout"}}"`)
 	if i < 0 {
 		t.Fatal("fann ikkje utloggingsskjemaet")
 	}
@@ -107,7 +107,7 @@ func TestByteskjemaetSvararPaaSida(t *testing.T) {
 	mal := lesMal(t, "templates", "pages", "medlemskapet.html")
 	utan := malkomm.ReplaceAllString(mal, " ")
 
-	i := strings.Index(utan, `action="/api/membership/change"`)
+	i := strings.Index(utan, `action="{{url "/api/membership/change"}}"`)
 	if i < 0 {
 		t.Fatal("fann ikkje byteskjemaet")
 	}
@@ -117,7 +117,7 @@ func TestByteskjemaetSvararPaaSida(t *testing.T) {
 	}
 
 	for _, krav := range []string{
-		`hx-post="/api/membership/change"`,
+		`hx-post="{{url "/api/membership/change"}}"`,
 		`hx-target="#bytesvar"`,
 	} {
 		if !strings.Contains(skjema, krav) {

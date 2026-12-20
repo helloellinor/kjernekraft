@@ -22,7 +22,7 @@
   <span class="meldingshandling">
     <button type="button" class="btn melding-kvitt"
             {{if .Avgjord}}disabled{{else}}
-            hx-post="/api/admin/melding?melding_id={{.Melding.ID}}"
+            hx-post="{{url "/api/admin/melding"}}?melding_id={{.Melding.ID}}"
             hx-target="closest .meldingsrad" hx-swap="outerHTML"{{end}}>{{t .Lang "admin.msg_handled"}}</button>
   </span>
   <span class="meldingssvar">{{if .Feil}}{{.Feil}}{{else if .Kvittert}}{{t .Lang "admin.msg_done"}}{{end}}</span>

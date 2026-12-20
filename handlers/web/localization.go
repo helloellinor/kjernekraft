@@ -68,7 +68,7 @@ func SetLanguageCookie(w http.ResponseWriter, lang string) {
 		http.SetCookie(w, &http.Cookie{
 			Name:     "preferred_language",
 			Value:    lang,
-			Path:     "/",
+			Path:     URL("/"),
 			MaxAge:   365 * 24 * 60 * 60, // 1 year
 			HttpOnly: false,              // Allow JavaScript access for dynamic switching
 			SameSite: http.SameSiteLaxMode,

@@ -17,7 +17,7 @@
     {{/* Fyrr peika ho paa ein hash og faner.js tok henne. No er ho ei
          vanleg lenkja til fana, og ho byter ut det same arket fanone
          gjer — id-en stend i admin.go. */}}
-    <a href="/admin?fane=meldingar" class="briefing-lenkje"
+    <a href="{{url "/admin"}}?fane=meldingar" class="briefing-lenkje"
        hx-boost="true" hx-target="#faneark-admin" hx-select="#faneark-admin" hx-swap="outerHTML show:none"><b class="tal">{{.PendingFreezeRequests}}</b>
     <span class="ord">{{if eq .PendingFreezeRequests 1}}{{t .Lang "admin.stats_waiting_one"}}{{else}}{{t .Lang "admin.stats_waiting_many"}}{{end}}</span></a>{{end}}.
 </p>

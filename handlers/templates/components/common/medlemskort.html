@@ -117,14 +117,14 @@
     {{if and .Handlingar (not .Medlemskap.Tildelt)}}
     <div class="medlemsknappar">
         {{if eq .Medlemskap.Status "active"}}
-        <button type="button" class="btn" hx-post="/api/membership/freeze" hx-target="#medlemssvar" hx-swap="innerHTML">{{t .Lang "medlemskapet.freeze"}}</button>
+        <button type="button" class="btn" hx-post="{{url "/api/membership/freeze"}}" hx-target="#medlemssvar" hx-swap="innerHTML">{{t .Lang "medlemskapet.freeze"}}</button>
         {{else if eq .Medlemskap.Status "freeze_requested"}}
-        <button type="button" class="btn" hx-post="/api/membership/cancel-freeze" hx-target="#medlemssvar" hx-swap="innerHTML">{{t .Lang "membership.cancel_request"}}</button>
+        <button type="button" class="btn" hx-post="{{url "/api/membership/cancel-freeze"}}" hx-target="#medlemssvar" hx-swap="innerHTML">{{t .Lang "membership.cancel_request"}}</button>
         {{else if eq .Medlemskap.Status "paused"}}
-        <button type="button" class="btn" hx-post="/api/membership/unfreeze" hx-target="#medlemssvar" hx-swap="innerHTML">{{t .Lang "membership.unfreeze"}}</button>
+        <button type="button" class="btn" hx-post="{{url "/api/membership/unfreeze"}}" hx-target="#medlemssvar" hx-swap="innerHTML">{{t .Lang "membership.unfreeze"}}</button>
         {{end}}
         {{if .KannSeiaUpp}}
-        <button type="button" class="btn-danger" hx-post="/api/membership/remove" hx-target="#medlemssvar" hx-swap="innerHTML"
+        <button type="button" class="btn-danger" hx-post="{{url "/api/membership/remove"}}" hx-target="#medlemssvar" hx-swap="innerHTML"
                 data-stadfest="{{t .Lang "medlemskapet.cancel_confirm"}}">{{t .Lang "medlemskapet.cancel"}}</button>
         {{end}}
     </div>

@@ -34,7 +34,7 @@ func (a *App) AdminReglar(w http.ResponseWriter, r *http.Request) {
 			SvarFeilMelding(w, r, http.StatusInternalServerError, "kunne ikkje lagre reglane")
 			return
 		}
-		http.Redirect(w, r, "/admin#prisar", http.StatusSeeOther)
+		http.Redirect(w, r, URL("/admin#prisar"), http.StatusSeeOther)
 		return
 	}
 
