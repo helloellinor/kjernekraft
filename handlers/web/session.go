@@ -63,7 +63,10 @@ func InitializeSessionStore() error {
 
 	sessionStore = sessions.NewCookieStore(key)
 	sessionStore.Options = &sessions.Options{
-		Path:     "/",
+		// Kaka høyrer til appen og ikkje til heile vertsnamnet: under
+		// ein stigrutar deler han verten med andre tenester. SetBase
+		// lyt difor kallast fyre denne.
+		Path:     URL("/"),
 		MaxAge:   86400 * 7,
 		HttpOnly: true,
 		Secure:   !IsDevelopment(),

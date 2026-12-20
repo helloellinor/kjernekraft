@@ -21,9 +21,9 @@ var (
 func staticURL(path string) string {
 	assetVersionOnce.Do(func() { assetVersion = computeAssetVersion() })
 	if assetVersion == "0" {
-		return "/static/" + path
+		return Base + "/static/" + path
 	}
-	return "/static/" + path + "?v=" + assetVersion
+	return Base + "/static/" + path + "?v=" + assetVersion
 }
 
 func computeAssetVersion() string {

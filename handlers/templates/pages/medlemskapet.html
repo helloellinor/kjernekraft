@@ -100,7 +100,7 @@
       <p class="no-data">{{t .Lang "medlemskapet.utan_medlemskap"}}</p>
       {{/* Ei lenkja til fana, ikkje til ein hash. Ho byter ut det same
            arket fanone byter. */}}
-      <p><a class="btn" href="/elev/medlemskap?fane=byt"
+      <p><a class="btn" href="{{url "/elev/medlemskap"}}?fane=byt"
             hx-boost="true" hx-target="#{{$.Faner.ID}}" hx-select="#{{$.Faner.ID}}"
             hx-swap="outerHTML show:none">{{t .Lang "medlemskapet.sjaa_val"}}</a></p>
       {{end}}
@@ -113,7 +113,7 @@
                og attmed medlemskortet svarar dei på eit spursmål ingen
                stelte. Klippekortsida gjer det same andre vegen med
                `?type=klippekort`. */}}
-          <div hx-get="/api/charges?type=medlemskap" hx-trigger="load" hx-swap="innerHTML">
+          <div hx-get="{{url "/api/charges"}}?type=medlemskap" hx-trigger="load" hx-swap="innerHTML">
             <div class="loading-placeholder">…</div>
           </div>
         </div>
@@ -168,8 +168,8 @@
 
              `action` stend att: utan skript er dette framleis eit skjema
              som verkar, og tenaren svarar daa med ein 303. */}}
-        <form method="post" action="/api/membership/change"
-              hx-post="/api/membership/change"
+        <form method="post" action="{{url "/api/membership/change"}}"
+              hx-post="{{url "/api/membership/change"}}"
               hx-target="#bytesvar" hx-swap="innerHTML">
           <input type="hidden" name="csrf_token" value="{{$.CSRFToken}}">
           <input type="hidden" name="membership_id" value="{{.ID}}">

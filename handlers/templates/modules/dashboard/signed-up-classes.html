@@ -14,7 +14,7 @@
      Heile bolken vert bytt ut og ikkje berre innhaldet: er du ikkje
      påmeld noko, skal det ikkje standa ei yverskrift som seier
      «Påmeld» med ei tom melding under. */}}
-<div id="signed-up-classes" hx-get="/api/user/signups"
+<div id="signed-up-classes" hx-get="{{url "/api/user/signups"}}"
      hx-trigger="paamelding from:body" hx-swap="innerHTML">
     {{template "signed_up_classes_module" .}}
 </div>

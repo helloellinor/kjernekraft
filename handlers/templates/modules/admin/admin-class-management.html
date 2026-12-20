@@ -322,7 +322,7 @@ It says what you do here instead. */}}
         <form class="seriebolk" id="serie-{{$nr}}" data-nr="{{$nr}}"
               data-serie-id="{{$r.SerieID}}"
               data-naar="{{t $.Lang $r.VekedagNykel}} {{$r.Klokke}}{{if $r.Rom}} · {{$r.Rom}}{{end}}"
-              method="post" action="/api/admin/serie/lagra"
+              method="post" action="{{url "/api/admin/serie/lagra"}}"
               data-endringar data-dokk="timedokk-{{$nr}}" hidden>
             <input type="hidden" name="csrf_token" value="{{$.CSRFToken}}">
             <input type="hidden" name="serie_id" value="{{$r.SerieID}}">
@@ -726,7 +726,7 @@ function nesteDato(vekedag, klokke) {
         tidsavbrot = setTimeout(async function () {
             var q = new URLSearchParams({ room_id: val.dataset.rom, date: nesteDato(parseInt(dag.value, 10), start.value), start: start.value, end: s });
             try {
-                var svar = await fetch('/api/admin/class/conflict?' + q);
+                var svar = await fetch('{{url "/api/admin/class/conflict"}}?' + q);
                 if (!svar.ok) return;
                 var d = await svar.json();
                 if (d.conflict) {
@@ -862,7 +862,7 @@ function createClass(event) {
     var gjentak = document.getElementById('class-gjentak').value === 'kvar';
     var opaVal = document.getElementById('class-opa').value;
 
-    fetch('/api/admin/class', {
+    fetch('{{url "/api/admin/class"}}', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

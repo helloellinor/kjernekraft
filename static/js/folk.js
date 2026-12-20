@@ -126,7 +126,8 @@
         b.setAttribute("aria-pressed", paa ? "true" : "false");
         b.disabled = true;
 
-        fetch("/api/admin/loyve?brukar=" + encodeURIComponent(b.dataset.brukar)
+        var base = document.documentElement.dataset.base || "";
+        fetch(base + "/api/admin/loyve?brukar=" + encodeURIComponent(b.dataset.brukar)
             + "&loyve=" + encodeURIComponent(b.dataset.loyve)
             + "&paa=" + (paa ? "1" : "0"), { method: "POST" })
             .then(function (svar) {

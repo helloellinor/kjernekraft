@@ -9,7 +9,7 @@
      Han hentar seg att når det hender ei påmelding, av same grunn som
      lista over: melder du deg på ein time her, skal han flytte seg til
      «Påmeldt» utan at du må laste sida. */}}
-<div id="ledig-plass" hx-get="/api/user/ledig-plass"
+<div id="ledig-plass" hx-get="{{url "/api/user/ledig-plass"}}"
      hx-trigger="paamelding from:body" hx-swap="innerHTML">
     {{template "ledig_plass_module" .}}
 </div>

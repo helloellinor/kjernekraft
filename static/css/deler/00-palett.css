@@ -148,8 +148,12 @@
 
   /* ---- the mark ----
      The file, not the shape. 65-merket.css masks it and takes its
-     colour from the surrounding text. */
-  --merke-maske: url("/static/img/kjernekraft.svg");
+     colour from the surrounding text.
+
+     Relativ til stilarket (/static/css/kjernekraft.css), so han finst
+     same kvar appen stend — på rota eller under KJERNEKRAFT_BASE. Same
+     grunnen for skriftene i 00-token.css. */
+  --merke-maske: url("../img/kjernekraft.svg");
 }
 
 /* ---- kind to colour ----

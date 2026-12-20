@@ -35,19 +35,19 @@
       Ubuntu Condensed carries the headings; Ubuntu Mono carries numbers
       that stand in columns. */
 @font-face {
-  font-family: "Ubuntu"; src: url("/static/fonts/Ubuntu-R.woff2") format("woff2");
+  font-family: "Ubuntu"; src: url("../fonts/Ubuntu-R.woff2") format("woff2");
   font-weight: 400; font-style: normal; font-display: optional;
 }
 @font-face {
-  font-family: "Ubuntu"; src: url("/static/fonts/Ubuntu-M.woff2") format("woff2");
+  font-family: "Ubuntu"; src: url("../fonts/Ubuntu-M.woff2") format("woff2");
   font-weight: 500; font-style: normal; font-display: fallback;
 }
 @font-face {
-  font-family: "Ubuntu"; src: url("/static/fonts/Ubuntu-B.woff2") format("woff2");
+  font-family: "Ubuntu"; src: url("../fonts/Ubuntu-B.woff2") format("woff2");
   font-weight: 700; font-style: normal; font-display: fallback;
 }
 @font-face {
-  font-family: "Ubuntu Condensed"; src: url("/static/fonts/Ubuntu-C.woff2") format("woff2");
+  font-family: "Ubuntu Condensed"; src: url("../fonts/Ubuntu-C.woff2") format("woff2");
   font-weight: 400; font-style: normal; font-display: fallback;
 }
 /* Union Gothic carries the headings. It has two axes — width 50–200 and
@@ -59,12 +59,12 @@
       falls back to Ubuntu Condensed by itself and the page still looks
       right. When a licensed face arrives, this one block is what changes. */
 @font-face {
-  font-family: "Union Gothic"; src: url("/static/fonts/UnionGothic-Variable.woff2") format("woff2-variations"),
-                                    url("/static/fonts/UnionGothic-Variable.woff2") format("woff2");
+  font-family: "Union Gothic"; src: url("../fonts/UnionGothic-Variable.woff2") format("woff2-variations"),
+                                    url("../fonts/UnionGothic-Variable.woff2") format("woff2");
   font-weight: 400 1000; font-stretch: 50% 200%; font-style: normal; font-display: optional;
 }
 @font-face {
-  font-family: "Ubuntu Mono"; src: url("/static/fonts/UbuntuMono-R.woff2") format("woff2");
+  font-family: "Ubuntu Mono"; src: url("../fonts/UbuntuMono-R.woff2") format("woff2");
   font-weight: 400; font-style: normal; font-display: fallback;
 }
 

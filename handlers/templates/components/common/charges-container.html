@@ -15,7 +15,7 @@
                  heile. No er `name="type"` heile kontrakten: htmx sender
                  honom som spurnadsdel til den same ruta. */}}
             <select id="charges-type-filter" name="type"
-                    hx-get="/api/charges" hx-target="#charges-container" hx-swap="innerHTML"
+                    hx-get="{{url "/api/charges"}}" hx-target="#charges-container" hx-swap="innerHTML"
                     aria-label="{{t .Lang "payments.filter_by_type"}}">
                 <option value="">{{t .Lang "payments.all_types"}}</option>
                 <option value="medlemskap">{{t .Lang "payments.membership"}}</option>
@@ -28,7 +28,7 @@
          dokumentet. Eit skript gjorde det ein gong, naar dokumentet var
          lasta — og daa fana vart eit byte og ikkje eit gøymsle, kom
          bolken attende tom. */}}
-    <div id="charges-container" hx-get="/api/charges" hx-trigger="load" hx-swap="innerHTML">
+    <div id="charges-container" hx-get="{{url "/api/charges"}}" hx-trigger="load" hx-swap="innerHTML">
         <div class="loading-placeholder">{{t .Lang "payments.loading_charges"}}</div>
     </div>
 </section>

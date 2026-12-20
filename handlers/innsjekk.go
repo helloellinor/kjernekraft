@@ -87,12 +87,13 @@ func (a *App) InnsjekkLås(w http.ResponseWriter, r *http.Request) {
 			http.SetCookie(w, &http.Cookie{
 				Name:     innsjekkKake,
 				Value:    innsjekkKakeverd,
-				Path:     "/",
+				Path:     URL("/"),
 				MaxAge:   365 * 24 * 60 * 60,
 				HttpOnly: true,
 				SameSite: http.SameSiteLaxMode,
 			})
-			http.Redirect(w, r, "/innsjekk", http.StatusSeeOther)
+			http.Redirect(w, r, URL("/innsjekk"),
+				http.StatusSeeOther)
 			return
 		}
 		feil = true
@@ -106,7 +107,7 @@ func (a *App) InnsjekkLås(w http.ResponseWriter, r *http.Request) {
 // Innsjekk teiknar skjermen.
 func (a *App) Innsjekk(w http.ResponseWriter, r *http.Request) {
 	if !innsjekkLaastOpp(r) {
-		http.Redirect(w, r, "/innsjekk/laas", http.StatusSeeOther)
+		http.Redirect(w, r, URL("/innsjekk/laas"), http.StatusSeeOther)
 		return
 	}
 	lang := GetLanguageFromRequest(r)

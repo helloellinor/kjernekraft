@@ -19,7 +19,7 @@
       {{range .Slag}}
       <button type="button" class="fane" role="tab"
               aria-selected="{{if .Vald}}true{{else}}false{{end}}" aria-controls="klippavlesnad"
-              hx-get="/api/klippekort/val?slag={{.Namn}}&tal={{$.ValdTal}}"
+              hx-get="{{url "/api/klippekort/val"}}?slag={{.Namn}}&tal={{$.ValdTal}}"
               hx-target="#klippval" hx-swap="outerHTML">{{.Namn}}</button>
       {{end}}
     </div>
@@ -31,7 +31,7 @@
       {{range .Tal}}
       <button type="button" class="fane" role="tab"
               aria-selected="{{if .Vald}}true{{else}}false{{end}}" aria-controls="klippavlesnad"
-              hx-get="/api/klippekort/val?slag={{$.ValdSlag}}&tal={{.Tal}}"
+              hx-get="{{url "/api/klippekort/val"}}?slag={{$.ValdSlag}}&tal={{.Tal}}"
               hx-target="#klippval" hx-swap="outerHTML">{{.Tal}}</button>
       {{end}}
     </div>
@@ -92,7 +92,7 @@
           </span>
         </div>
         <button type="button" class="btn klippkjop"
-                hx-post="/api/klippekort/purchase?package_id={{.Pakke.ID}}"
+                hx-post="{{url "/api/klippekort/purchase"}}?package_id={{.Pakke.ID}}"
                 hx-confirm="{{tprintf .Lang "klippekort.confirm_buy" .Pakke.KlippCount .ValdSlag (kroner .Pakke.Price)}}"
                 hx-target="#kjopsvar" hx-swap="innerHTML">{{t .Lang "klippekort.buy_short"}}</button>
       </div>

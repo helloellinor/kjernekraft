@@ -17,7 +17,8 @@ func (a *App) Innlogging(w http.ResponseWriter, r *http.Request) {
 	if r.Method == "GET" {
 		// Check if user is already logged in
 		if IsLoggedIn(r) {
-			http.Redirect(w, r, "/elev/hjem", http.StatusTemporaryRedirect)
+			http.Redirect(w, r, URL("/elev/hjem"),
+				http.StatusTemporaryRedirect)
 			return
 		}
 
@@ -38,7 +39,7 @@ func (a *App) Innlogging(w http.ResponseWriter, r *http.Request) {
 		ipKey := "ip:" + clientKey(r)
 		userKey := "e-post:" + email
 		if bremsaPå() && (loginAttempts.ErStengd(ipKey) || loginAttempts.ErStengd(userKey)) {
-			http.Redirect(w, r, "/innlogging?error=blocked", http.StatusSeeOther)
+			http.Redirect(w, r, URL("/innlogging?error=blocked"), http.StatusSeeOther)
 			return
 		}
 
@@ -52,12 +53,12 @@ func (a *App) Innlogging(w http.ResponseWriter, r *http.Request) {
 			// 			// said what actually happened — not to them, not to us.
 			if !errors.Is(err, database.ErrUgyldigInnlogging) {
 				log.Printf("innlogging for %q: %v", email, err)
-				http.Redirect(w, r, "/innlogging?error=teknisk", http.StatusSeeOther)
+				http.Redirect(w, r, URL("/innlogging?error=teknisk"), http.StatusSeeOther)
 				return
 			}
 			loginAttempts.Fail(ipKey)
 			loginAttempts.Fail(userKey)
-			http.Redirect(w, r, "/innlogging?error=invalid", http.StatusSeeOther)
+			http.Redirect(w, r, URL("/innlogging?error=invalid"), http.StatusSeeOther)
 			return
 		}
 
@@ -84,7 +85,7 @@ func (a *App) Innlogging(w http.ResponseWriter, r *http.Request) {
 		}
 
 		// Redirect to dashboard
-		http.Redirect(w, r, "/elev/hjem", http.StatusSeeOther)
+		http.Redirect(w, r, URL("/elev/hjem"), http.StatusSeeOther)
 		return
 	}
 
@@ -118,7 +119,7 @@ func (a *App) Logout(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	http.Redirect(w, r, "/innlogging", http.StatusSeeOther)
+	http.Redirect(w, r, URL("/innlogging"), http.StatusSeeOther)
 }
 
 // AddPaymentMethodHandler is gone. It created a payment method on any

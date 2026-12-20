@@ -91,6 +91,12 @@ func getTemplateFuncs() template.FuncMap {
 	settings := config.GetInstance()
 	f := template.FuncMap{
 		"asset": staticURL,
+		// Alle adressor til appen sjølv. Stend han bak ein stigrutar
+		// (KJERNEKRAFT_BASE=/kjernekraft), fær kvar lenkja prefikset;
+		// elles er det same stigen som fyrr. Sjå basepath.go.
+		"url": URL,
+		// Prefikset åleine, til skript som byggjer adressor sjølve.
+		"base": func() string { return Base },
 		// Klassetypen som ein CSS-krok. Verdet kjem raatt frå
 		// `events.class_type`, der administrasjonen skriv fritt, so det
 		// vert vaska: smaa bokstavar og ingen ting utanum a-z. Er det

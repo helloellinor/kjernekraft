@@ -10,7 +10,7 @@
 
      No er kvar regel ei setning med valet i seg. Ein les henne og veit
      kva ho gjer — det er ingenting att å tolke. */}}
-<form id="reglar" method="post" action="/api/admin/reglar"
+<form id="reglar" method="post" action="{{url "/api/admin/reglar"}}"
       data-endringar data-dokk="regeldokk" class="reglar">
   <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
 

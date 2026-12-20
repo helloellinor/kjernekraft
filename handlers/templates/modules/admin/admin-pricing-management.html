@@ -21,7 +21,7 @@
          henting og ikkje tri. */}}
     {{if eq .Prisfaner.Vald "medlemskap"}}
     <div class="bolk" id="bolk-medlemskap">
-      <div hx-get="/api/admin/medlemskapsprisar" hx-trigger="load" hx-swap="innerHTML">
+      <div hx-get="{{url "/api/admin/medlemskapsprisar"}}" hx-trigger="load" hx-swap="innerHTML">
         <div class="loading-placeholder">…</div>
       </div>
     </div>
@@ -29,7 +29,7 @@
 
     {{if eq .Prisfaner.Vald "klippekort"}}
     <div class="bolk" id="bolk-klippekort">
-      <div hx-get="/api/admin/klippeprisar" hx-trigger="load" hx-swap="innerHTML">
+      <div hx-get="{{url "/api/admin/klippeprisar"}}" hx-trigger="load" hx-swap="innerHTML">
         <div class="loading-placeholder">…</div>
       </div>
     </div>
@@ -37,7 +37,7 @@
 
     {{if eq .Prisfaner.Vald "reglar"}}
     <div class="bolk" id="bolk-reglar">
-      <div hx-get="/api/admin/reglar" hx-trigger="load" hx-swap="innerHTML">
+      <div hx-get="{{url "/api/admin/reglar"}}" hx-trigger="load" hx-swap="innerHTML">
         <div class="loading-placeholder">…</div>
       </div>
     </div>

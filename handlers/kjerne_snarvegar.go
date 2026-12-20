@@ -65,6 +65,7 @@ var (
 	svarFeil               = web.WriteError
 	svarFeilMelding        = web.WriteErrorMessage
 	t                      = web.T
+	URL                    = web.URL
 	teiknFragment          = web.RenderPartial
 	teiknFragmentFrå       = web.RenderPartialFrom
 	renderPage             = web.RenderPage

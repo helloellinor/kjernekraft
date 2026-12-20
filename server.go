@@ -41,6 +41,16 @@ func main() {
 	// Keep backward compatibility with web.OsloLoc
 	web.OsloLoc = settings.GetLocation()
 
+	// Stigprefikset. Tomt er rota, som fyrr. Bak ein stigrutar —
+	// Tailscale Funnel på heim, med andre tenester på same vertsnamnet —
+	// er det KJERNEKRAFT_BASE=/kjernekraft, og då fær kvar lenkja,
+	// omdirigering og kakestig prefikset. Det lyt setjast fyre økti,
+	// for kakestigen vert lesen då. Sjå handlers/web/basepath.go.
+	web.SetBase(os.Getenv("KJERNEKRAFT_BASE"))
+	if web.Base != "" {
+		log.Printf("stigprefiks: %s", web.Base)
+	}
+
 	// Økti fyrst: manglar nykelen, skal me ikkje starta i det heile.
 	if err := handlers.InitializeSessionStore(); err != nil {
 		log.Fatalf("økt: %v", err)
@@ -161,9 +171,7 @@ func main() {
 
 	// ---- opne rutor ----
 	// Alt som lyt naaast fyre innloggingi, og ikkje eit einaste kall meir.
-	r.Get("/", func(w http.ResponseWriter, r *http.Request) {
-		http.Redirect(w, r, "/elev/hjem", http.StatusTemporaryRedirect)
-	})
+	r.Get("/", redirectTo302("/elev/hjem"))
 	r.Get("/signup", app.SignUpPage)
 	r.Post("/signup", app.SignUp)
 	r.Get("/terms", app.Terms)
@@ -230,9 +238,7 @@ func main() {
 		r.Get("/medlemskap", redirectTo("/elev/medlemskap"))
 
 		// Elev dashboard routes
-		r.Get("/elev", func(w http.ResponseWriter, r *http.Request) {
-			http.Redirect(w, r, "/elev/hjem", http.StatusTemporaryRedirect)
-		})
+		r.Get("/elev", redirectTo302("/elev/hjem"))
 		r.Get("/elev/hjem", app.ElevDashboard)
 		r.Get("/elev/timeplan", app.ElevTimeplan)
 		r.Get("/elev/klippekort", app.KlippekortPage)
@@ -336,8 +342,10 @@ func main() {
 	// garderoben som fell av fyrst — ikkje den som held tilkoplingar med
 	// vilje.
 	tenar := &http.Server{
-		Addr:              addr,
-		Handler:           r,
+		Addr: addr,
+		// Prefikset vert teke av yst, fyre ruteboka. Rutene ovanfor
+		// stend som dei alltid hev stade, med eller utan prefiks.
+		Handler:           web.StripBase(r),
 		ReadHeaderTimeout: 10 * time.Second,
 		IdleTimeout:       120 * time.Second,
 	}
@@ -348,8 +356,20 @@ func main() {
 	}
 }
 
+// redirectTo sender ei gamal adressa til den nye, for godt. Målet er
+// skrive utan prefiks, som rutene; prefikset kjem på her.
 func redirectTo(target string) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		http.Redirect(w, r, target, http.StatusMovedPermanently)
+		http.Redirect(w, r, web.URL(target),
+			http.StatusMovedPermanently)
+	}
+}
+
+// redirectTo302 er det same, men mellombels: "/" og "/elev" peikar på
+// heimesida i dag, og det kann endra seg.
+func redirectTo302(target string) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, web.URL(target),
+			http.StatusTemporaryRedirect)
 	}
 }

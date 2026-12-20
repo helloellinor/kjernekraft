@@ -41,6 +41,7 @@
         var kategori = knapp.getAttribute("data-fyll-kategori");
         if (!kategori) return;
         window.location.href =
+            (document.documentElement.dataset.base || "") +
             "/elev/klippekort?fane=kjop-klipp&fill=" + encodeURIComponent(kategori);
     });
 })();

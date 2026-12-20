@@ -11,7 +11,7 @@
       {{/* Same forma som profilen: skrivbart der det står, ingen
            redigeringsmodus, og eit felt som er ulikt det lagra ber merket
            sjølv. Dokka nedst ber handlinga. */}}
-      <form id="prisar" method="post" action="/api/admin/prisar"
+      <form id="prisar" method="post" action="{{url "/api/admin/prisar"}}"
             data-endringar data-dokk="prisdokk">
         <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
 

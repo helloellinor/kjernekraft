@@ -58,9 +58,9 @@ func Recoverer(next http.Handler) http.Handler {
 <html lang="%s"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kjernekraft</title>
-<link rel="stylesheet" href="/static/css/kjernekraft.css">
+<link rel="stylesheet" href="%s/static/css/kjernekraft.css">
 </head><body><main><p class="error" role="alert">%s</p></main></body></html>
-`, lang, melding)
+`, lang, Base, melding)
 		}()
 		next.ServeHTTP(b, r)
 	})

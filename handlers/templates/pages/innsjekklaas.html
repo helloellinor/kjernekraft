@@ -12,7 +12,7 @@
     <p class="login-error" role="alert">{{t .Lang "innsjekk.laas_feil"}}</p>
     {{end}}
 
-    <form action="/innsjekk/laas" method="POST">
+    <form action="{{url "/innsjekk/laas"}}" method="POST">
         <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
         <div class="form-group">
             {{/* Setningi yver er merkelappen; feltet ber henne som

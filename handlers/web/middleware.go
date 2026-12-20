@@ -65,7 +65,7 @@ func denyUnauthenticated(w http.ResponseWriter, r *http.Request) {
 		WriteError(w, r, http.StatusUnauthorized, "feil.innlogging")
 		return
 	}
-	http.Redirect(w, r, "/innlogging", http.StatusSeeOther)
+	http.Redirect(w, r, URL("/innlogging"), http.StatusSeeOther)
 }
 
 // CSRF requires a token on anything that changes something. The token
@@ -137,7 +137,7 @@ func settCSRFKaka(w http.ResponseWriter, token string) {
 	http.SetCookie(w, &http.Cookie{
 		Name:     csrfCookieName,
 		Value:    token,
-		Path:     "/",
+		Path:     URL("/"),
 		HttpOnly: false,
 		Secure:   !IsDevelopment(),
 		SameSite: http.SameSiteLaxMode,

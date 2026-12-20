@@ -1,6 +1,9 @@
 package view
 
-import "net/http"
+import (
+	"kjernekraft/handlers/web"
+	"net/http"
+)
 
 // Fanone.
 //
@@ -92,5 +95,7 @@ func URLWithParam(r *http.Request, param, verd string, nullstill ...string) stri
 		q.Del(namn)
 	}
 	q.Set(param, verd)
-	return r.URL.Path + "?" + q.Encode()
+	// r.URL.Path er stigen etter at prefikset er teke av (StripBase),
+	// so det lyt på att fyre lenkja gjeng ut.
+	return web.URL(r.URL.Path) + "?" + q.Encode()
 }
