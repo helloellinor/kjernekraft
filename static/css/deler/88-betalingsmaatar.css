@@ -190,12 +190,14 @@
       block for its own absolute pseudo-elements, so they measure from the
       padding box, one pixel inside the border box.
    
-      The border is wider than the side padding and covers it, so the seat mark
-      hanging out over the card edge vanishes at the middle too. z-index: -1
-      puts the ring behind the track's surface and border, but still in front
-      of the cards scrolling under. */
+      The border is exactly as wide as the side padding and covers it, so the
+      seat mark hanging out over the card edge vanishes at the middle too. It
+      was 2px wider, and those stood outside the glass: the page could be
+      pushed two pixels sideways, header and light strip with it (ARKET §4).
+      z-index: -1 puts the ring behind the track's surface and border, but
+      still in front of the cards scrolling under. */
 .dagfaner::before {
-  --bord: calc(var(--sidefyll) + 2px);
+  --bord: var(--sidefyll);
   content: "";
   position: absolute;
   inset: calc(-1px - var(--bord));

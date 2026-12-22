@@ -10,15 +10,12 @@
    segjer 60, og koden er det som gjeld. Drygt aa retta i boki.
    =================================================================== */
 
-@media (max-width: 48rem) {
-  :root { --rom-5: 1rem; --rom-6: 1.5rem; --rom-7: 2rem; }
-  /* Fyllet krympar, og alt som dekkjer det fylgjer med av seg sjølv. */
-  :root { --sidefyll: var(--rom-4); }
-
-  .header-content, .botninnhald, main { padding-left: var(--sidefyll); padding-right: var(--sidefyll); }
-  .header-content { gap: var(--rom-3); }
-  .nav-list { gap: var(--rom-2) var(--rom-3); }
-  .nav-item a { white-space: nowrap; }
+/* ---- hovudet på to rader ----
+   Merket, fem lenkjer og eit namn treng umlag 57 rem på éi line. Denne
+   bolken stod ved 48 rem, og imellom braut hovudet av seg sjølv, med
+   namnet under lenkjene. */
+@media (max-width: 60rem) {
+  .header-content { flex-wrap: wrap; }
 
   /* Namnet fylgjer merket, ikkje lenkjene.
      I kjelda stend namnet sist — etter leidingi — av di det er den
@@ -31,7 +28,39 @@
      Leidingi tek heile den andre rada; namnet vert skuva heilt ut til
      høgre paa den fyrste. */
   .auth-controls { order: 1; margin-left: auto; }
-  .nav { order: 2; flex-basis: 100%; }
+  .nav { order: 2; flex: 1 1 100%; }
+
+  /* Lina ligg under lenkjene no. Er du heime eller på profilen, står det
+     valde på rada over, og ljoset ville ha lyst opp ei lenkje du ikkje er
+     på: heime låg det under «Klippekort». Ringen og streken under namnet
+     seier det sjølve. Utan leiing er det berre éi rad, og ljoset står. */
+  .header:has(.nav):has(
+    .merkeord[aria-current="page"], .user-name[aria-current="page"]
+  )::before,
+  .header:has(.nav) .header-content::after { display: none; }
+}
+
+@media (max-width: 48rem) {
+  :root { --rom-5: 1rem; --rom-6: 1.5rem; --rom-7: 2rem; }
+  /* Fyllet krympar, og alt som dekkjer det fylgjer med av seg sjølv. */
+  :root { --sidefyll: var(--rom-4); }
+
+  .header-content, .botninnhald, main { padding-inline: var(--sidefyll); }
+  .header-content { gap: var(--rom-3); }
+  .nav-list { gap: var(--rom-2) var(--rom-3); }
+  .nav-item a { white-space: nowrap; }
+
+  /* Fem lenkjer lyt òg stå på éi rad. Ein administrator har éi meir enn
+     ein elev, og på telefon braut ho ned på ei rad for seg sjølv: då låg
+     ljoset for timeplanen under «Administrasjon». Fire lenkjer har rom
+     nok og er urørte.
+     Orda er 19,4 em breie til saman med denne sperringa (målt, nynorsk),
+     og imellom dei ligg fire rom på --rom-3. */
+  .nav { container-type: inline-size; }
+  .nav-list:has(.nav-admin) a {
+    letter-spacing: .03em;
+    font-size: min(.95rem, (100cqi - 4 * var(--rom-3)) / 19.4);
+  }
 
   h1, .page-title { font-size: 1.7rem; }
 
