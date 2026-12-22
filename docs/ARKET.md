@@ -249,10 +249,10 @@ people actually see:
 1. **The sheen.** `--glans` at the top falling to transparent by 72 %. Light on
    a curved surface.
 2. **The rim.** A 1px bright edge along the top, nothing down the sides, a
-   fainter one along the foot — `inset 0 1px 0 var(--glans)` and
-   `inset 0 -1px 1px` inside `--knappedjup`. *This is the one that makes it look
-   wet.* A gradient alone is a shaded rectangle; the rim is what makes it an
-   object with an edge that catches light.
+   faint dark one along the foot — `inset 0 1px 0 var(--glans)` and
+   `inset 0 -1px 0` in `--ned`, inside `--knappedjup`. *This is the one that
+   makes it look wet.* A gradient alone is a shaded rectangle; the rim is
+   what makes it an object with an edge that catches light.
 
 The rim is **not** a uniform outline, and this is the part that keeps getting
 misread. On a capsule `inset 0 1px 0` lands along the flat top and fades out on
@@ -274,16 +274,18 @@ tried twice — first as a straight band across the foot, then as a crescent alo
 the far rim — and both were wrong. A straight band does not follow a curve, so
 it lights the bottom as a flat chord; and a reflected highlight is what wet
 lacquer does over a white surface, which is not what a peg in a board is. It
-falls off at the bottom and stops there. The bars follow the same rule: the
-button's bright bottom lip is the paper bouncing under a small capsule, and a
-bar standing on a baseline has no such underside.
+falls off at the bottom and stops there. The bars follow the same rule, and
+since 2026-12-21 so does the button. Its bright bottom lip was a hard-coded
+white, and its shadows were mixed from `--blekk`, which is pale in the dark
+theme — so every button there stood on a glow. **The shadow a thing casts is
+`--ned`, never `--blekk`.**
 
 ### One sun, and two shapes (added 2026-08-28)
 
 **`--sol: 34% 22%` is the light, and it is the same for everything.** Two things
 side by side may not each have their own. The bars set it — their highlight peaks
-at 34 % across the width — so every round or raised thing in the same picture
-takes its specular from that point.
+at 34 % across the width — so every round thing in the same picture takes its
+specular from that point. The capsule has no such point (below).
 
 There are therefore exactly **two** gloss tokens, not seven:
 
@@ -291,10 +293,14 @@ There are therefore exactly **two** gloss tokens, not seven:
   a smooth falloff, then simply darker out to the rim facing away. Size the
   gradient explicitly (`ellipse 82% 82%`); left to `farthest-corner` the darkest
   tone sits in the corner of the box, outside the circle, and never appears.
-- `--glim-kapsel` — the lying cylinder. Light caught in a *line*, so the
-  specular is a wide flat oval, plus two short ends curving away from it. It
-  replaced a band straight across the full width, which was flat precisely
-  because it knew nothing about the shape beneath it.
+- `--glim-kapsel` — the lying cylinder. Light caught in a *line*, so the sheen
+  runs along the whole length, as strong at the ends as in the middle, and
+  strongest under the rim. **Nothing in it changes from left to right.**
+  (Changed 2026-12-21. It was a wide oval at `--sol` with darker ends; in
+  percent of the width the oval is a blotch left of the middle that grows with
+  the button, so two buttons side by side looked lit by two lamps. Darker ends
+  alone still read as a light over the middle. The rounded outline already
+  says that the ends turn away.)
 
 Buttons, the selected tab and the seat mark read the capsule; the pegs on the
 board read the sphere. **Selects do not** — they took the capsule for two days in

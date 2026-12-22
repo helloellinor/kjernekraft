@@ -43,10 +43,10 @@
   border: 1px solid var(--kant);
   border-radius: var(--rund-knapp);
   /* Glansen er den same som paa kulone i brettet, berre med kapselen si
-     form: `--glim-kapsel` i 00-token.css. Han stod som eit band tvers
-     yver heile breiddi fyrr — ein gradient som ikkje visste noko um
-     forma under seg, og difor flat. No er speglingi ein oval som sit
-     der sola stend, og endane bøygjer seg burt fraa henne.
+     form: `--glim-kapsel` i 00-token.css. Speglingi gjeng jamt langs
+     heile knappen, like sterk i endane som paa midten, og sterkast
+     øvst. Ein oval der sola stend, laag her fyrr: han vart ein flekk
+     til venstre for midten, og han voks med ordet i knappen.
 
      Kroppen under er knappen sin eigen: han mørknar mot foten. */
   background: var(--glim-kapsel),
@@ -62,7 +62,10 @@
   cursor: pointer;
   text-decoration: none;
   display: inline-block;
-  text-align: center;
+  /* Midt i baae leidene. Ei flex- eller gridrada strekkjer knappen til
+     høgdi aat grannen, og utan `align-content` vert ordet staaande att
+     øvst. */
+  text-align: center; align-content: center;
 }
 .btn:hover {
   border-color: var(--merke); color: var(--merke);
