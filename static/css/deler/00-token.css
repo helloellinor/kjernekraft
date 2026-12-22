@@ -292,28 +292,32 @@
       color-mix(in srgb, var(--ned) 32%, transparent) 100%);
 
   /* ---- the gloss on a capsule ----
-          The same sun, the same idea, another form. A capsule is a *lying
+          The same light from above, another form. A capsule is a *lying
           cylinder*: it catches light in a line and not at a point, so the
-          specular is a wide flat oval — not the old band straight across the
-          full width, which was flat precisely because it knew nothing of the
-          form beneath it. The ends curve away from the light.
-     
+          sheen runs the whole length, strongest just under the rim.
+
+          It was an oval at --sol for a while (28.8–21.12.2026). An oval in
+          percent of the width is a blotch left of the middle, and it grows
+          with the button: a short one and a long one side by side looked lit
+          by two lamps. --sol belongs to the sphere, which has a point to put
+          it at.
+
+          The ends curve away from the light. They are in em and not percent
+          for the same reason: the curve is half the button's height, and a
+          longer word does not make it longer.
+
           The rim — the thin bright line along the top — lives in --knappedjup
           and not here. It is *that* which makes the thing look wet. */
   --glim-kapsel:
-    radial-gradient(ellipse 42% 78% at var(--sol),
-      color-mix(in srgb, var(--glans) 78%, transparent) 0%,
-      color-mix(in srgb, var(--glans) 44%, transparent) 38%,
-      color-mix(in srgb, var(--glans) 12%, transparent) 66%,
-      transparent 86%),
     linear-gradient(to right,
-      color-mix(in srgb, var(--ned) 10%, transparent) 0%,
-      transparent 13%, transparent 87%,
-      color-mix(in srgb, var(--ned) 10%, transparent) 100%),
+      color-mix(in srgb, var(--ned) 9%, transparent),
+      transparent .85em, transparent calc(100% - .85em),
+      color-mix(in srgb, var(--ned) 9%, transparent)),
     linear-gradient(to bottom,
-      transparent 44%,
-      color-mix(in srgb, var(--ned) 6%, transparent) 76%,
-      color-mix(in srgb, var(--ned) 13%, transparent) 100%);
+      color-mix(in srgb, var(--glans) 50%, transparent),
+      color-mix(in srgb, var(--glans) 22%, transparent) 30%,
+      transparent 58%,
+      color-mix(in srgb, var(--ned) 9%, transparent));
 
   /* Skuggen ei kule kastar mot arket. Han stend i px og skalerer ikkje:
      arket ligg like langt under uansett kor stor kula er. Pinnen paa
@@ -366,13 +370,16 @@
   /* The drop is two shadows and not one. The tight one says it lies on
           something; the wide faint one says how high. It was a single line at
           two pixels, and then the button lay glued to the sheet rather than
-          on it. */
+          on it.
+
+          All of them are --ned. They were --blekk, and the ink is pale in the
+          dark theme: the shadow turned into a glow under every button, and a
+          hard-coded white lip along the foot lit it from below as well. */
   --knappedjup:
     inset 0 1px 0 var(--glans),
-    inset 0 -1px 1px color-mix(in srgb, #fff 40%, transparent),
-    inset 0 -4px 6px -3px color-mix(in srgb, var(--blekk) 14%, transparent),
-    0 1px 1px color-mix(in srgb, var(--blekk) 11%, transparent),
-    0 4px 9px -3px color-mix(in srgb, var(--blekk) 18%, transparent);
+    inset 0 -1px 0 color-mix(in srgb, var(--ned) 10%, transparent),
+    0 1px 1px color-mix(in srgb, var(--ned) 14%, transparent),
+    0 3px 6px -2px color-mix(in srgb, var(--ned) 24%, transparent);
   --knappedjup-inn:
     inset 0 2px 4px -1px color-mix(in srgb, var(--blekk) 26%, transparent),
     inset 0 -1px 0 var(--glans-svak);

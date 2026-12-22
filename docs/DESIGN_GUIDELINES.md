@@ -566,7 +566,7 @@ skilnaden er tre ting:
 
 | Lag | Kva det er |
 |---|---|
-| **dropa** | ljoset som legg seg oppå, ein brei flat oval der sola står |
+| **dropa** | ljoset som legg seg oppå, jamt langs heile lengdi, sterkast øvst |
 | **glasveggen** | endane er mørkare av di ein ser gjennom meir glas der |
 | **foten** | kroppen mørknar mot grunnlina |
 
@@ -578,8 +578,15 @@ Alle tre står i **eitt** token — `--glim-kapsel` — og ikkje i
 pseudoelement. Det er med vilje: eit token kan leggjast under kva flate
 som helst, så ein farga knapp byter berre kroppen under og teiknar ikkje
 glaset på nytt. Kula i brettet og plassmålaren les den same tanken i
-`--glim-rund`; skilnaden på dei to er forma, ikkje fysikken. Båe står på
-`var(--sol)`, så sola står éin stad i huset.
+`--glim-rund`; skilnaden på dei to er forma, ikkje fysikken. Kula fangar
+ljoset i eit punkt og står på `var(--sol)`; kapselen fangar det i ei line
+og har ikkje noko punkt å setja det i.
+
+Dropa var ein oval på `var(--sol)` fram til 21.12.2026. Ein oval i prosent
+av breiddi er ein flekk til venstre for midten, og han veks med knappen:
+ein stutt og ein lang attmed kvarandre såg ut som dei hadde kvar si lampe.
+Difor står òg endane i `em`: kurva er halve høgdi og vert ikkje lengre av
+eit lengre ord.
 
 Kroppen sjølv ber ikkje ljos — han er ein rein farge som mørknar mot
 foten. Rimet, den tunne ljose lina langs toppen, bur i `--knappedjup`.
@@ -589,11 +596,13 @@ Det er *han* som gjer tingen våt.
 --glans:      color-mix(in srgb, #fff 55%, transparent);  /* 20 % i mørkt */
 --glans-svak: color-mix(in srgb, #fff 14%, transparent);
 --knappedjup: inset 0 1px 0 var(--glans),      /* kanten som fangar ljoset */
-              inset 0 -1px 1px …,              /* attkastet i foten */
-              inset 0 -4px 6px -3px …blekk 14 %…,
-              0 1px 1px …blekk 11 %…,          /* kontaktskuggen */
-              0 4px 9px -3px …blekk 18 %…;     /* fallet, mjukt */
+              inset 0 -1px 0 …ned 10 %…,       /* foten, burte frå ljoset */
+              0 1px 1px …ned 14 %…,            /* kontaktskuggen */
+              0 3px 6px -2px …ned 24 %…;       /* fallet, mjukt */
 ```
+
+Skuggane er `--ned` og aldri `--blekk`: blekket er ljost i mørkt tema, og
+ein ljos skugge er ein glød under knappen.
 
 Tala er låge med vilje: 55 % er ei dropa, 90 % er plast. Fallet er to
 skuggar og ikkje ein — den tette seier at han ligg på noko, den vide og
