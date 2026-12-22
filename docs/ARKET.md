@@ -294,12 +294,13 @@ There are therefore exactly **two** gloss tokens, not seven:
   gradient explicitly (`ellipse 82% 82%`); left to `farthest-corner` the darkest
   tone sits in the corner of the box, outside the circle, and never appears.
 - `--glim-kapsel` — the lying cylinder. Light caught in a *line*, so the sheen
-  runs evenly along the whole length, strongest under the rim, plus two short
-  ends curving away from it. The ends are in `em`: they follow the height, and
-  a longer word does not make them longer. (Changed 2026-12-21. It was a wide
-  oval at `--sol`; in percent of the width that is a blotch left of the middle
-  that grows with the button, so two buttons side by side looked lit by two
-  lamps.)
+  runs along the whole length, as strong at the ends as in the middle, and
+  strongest under the rim. **Nothing in it changes from left to right.**
+  (Changed 2026-12-21. It was a wide oval at `--sol` with darker ends; in
+  percent of the width the oval is a blotch left of the middle that grows with
+  the button, so two buttons side by side looked lit by two lamps. Darker ends
+  alone still read as a light over the middle. The rounded outline already
+  says that the ends turn away.)
 
 Buttons, the selected tab and the seat mark read the capsule; the pegs on the
 board read the sphere. **Selects do not** — they took the capsule for two days in

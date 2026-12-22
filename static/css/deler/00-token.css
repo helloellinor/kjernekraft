@@ -302,17 +302,13 @@
           by two lamps. --sol belongs to the sphere, which has a point to put
           it at.
 
-          The ends curve away from the light. They are in em and not percent
-          for the same reason: the curve is half the button's height, and a
-          longer word does not make it longer.
+          Nothing here changes from left to right. The ends were darker until
+          21.12.2026, and the eye read that as a light over the middle. The
+          rounded outline already says that the ends turn away.
 
           The rim — the thin bright line along the top — lives in --knappedjup
           and not here. It is *that* which makes the thing look wet. */
   --glim-kapsel:
-    linear-gradient(to right,
-      color-mix(in srgb, var(--ned) 9%, transparent),
-      transparent .85em, transparent calc(100% - .85em),
-      color-mix(in srgb, var(--ned) 9%, transparent)),
     linear-gradient(to bottom,
       color-mix(in srgb, var(--glans) 50%, transparent),
       color-mix(in srgb, var(--glans) 22%, transparent) 30%,
@@ -381,7 +377,7 @@
     0 1px 1px color-mix(in srgb, var(--ned) 14%, transparent),
     0 3px 6px -2px color-mix(in srgb, var(--ned) 24%, transparent);
   --knappedjup-inn:
-    inset 0 2px 4px -1px color-mix(in srgb, var(--blekk) 26%, transparent),
+    inset 0 2px 4px -1px color-mix(in srgb, var(--ned) 26%, transparent),
     inset 0 -1px 0 var(--glans-svak);
 
   /* romet. Ei einaste trapp, so ingen finn paa 13px. */
