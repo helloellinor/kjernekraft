@@ -51,9 +51,13 @@
 
    Fire lag, som i ordboka: utbrend kjerne, fargen tett kring han, ein
    vid veik halo, og bloomen under. Lina sjølv ligg over (z-index 2) og
-   skjer glødi i to. */
-.header::before {
-  content: ""; position: absolute; left: 0; right: 0;
+   skjer glødi i to.
+
+   .header-content::after er den høgre halvdelen når det er namnet som
+   lyser, sjå under. Elles har han ikkje noko `content` og finst ikkje. */
+.header::before { content: ""; }
+.header::before, .header-content::after {
+  position: absolute; left: 0; right: 0;
   bottom: -9px; height: 21px; z-index: 1; pointer-events: none;
   background:
     radial-gradient(ellipse calc(var(--glodvidd, 0px) * 0.34) 9% at var(--glodmidt, 50%) 50%,
@@ -71,11 +75,39 @@
       color-mix(in srgb, var(--merke) 26%, transparent) 0%,
       transparent 76%);
 }
+
+/* Profilen har inga lenkje i leiinga, og ljosband.js skriv ingen mål for
+   han. Då stod lina mørk på den eine sida som er di. Namnet er lenkja
+   der, så ljoset står under namnet.
+
+   Midten av namnet kan ikkje skrivast som eit tal i ein gradient; `anchor`
+   gjeld berre i kantane på ein kasse. Difor to halvdelar som møtest i
+   midten av namnet. Éin symmetrisk kasse ville ha stukke ut or glaset.
+   3.5rem er 0,62 av eit vanleg namn, same høvet som i ljosband.js. */
+@supports (anchor-name: --namnet) {
+  .user-name[aria-current="page"] { anchor-name: --namnet; }
+  .header:has(.user-name[aria-current="page"]) {
+    --glodvidd: 3.5rem;
+    --glodmidt: 100%;
+  }
+  .header:has(.user-name[aria-current="page"])::before {
+    right: anchor(--namnet center);
+  }
+  .header:has(.user-name[aria-current="page"]) .header-content::after {
+    --glodmidt: 0%;
+    content: ""; left: anchor(--namnet center);
+  }
+}
+
+/* Éi line, og ho bryt aldri her. Hovudet braut då glaset vart for smalt,
+   og namnet la seg under lenkjene: ljoset låg då under namnerada og
+   ikkje under den valde sida. Er namnet for langt, er det namnet som gjev
+   seg. Når det ikkje er plass til éi line, tek 45-smale-glas.css over. */
 .header-content {
   max-width: var(--breidd); margin: 0 auto;
   padding: var(--rom-3) var(--rom-5);
   display: flex; align-items: center;
-  gap: var(--rom-5); flex-wrap: wrap;
+  gap: var(--rom-5); flex-wrap: nowrap;
 }
 
 /* ---- the mark and the name ----
@@ -144,7 +176,7 @@
 
 /* ---- sidone ----
    Dei stend i midten av lina og tek plassen som er att. */
-.nav { flex: 1 1 auto; min-width: 0; border: 0; background: none; }
+.nav { flex: 1 0 auto; min-width: 0; border: 0; background: none; }
 .nav-list {
   margin: 0; padding: 0; list-style: none;
   display: flex; align-items: center; flex-wrap: wrap;
@@ -192,9 +224,14 @@
    Og det er ein veljar: tvo utgangar ligg attum — profilen og
    utloggingi — som ikkje tek plass fyre ein spør etter deim. Same
    grepet som vikenummeret. */
-.auth-controls { position: relative; display: flex; align-items: center; flex: none; }
+.auth-controls {
+  position: relative; display: flex; align-items: center;
+  flex: 0 1 auto; min-width: 0;
+}
 
 .user-name {
+  min-width: 0; overflow: hidden;
+  white-space: nowrap; text-overflow: ellipsis;
   background: none; border: 0; padding: var(--rom-1) 0; cursor: pointer;
   font-family: var(--skrift); font-size: 1rem; font-weight: 500;
   letter-spacing: 0; text-transform: none;
